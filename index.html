@@ -161,7 +161,7 @@
           </button>
           <button onclick="openQuoteTab('quote')" class="px-4 py-2 rounded-lg text-sm font-bold text-white bg-brand-green hover:bg-brand-greenLight shadow-sm hover:shadow transition flex items-center gap-2 whitespace-nowrap">
             <span>Request a Quote</span>
-            <span id="navQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">1</span>
+            <span id="navQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">0</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
         </div>
@@ -189,7 +189,7 @@
         </button>
         <button onclick="openQuoteTab('quote'); closeMobileMenu();" class="w-full py-3 rounded-lg text-sm font-bold text-white bg-brand-green flex items-center justify-center gap-1.5">
           <span>Request a Quote</span>
-          <span id="mobileQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">1</span>
+          <span id="mobileQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">0</span>
         </button>
       </div>
     </div>
@@ -807,7 +807,7 @@
                 <p class="text-xs text-slate-500">Add one or multiple pallet types, dimensions, and quantities to include in a single quote.</p>
               </div>
               <span id="totalQuoteUnitsBadge" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-brand-navy">
-                Total: 540 Pallets (1 Line Item)
+                Total: 0 Pallets (0 Line Items)
               </span>
             </div>
 
@@ -1591,16 +1591,7 @@
     });
 
     // Multi-Pallet Quote Line Items State & Management
-    let quoteLineItems = [
-      {
-        id: 'li-' + Date.now(),
-        product: '48" × 40" New GMA 4-Way Stringer Pallet',
-        grade: 'New Hardwood / Softwood',
-        dimensions: '48" × 40"',
-        qty: 540,
-        heatTreat: false
-      }
-    ];
+    let quoteLineItems = [];
 
     const productOptionsList = [
       '48" × 40" New GMA 4-Way Stringer Pallet',
@@ -1903,16 +1894,7 @@
       document.getElementById('quoteForm').reset();
       document.getElementById('buybackForm').reset();
       if (bForkliftLabel) bForkliftLabel.textContent = 'Yes — Forklift On-Site';
-      quoteLineItems = [
-        {
-          id: 'li-' + Date.now(),
-          product: '48" × 40" New GMA 4-Way Stringer Pallet',
-          grade: 'New Hardwood / Softwood',
-          dimensions: '48" × 40"',
-          qty: 540,
-          heatTreat: false
-        }
-      ];
+      quoteLineItems = [];
       renderQuoteLineItems();
       switchFormTab('quote');
     }
