@@ -122,12 +122,12 @@
   <!-- Main Sticky Navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between gap-4 h-16 sm:h-[72px]">
         <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-lg bg-brand-navy flex items-center justify-center shadow-sm group-hover:bg-brand-green transition-colors">
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-brand-navy flex items-center justify-center shadow-sm group-hover:bg-brand-green transition-colors">
             <!-- Custom Industrial Pallet Stack SVG Icon -->
-            <svg class="w-7 h-7 text-amber-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-amber-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
               <rect x="3" y="6" width="26" height="4" rx="1" fill="currentColor" fill-opacity="0.25"/>
               <rect x="3" y="16" width="26" height="4" rx="1" fill="currentColor" fill-opacity="0.25"/>
               <rect x="3" y="24" width="26" height="3" rx="1"/>
@@ -135,39 +135,39 @@
             </svg>
           </div>
           <div>
-            <span class="font-display font-extrabold text-xl tracking-tight text-brand-navy block leading-none">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-navy block leading-none whitespace-nowrap">
               MAX PALLET <span class="text-brand-green">CORP</span>
             </span>
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mt-1 block">
+            <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-slate-500 mt-1 block whitespace-nowrap">
               Roselle, NJ &bull; Tri-State Supply
             </span>
           </div>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
-          <a href="#products" class="hover:text-brand-green transition py-2">Products</a>
-          <a href="#services" class="hover:text-brand-green transition py-2">Services</a>
-          <a href="#recycling" class="hover:text-brand-green transition py-2">Buyback &amp; Recycling</a>
-          <a href="#calculator" class="hover:text-brand-green transition py-2">Truckload Estimator</a>
-          <a href="#service-area" class="hover:text-brand-green transition py-2">Tri-State Coverage</a>
-          <a href="#faq" class="hover:text-brand-green transition py-2">FAQ</a>
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-700">
+          <a href="#products" class="hover:text-brand-green transition py-2 whitespace-nowrap">Products</a>
+          <a href="#services" class="hover:text-brand-green transition py-2 whitespace-nowrap">Services</a>
+          <a href="#recycling" class="hover:text-brand-green transition py-2 whitespace-nowrap">Buyback &amp; Recycling</a>
+          <a href="#calculator" class="hover:text-brand-green transition py-2 whitespace-nowrap">Truckload Estimator</a>
+          <a href="#service-area" class="hover:text-brand-green transition py-2 whitespace-nowrap">Tri-State Coverage</a>
+          <a href="#faq" class="hover:text-brand-green transition py-2 whitespace-nowrap">FAQ</a>
         </nav>
 
         <!-- Action Buttons -->
-        <div class="hidden sm:flex items-center gap-3">
-          <button onclick="openQuoteTab('buyback')" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-brand-navy border border-slate-300 hover:border-brand-navy hover:bg-slate-50 transition">
+        <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+          <button onclick="openQuoteTab('buyback')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-brand-navy border border-slate-300 hover:border-brand-navy hover:bg-slate-50 transition whitespace-nowrap">
             Sell Pallets
           </button>
-          <button onclick="openQuoteTab('quote')" class="px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-brand-green hover:bg-brand-greenLight shadow-sm hover:shadow transition flex items-center gap-2">
+          <button onclick="openQuoteTab('quote')" class="px-4 py-2 rounded-lg text-sm font-bold text-white bg-brand-green hover:bg-brand-greenLight shadow-sm hover:shadow transition flex items-center gap-2 whitespace-nowrap">
             <span>Request a Quote</span>
             <span id="navQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">1</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
         </div>
 
-        <!-- Mobile Menu Toggle -->
-        <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200">
+        <!-- Mobile / Tablet Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200 shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -175,15 +175,15 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
       <a href="#products" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Pallet Catalog &amp; Specs</a>
       <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Pallet Management Services</a>
       <a href="#recycling" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Buyback &amp; Recycling</a>
       <a href="#calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Truckload Estimator</a>
       <a href="#service-area" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Why Max Pallet / Tri-State</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">FAQ</a>
-      <div class="pt-3 grid grid-cols-2 gap-3">
+      <div class="pt-3 grid grid-cols-2 gap-3 sm:hidden">
         <button onclick="openQuoteTab('buyback'); closeMobileMenu();" class="w-full py-3 rounded-lg text-sm font-bold text-brand-navy border border-slate-300 bg-slate-50">
           Sell Surplus Pallets
         </button>
@@ -201,17 +201,17 @@
     <div class="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-navy/95 to-brand-slate/90 pointer-events-none"></div>
     <div class="wood-grain-accent h-1.5 w-full relative z-10"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         
         <!-- Left Value Proposition -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-emerald-300">
-            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
             ISPM-15 Certified &bull; GMA Spec &bull; Custom Industrial Builds
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-white">
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.14] tracking-tight text-white">
             Reliable Wood Pallets, Custom Crates &amp; Pallet Management Across the <span class="text-amber-400">Tri-State Area</span>
           </h1>
 
