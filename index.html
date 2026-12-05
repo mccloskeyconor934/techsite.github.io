@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max Pallet Corp | Industrial Wood Pallets, Crates & Recycling | Roselle, NJ</title>
+  <meta name="description" content="Max Pallet Corp supplies new, recycled Grade A/B, ISPM-15 heat-treated, and custom wood pallets across New Jersey, New York, Pennsylvania, and the Tri-State area from our Roselle, NJ hub." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F1E2E',
+              slate: '#1A2D42',
+              green: '#1B6B3A',
+              greenLight: '#24874B',
+              amber: '#D97706',
+              amberLight: '#F59E0B',
+              surface: '#F4F6F9',
+              border: '#E2E8F0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom industrial blueprint background pattern & micro-interactions */
+    .blueprint-grid {
+      background-color: #0F1E2E;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .wood-grain-accent {
+      background: repeating-linear-gradient(
+        90deg,
+        #d97706,
+        #d97706 14px,
+        #b45309 14px,
+        #b45309 16px
+      );
+    }
+
+    /* Smooth accordion transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .faq-item.active .faq-content {
+      max-height: 300px;
+    }
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-green selection:text-white">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-brand-navy text-slate-200 text-xs border-b border-slate-700/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Roselle, NJ Manufacturing &amp; Distribution Hub
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Same &amp; Next-Day Tri-State Delivery (NJ / NY / PA / CT)
+        </span>
+      </div>
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a href="tel:+19085550194" class="inline-flex items-center gap-1.5 hover:text-white transition font-semibold">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          (908) 555-0194
+        </a>
+        <a href="mailto:quotes@maxpalletcorp.com" class="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          quotes@maxpalletcorp.com
+        </a>
+        <a href="https://www.facebook.com/p/Max-Pallet-61571652663607/" target="_blank" rel="noopener noreferrer" aria-label="Max Pallet Corp Facebook" class="text-slate-300 hover:text-white transition inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          <span class="hidden lg:inline">Facebook</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-lg bg-brand-navy flex items-center justify-center shadow-sm group-hover:bg-brand-green transition-colors">
+            <!-- Custom Industrial Pallet Stack SVG Icon -->
+            <svg class="w-7 h-7 text-amber-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="6" width="26" height="4" rx="1" fill="currentColor" fill-opacity="0.25"/>
+              <rect x="3" y="16" width="26" height="4" rx="1" fill="currentColor" fill-opacity="0.25"/>
+              <rect x="3" y="24" width="26" height="3" rx="1"/>
+              <path d="M6 10v6M16 10v6M26 10v6M6 20v4M16 20v4M26 20v4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-brand-navy block leading-none">
+              MAX PALLET <span class="text-brand-green">CORP</span>
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mt-1 block">
+              Roselle, NJ &bull; Tri-State Supply
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <a href="#products" class="hover:text-brand-green transition py-2">Products</a>
+          <a href="#services" class="hover:text-brand-green transition py-2">Services</a>
+          <a href="#recycling" class="hover:text-brand-green transition py-2">Buyback &amp; Recycling</a>
+          <a href="#calculator" class="hover:text-brand-green transition py-2">Truckload Estimator</a>
+          <a href="#service-area" class="hover:text-brand-green transition py-2">Tri-State Coverage</a>
+          <a href="#faq" class="hover:text-brand-green transition py-2">FAQ</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button onclick="openQuoteTab('buyback')" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-brand-navy border border-slate-300 hover:border-brand-navy hover:bg-slate-50 transition">
+            Sell Pallets
+          </button>
+          <button onclick="openQuoteTab('quote')" class="px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-brand-green hover:bg-brand-greenLight shadow-sm hover:shadow transition flex items-center gap-2">
+            <span>Request a Quote</span>
+            <span id="navQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">1</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#products" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Pallet Catalog &amp; Specs</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Pallet Management Services</a>
+      <a href="#recycling" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Buyback &amp; Recycling</a>
+      <a href="#calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Truckload Estimator</a>
+      <a href="#service-area" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">Why Max Pallet / Tri-State</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-semibold text-slate-800 hover:bg-slate-100">FAQ</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <button onclick="openQuoteTab('buyback'); closeMobileMenu();" class="w-full py-3 rounded-lg text-sm font-bold text-brand-navy border border-slate-300 bg-slate-50">
+          Sell Surplus Pallets
+        </button>
+        <button onclick="openQuoteTab('quote'); closeMobileMenu();" class="w-full py-3 rounded-lg text-sm font-bold text-white bg-brand-green flex items-center justify-center gap-1.5">
+          <span>Request a Quote</span>
+          <span id="mobileQuoteCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="blueprint-grid text-white relative overflow-hidden">
+    <!-- Subtle Accent Gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-navy/95 to-brand-slate/90 pointer-events-none"></div>
+    <div class="wood-grain-accent h-1.5 w-full relative z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Value Proposition -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-emerald-300">
+            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            ISPM-15 Certified &bull; GMA Spec &bull; Custom Industrial Builds
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-white">
+            Reliable Wood Pallets, Custom Crates &amp; Pallet Management Across the <span class="text-amber-400">Tri-State Area</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Headquartered in <strong class="text-white">Roselle, New Jersey</strong>—minutes from Port Newark-Elizabeth and I-95—Max Pallet Corp manufactures, reconditions, heat-treats, and recycles high-durability wood pallets for warehouses, 3PLs, food &amp; beverage, and industrial shippers across NJ, NY, and PA.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button onclick="openQuoteTab('quote')" class="px-7 py-4 rounded-xl bg-brand-green hover:bg-brand-greenLight text-white font-bold text-base shadow-lg shadow-emerald-950/50 transition flex items-center justify-center gap-2.5">
+              <span>Get a Fast Quote</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <a href="#products" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-base transition flex items-center justify-center gap-2">
+              <span>Explore Pallet Inventory</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/15">
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-white">ISPM-15 Export Ready</p>
+                <p class="text-xs text-slate-400">Official IPPC heat-treat stamp &amp; certificates</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-amber-500/20 text-amber-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-white">Same / Next-Day Fleet</p>
+                <p class="text-xs text-slate-400">53' dry vans, drop trailers &amp; box trucks</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-sky-500/20 text-sky-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-white">Pallet Buyback &amp; Recovery</p>
+                <p class="text-xs text-slate-400">Turn surplus cores into dock space &amp; credit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Technical Spec Blueprint Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 shadow-2xl backdrop-blur">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Flagship Standard Spec</span>
+                <h2 class="font-display font-bold text-lg text-white">48" &times; 40" GMA 4-Way Stringer</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+                IN STOCK &bull; ROSELLE, NJ
+              </span>
+            </div>
+
+            <!-- Crisp Inline SVG Technical Isometric Pallet Schematic -->
+            <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-5 flex flex-col items-center">
+              <svg viewBox="0 0 420 220" class="w-full max-w-sm h-auto" aria-label="48x40 GMA 4-Way Stringer Pallet Engineering Diagram">
+                <!-- Dimension Lines -->
+                <line x1="65" y1="25" x2="355" y2="25" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <line x1="65" y1="18" x2="65" y2="32" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="355" y1="18" x2="355" y2="32" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="210" y="20" fill="#fbbf24" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">48.0" LENGTH (3 NOTCHED STRINGERS)</text>
+
+                <!-- Top Deckboards (7 slats) -->
+                <g fill="#d97706" stroke="#78350f" stroke-width="1.2">
+                  <rect x="65" y="42" width="290" height="12" rx="1.5"/>
+                  <rect x="65" y="59" width="290" height="9" rx="1.5" fill="#b45309"/>
+                  <rect x="65" y="73" width="290" height="9" rx="1.5" fill="#d97706"/>
+                  <rect x="65" y="87" width="290" height="11" rx="1.5" fill="#b45309"/>
+                  <rect x="65" y="103" width="290" height="9" rx="1.5" fill="#d97706"/>
+                  <rect x="65" y="117" width="290" height="9" rx="1.5" fill="#b45309"/>
+                  <rect x="65" y="131" width="290" height="12" rx="1.5"/>
+                </g>
+
+                <!-- Front Elevation / Fork Entry Cutaway -->
+                <rect x="65" y="156" width="290" height="7" rx="1" fill="#f59e0b" stroke="#78350f"/>
+                <!-- Stringer Ends -->
+                <rect x="70" y="163" width="16" height="26" fill="#92400e" stroke="#451a03"/>
+                <rect x="202" y="163" width="16" height="26" fill="#92400e" stroke="#451a03"/>
+                <rect x="334" y="163" width="16" height="26" fill="#92400e" stroke="#451a03"/>
+                <!-- Bottom Deckboards -->
+                <rect x="65" y="189" width="290" height="7" rx="1" fill="#d97706" stroke="#78350f"/>
+
+                <!-- Fork Entry Arrows -->
+                <path d="M144 176 L144 168 M140 172 L144 167 L148 172" stroke="#34d399" stroke-width="1.8" fill="none"/>
+                <path d="M276 176 L276 168 M272 172 L276 167 L280 172" stroke="#34d399" stroke-width="1.8" fill="none"/>
+                <text x="144" y="210" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">4-WAY ENTRY</text>
+                <text x="276" y="210" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">40.0" WIDTH</text>
+              </svg>
+            </div>
+
+            <!-- Quick Specs Matrix -->
+            <div class="grid grid-cols-3 gap-3 text-center mb-5">
+              <div class="bg-slate-800/80 rounded-lg p-2.5 border border-slate-700/70">
+                <span class="block text-[11px] text-slate-400 uppercase">Dynamic Load</span>
+                <span class="font-display font-bold text-sm sm:text-base text-white">2,800 lbs</span>
+              </div>
+              <div class="bg-slate-800/80 rounded-lg p-2.5 border border-slate-700/70">
+                <span class="block text-[11px] text-slate-400 uppercase">Static Load</span>
+                <span class="font-display font-bold text-sm sm:text-base text-white">4,600 lbs</span>
+              </div>
+              <div class="bg-slate-800/80 rounded-lg p-2.5 border border-slate-700/70">
+                <span class="block text-[11px] text-slate-400 uppercase">53' Van Qty</span>
+                <span class="font-display font-bold text-sm sm:text-base text-emerald-400">540–616</span>
+              </div>
+            </div>
+
+            <button onclick="selectProductForQuote('48x40 New GMA 4-Way Stringer Pallet', 'New Hardwood / Softwood', '48&quot; x 40&quot;')" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-md">
+              Request Pricing on 48"&times;40" GMA Pallets &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics / Authority Strip -->
+  <section class="bg-brand-surface border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:text-left">
+        <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-navy">24–48 Hr</div>
+          <div class="text-xs sm:text-sm font-semibold text-brand-green mt-1">Tri-State Turnaround</div>
+          <p class="text-xs text-slate-500 mt-1">Rapid dispatch from Roselle, NJ</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-navy">100% Spec</div>
+          <div class="text-xs sm:text-sm font-semibold text-brand-green mt-1">Graded &amp; Inspected</div>
+          <p class="text-xs text-slate-500 mt-1">Consistent deck spacing &amp; flush nails</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-navy">ISPM-15</div>
+          <div class="text-xs sm:text-sm font-semibold text-brand-green mt-1">Heat-Treat Certified</div>
+          <p class="text-xs text-slate-500 mt-1">International export &amp; port compliant</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-navy">Zero-Waste</div>
+          <div class="text-xs sm:text-sm font-semibold text-brand-green mt-1">Closed-Loop Recycling</div>
+          <p class="text-xs text-slate-500 mt-1">Full buyback, repair &amp; mulch recovery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Product Catalog Section -->
+  <section id="products" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Industrial Inventory &amp; Custom Builds</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2">
+            Standard &amp; Custom Wood Pallet Catalog
+          </h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            Every pallet is built or reconditioned to strict load-bearing tolerances. Filter by grade or construction type, inspect engineering specs, or add directly to your quote request.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="catalogFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Pallet Products">
+          <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-sm transition">
+            All Pallets (6)
+          </button>
+          <button data-filter="new" class="filter-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            New Wood Pallets
+          </button>
+          <button data-filter="recycled" class="filter-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Recycled / Grade A &amp; B
+          </button>
+          <button data-filter="export" class="filter-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            ISPM-15 Heat-Treated
+          </button>
+          <button data-filter="custom" class="filter-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Crates, Skids &amp; Block
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid (Populated & Filtered via JS) -->
+      <div id="productGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Cards rendered dynamically from structured inventory dataset -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services & Pallet Management Programs (Gem Pallet Style) -->
+  <section id="services" class="py-16 lg:py-24 bg-brand-surface border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-green">End-to-End Supply Chain Support</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2">
+          Total Pallet Management Programs
+        </h2>
+        <p class="text-slate-600 mt-3">
+          From Just-In-Time (JIT) trailer drops to on-site core recovery, Max Pallet Corp keeps your warehouse docks clear and your unit load costs predictable.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center mb-5 border border-emerald-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-navy">JIT Delivery &amp; Drop Trailers</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Dedicated 53' dry van drop-trailer programs and scheduled milk-runs from our Roselle, NJ yard ensure you never run out of pallets during peak shipping windows.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <button onclick="openQuoteTab('quote')" class="text-xs font-bold text-brand-green hover:text-brand-navy inline-flex items-center gap-1">
+              Schedule Recurring Supply &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-brand-amber flex items-center justify-center mb-5 border border-amber-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-navy">Pallet Buyback &amp; Retrieval</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Reclaim valuable warehouse floor space. We purchase reusable 48&times;40 GMA cores and remove damaged wood pallets for zero-landfill recycling and reconditioning.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <button onclick="openQuoteTab('buyback')" class="text-xs font-bold text-brand-amber hover:text-brand-navy inline-flex items-center gap-1">
+              Request Surplus Pickup &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-5 border border-sky-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-navy">ISPM-15 Heat Treatment</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Certified phytosanitary heat-treatment chambers sanitize wood packaging to 56&deg;C for 30+ minutes, complete with official IPPC stamps and audit documentation for global export.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <button onclick="selectProductForQuote('ISPM-15 Heat-Treated Export Pallet', 'Heat-Treated Certified', '48&quot; x 40&quot;')" class="text-xs font-bold text-sky-700 hover:text-brand-navy inline-flex items-center gap-1">
+              Order Export Pallets &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center mb-5 border border-slate-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-navy">Custom Engineering &amp; Crates</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Oversized machinery skids, block pallets, notched stringers, and enclosed industrial shipping crates built to your exact footprint, board thickness, and static load specs.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <button onclick="selectProductForQuote('Custom-Engineered Wood Pallet / Crate', 'Custom Spec Build', 'Custom Dimensions')" class="text-xs font-bold text-brand-navy hover:text-brand-green inline-flex items-center gap-1">
+              Submit Custom Specs &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pallet Recycling & Buyback Spotlight Banner -->
+  <section id="recycling" class="py-14 bg-brand-navy text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-8 lg:p-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            Pallet Recovery &amp; Sustainability Program
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+            Have Stacks of Surplus or Broken Pallets Taking Up Dock Space?
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Max Pallet Corp offers competitive buyback rates for standard 48"&times;40" GMA pallets and fast trailer sweep services across Northern &amp; Central New Jersey, NYC Boroughs, and Eastern PA. Reusable pallets are sorted and repaired; damaged lumber is reclaimed or mulched—keeping 100% of wood fiber out of landfills.
+          </p>
+          <div class="flex flex-wrap gap-6 pt-1 text-xs sm:text-sm font-semibold text-emerald-300">
+            <span class="flex items-center gap-1.5">&#10003; Top Dollar for Grade A/B 48&times;40 Cores</span>
+            <span class="flex items-center gap-1.5">&#10003; Drop-Trailer Core Accumulation</span>
+            <span class="flex items-center gap-1.5">&#10003; Net-Credit Toward New Pallet Orders</span>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+          <button onclick="openQuoteTab('buyback')" class="w-full py-4 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base transition text-center shadow-lg">
+            Sell Surplus Pallets Now &rarr;
+          </button>
+          <a href="tel:+19085550194" class="w-full py-3.5 px-6 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition text-center">
+            Call Dispatch: (908) 555-0194
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Freight & Truckload Estimator -->
+  <section id="calculator" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Logistics &amp; Dock Planning Tool</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2">
+          Truckload &amp; Freight Capacity Estimator
+        </h2>
+        <p class="text-slate-600 mt-3">
+          Estimate how many pallets fit per trailer and calculate total truckloads needed for your order before requesting a delivered quote.
+        </p>
+      </div>
+
+      <div class="bg-brand-surface border border-slate-200 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <!-- Pallet Footprint -->
+              <div>
+                <label for="calcSize" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  1. Pallet Footprint
+                </label>
+                <select id="calcSize" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-green">
+                  <option value="48x40">48" &times; 40" Standard GMA</option>
+                  <option value="48x48">48" &times; 48" Drum / Industrial</option>
+                  <option value="42x42">42" &times; 42" Telecom / Chemical</option>
+                  <option value="48x42">48" &times; 42" Beverage / CPG</option>
+                </select>
+              </div>
+
+              <!-- Trailer Type -->
+              <div>
+                <label for="calcTrailer" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  2. Delivery Vehicle Type
+                </label>
+                <select id="calcTrailer" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-green">
+                  <option value="53van">53' Dry Van Trailer (Standard)</option>
+                  <option value="26box">26' Straight Box Truck (Urban / No Dock)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <!-- Loading Configuration -->
+              <div>
+                <label for="calcStack" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  3. Stack &amp; Loading Pattern
+                </label>
+                <select id="calcStack" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-green">
+                  <option value="standard">Standard Floor Stacks (18–20 High)</option>
+                  <option value="pinwheel">Pinwheeled / High-Cube (22 High)</option>
+                </select>
+              </div>
+
+              <!-- Target Order Quantity -->
+              <div>
+                <label for="calcQty" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  4. Desired Order Quantity
+                </label>
+                <input type="number" id="calcQty" min="25" max="25000" step="25" value="540" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-green" />
+              </div>
+            </div>
+
+            <!-- Visual Trailer Bay Diagram -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+                <span>Trailer Deck Layout Preview</span>
+                <span id="calcDiagramLabel" class="text-brand-green font-bold">28 Floor Spots &times; 20 Stack Height</span>
+              </div>
+              <div id="trailerVisualGrid" class="grid grid-cols-14 gap-1 bg-slate-100 p-2.5 rounded-lg border border-slate-200">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Summary Panel -->
+          <div class="lg:col-span-5 bg-brand-navy text-white rounded-2xl p-6 sm:p-7 shadow-lg space-y-5">
+            <div class="border-b border-slate-700 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Estimated Freight Breakdown</span>
+              <h3 class="font-display font-bold text-xl mt-1">Load Optimization Summary</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700">
+                <span class="text-xs text-slate-400 block">Max Pallets / Load</span>
+                <span id="resMaxPerLoad" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400 mt-1 block">540</span>
+              </div>
+              <div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700">
+                <span class="text-xs text-slate-400 block">Truckloads Needed</span>
+                <span id="resTruckloads" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-400 mt-1 block">1.0</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700/80 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Est. Total Payload Weight:</span>
+                <span id="resWeight" class="font-bold text-white">~21,600 lbs</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Trailer Utilization:</span>
+                <span id="resUtilization" class="font-bold text-emerald-400">100% Full Truckload (FTL)</span>
+              </div>
+            </div>
+
+            <button id="transferCalcToQuote" class="w-full py-3.5 px-5 rounded-xl bg-brand-green hover:bg-brand-greenLight text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
+              <span>Use These Specs in Quote Form</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Max Pallet & Strategic Tri-State Coverage -->
+  <section id="service-area" class="py-16 lg:py-24 bg-brand-surface border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Strategic Map & Hub Graphic -->
+        <div class="lg:col-span-6">
+          <div class="bg-brand-navy rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-700">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Strategic Logistics Corridor</span>
+                <h3 class="font-display font-bold text-xl">Roselle, NJ Distribution Radius</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Exit 13 / I-95 Hub</span>
+            </div>
+
+            <!-- Custom Inline SVG Regional Coverage Diagram -->
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 my-4">
+              <svg viewBox="0 0 460 280" class="w-full h-auto" aria-label="Tri-State Delivery Coverage Map centered on Roselle NJ">
+                <!-- Range Rings -->
+                <circle cx="240" cy="145" r="120" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <circle cx="240" cy="145" r="80" fill="rgba(27, 107, 58, 0.12)" stroke="#1B6B3A" stroke-width="1.5"/>
+                <circle cx="240" cy="145" r="40" fill="rgba(217, 119, 6, 0.16)" stroke="#D97706" stroke-width="1.5"/>
+
+                <!-- Highway Corridors -->
+                <path d="M120 265 L240 145 L345 45" stroke="#334155" stroke-width="3" fill="none"/>
+                <path d="M55 135 L240 145 L335 130" stroke="#334155" stroke-width="2.5" fill="none"/>
+                <text x="145" y="252" fill="#64748b" font-size="10" font-family="sans-serif" font-weight="bold">I-95 / NJ TURNPIKE</text>
+                <text x="72" y="125" fill="#64748b" font-size="10" font-family="sans-serif" font-weight="bold">I-78 WEST TO PA</text>
+
+                <!-- Regional Nodes -->
+                <!-- NYC / Queens / Brooklyn -->
+                <circle cx="305" cy="122" r="5" fill="#38bdf8"/>
+                <text x="315" y="125" fill="#e2e8f0" font-size="11" font-weight="bold">NYC / Long Island</text>
+
+                <!-- Port Newark / Elizabeth -->
+                <circle cx="262" cy="136" r="4.5" fill="#34d399"/>
+                <text x="270" y="148" fill="#6ee7b7" font-size="10" font-weight="bold">Port Newark / Elizabeth</text>
+
+                <!-- Northern NJ / Meadowlands -->
+                <circle cx="255" cy="92" r="5" fill="#38bdf8"/>
+                <text x="265" y="95" fill="#e2e8f0" font-size="11" font-weight="bold">North NJ / Meadowlands</text>
+
+                <!-- Central NJ / Edison / Exit 8A -->
+                <circle cx="205" cy="188" r="5" fill="#38bdf8"/>
+                <text x="215" y="193" fill="#e2e8f0" font-size="11" font-weight="bold">Edison / Exit 8A</text>
+
+                <!-- Lehigh Valley / Allentown PA -->
+                <circle cx="95" cy="142" r="5" fill="#38bdf8"/>
+                <text x="45" y="160" fill="#e2e8f0" font-size="11" font-weight="bold">Lehigh Valley, PA</text>
+
+                <!-- Westchester / CT -->
+                <circle cx="315" cy="65" r="5" fill="#38bdf8"/>
+                <text x="325" y="68" fill="#e2e8f0" font-size="11" font-weight="bold">Westchester / CT</text>
+
+                <!-- Roselle NJ HQ Hub -->
+                <circle cx="240" cy="145" r="8" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                <rect x="135" y="108" width="96" height="22" rx="4" fill="#f59e0b"/>
+                <text x="183" y="123" fill="#0f172a" font-size="10.5" font-weight="800" text-anchor="middle">ROSELLE, NJ HQ</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                <strong class="text-amber-400 block">New Jersey</strong>
+                <span class="text-slate-400">Union, Middlesex, Essex, Bergen, Hudson, Morris, Mercer</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                <strong class="text-amber-400 block">New York</strong>
+                <span class="text-slate-400">5 Boroughs, Long Island, Westchester, Rockland, Orange</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 col-span-2 sm:col-span-1">
+                <strong class="text-amber-400 block">PA &amp; Connecticut</strong>
+                <span class="text-slate-400">Lehigh Valley, Bucks County, Philadelphia, Fairfield CT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Value Pillars -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Why Operations Teams Choose Max Pallet Corp</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy">
+            Built for High-Throughput Warehouses &amp; Port Logistics
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            Located in Roselle, NJ—just minutes from Port Newark-Elizabeth Marine Terminal, I-95, I-78, and US Route 1&amp;9—we eliminate freight delays and inconsistent pallet grading for regional manufacturers, importers, and 3PL distribution centers.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-brand-green text-white font-display font-extrabold flex items-center justify-center shrink-0">01</div>
+              <div>
+                <h3 class="font-display font-bold text-brand-navy">Direct Manufacturer &amp; Recycler Pricing</h3>
+                <p class="text-sm text-slate-600 mt-1">No broker markups. We assemble new pallets and recondition reclaimed cores directly at our Roselle facility.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-brand-green text-white font-display font-extrabold flex items-center justify-center shrink-0">02</div>
+              <div>
+                <h3 class="font-display font-bold text-brand-navy">Automation &amp; Racking-Ready Quality</h3>
+                <p class="text-sm text-slate-600 mt-1">Every pallet is inspected for squareness, flush fasteners, and structural board integrity so your conveyors and high-bay racks run jam-free.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-brand-green text-white font-display font-extrabold flex items-center justify-center shrink-0">03</div>
+              <div>
+                <h3 class="font-display font-bold text-brand-navy">Responsive Local Dispatch</h3>
+                <p class="text-sm text-slate-600 mt-1">Need an emergency trailer load before shift change? Our own drivers and fleet serve the Tri-State corridor daily.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual-Tab Request a Quote / Sell Surplus Pallets Section -->
+  <section id="quote-section" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Fast Commercial Response</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2">
+          Request a Pallet Quote or Schedule Core Pickup
+        </h2>
+        <p class="text-slate-600 mt-2">
+          Receive a delivered price quote or surplus pallet buyback valuation within 2 business hours.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+        <!-- Form Mode Tabs -->
+        <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+          <button id="tabBtnQuote" onclick="switchFormTab('quote')" class="py-4 px-4 sm:px-6 font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 border-b-4 border-brand-green bg-white text-brand-navy transition">
+            <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Request Pallet Quote</span>
+          </button>
+          <button id="tabBtnBuyback" onclick="switchFormTab('buyback')" class="py-4 px-4 sm:px-6 font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 border-b-4 border-transparent text-slate-500 hover:text-brand-navy transition">
+            <svg class="w-5 h-5 text-brand-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Sell / Recycle Surplus Pallets</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: Request Pallet Quote Form -->
+        <form id="quoteForm" class="p-6 sm:p-10 space-y-6">
+          <div id="quotePrefillBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+            <span id="quotePrefillText" class="font-semibold">Item added to your quote request.</span>
+            <button type="button" onclick="document.getElementById('quotePrefillBanner').classList.add('hidden')" class="text-emerald-700 font-bold hover:underline text-xs">Dismiss</button>
+          </div>
+
+          <!-- Multi-Pallet Line Items Builder -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-brand-navy">Pallet Line Items</h3>
+                <p class="text-xs text-slate-500">Add one or multiple pallet types, dimensions, and quantities to include in a single quote.</p>
+              </div>
+              <span id="totalQuoteUnitsBadge" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-brand-navy">
+                Total: 540 Pallets (1 Line Item)
+              </span>
+            </div>
+
+            <!-- Dynamic Line Items Container -->
+            <div id="quoteLineItemsContainer" class="space-y-4">
+              <!-- Line item rows rendered dynamically via JS -->
+            </div>
+
+            <!-- Add Another Pallet Type & Clear All Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="addLineItemBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-brand-green/60 bg-emerald-50/60 hover:bg-emerald-50 text-brand-green font-bold text-xs sm:text-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  <span id="addLineItemBtnLabel">+ Add Another Pallet Type</span>
+                </button>
+                <button type="button" id="clearAllLineItemsBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  <span>Clear All Items</span>
+                </button>
+              </div>
+              <a href="#products" class="text-xs font-semibold text-slate-500 hover:text-brand-navy underline">
+                Browse catalog to add more specs &uarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Delivery & Frequency Details -->
+          <div class="grid sm:grid-cols-2 gap-5 pt-4 border-t border-slate-200">
+            <div>
+              <label for="qZip" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Delivery ZIP Code *</label>
+              <input type="text" id="qZip" required placeholder="e.g., 07203" maxlength="10" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="qFreq" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Order Frequency</label>
+              <select id="qFreq" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none">
+                <option value="One-Time / Spot Order">One-Time / Spot Order</option>
+                <option value="Weekly Recurring">Weekly Recurring</option>
+                <option value="Bi-Weekly / Monthly">Bi-Weekly / Monthly</option>
+                <option value="Drop-Trailer Program">Drop-Trailer Program</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-slate-700">
+              <input type="checkbox" id="qLiftgate" class="w-4 h-4 rounded text-brand-green focus:ring-brand-green" />
+              <span>No Loading Dock (Box Truck / Liftgate Needed)</span>
+            </label>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
+            <div>
+              <label for="qName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+              <input type="text" id="qName" required placeholder="John Miller" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="qCompany" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Company Name *</label>
+              <input type="text" id="qCompany" required placeholder="Garden State Logistics LLC" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="qEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Work Email *</label>
+              <input type="email" id="qEmail" required placeholder="jmiller@company.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="qPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+              <input type="tel" id="qPhone" required placeholder="(908) 555-0142" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="qNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Additional Specs or Delivery Instructions</label>
+            <textarea id="qNotes" rows="3" placeholder="Specify deckboard thickness, load weight, receiving hours, or custom crate dimensions..." class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-brand-green hover:bg-brand-greenLight text-white font-display font-extrabold text-base shadow-lg transition">
+            Submit Quote Request &rarr;
+          </button>
+        </form>
+
+        <!-- TAB 2: Sell / Recycle Surplus Pallets Form -->
+        <form id="buybackForm" class="hidden p-6 sm:p-10 space-y-6">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+            <strong>Turn Surplus Pallets into Cash or Credit:</strong> Provide your approximate pallet count and facility ZIP code. Our Roselle dispatch team will arrange prompt trailer pickup.
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+              <label for="bQty" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Surplus Pallet Count *</label>
+              <input type="number" id="bQty" min="50" value="300" required placeholder="e.g., 300" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-bold text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none" />
+            </div>
+            <div>
+              <label for="bSize" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Primary Pallet Size *</label>
+              <select id="bSize" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none">
+                <option value="48x40 GMA Standard">48" &times; 40" GMA Standard</option>
+                <option value="Mixed Standard Sizes (48x40, 48x48, 42x42)">Mixed Standard Sizes</option>
+                <option value="Odd / Euro / Non-Standard Sizes">Odd / Euro / Non-Standard Sizes</option>
+              </select>
+            </div>
+            <div>
+              <label for="bCondition" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Overall Condition *</label>
+              <select id="bCondition" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none">
+                <option value="Mostly Intact / Reusable">Mostly Intact / Reusable</option>
+                <option value="Mix of Reusable & Repairable">Mix of Reusable &amp; Repairable</option>
+                <option value="Damaged / Scrap Wood Removal">Damaged / Scrap Wood Removal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="bLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Pickup City &amp; ZIP Code *</label>
+              <input type="text" id="bLocation" required placeholder="e.g., Elizabeth, NJ 07201" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none" />
+            </div>
+            <div>
+              <label for="bDock" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Loading Dock Configuration *</label>
+              <select id="bDock" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none">
+                <option value="Standard 48&quot;–52&quot; Dock (53' Dry Van Accessible)">Standard 48"&ndash;52" Dock (53' Dry Van Accessible)</option>
+                <option value="Standard Dock with Hydraulic Dock Leveler">Standard Dock with Hydraulic Dock Leveler</option>
+                <option value="Low / Box-Truck Height Dock (24&quot;–36&quot;)">Low / Box-Truck Height Dock (24"&ndash;36")</option>
+                <option value="Ground Level / Street Loading (No Dock)">Ground Level / Street Loading (No Dock)</option>
+                <option value="Yard Ramp / Ground-to-Trailer Ramp">Yard Ramp / Ground-to-Trailer Ramp</option>
+                <option value="Drop-Trailer Spot Available (53' Van Storage)">Drop-Trailer Spot Available (53' Van Storage)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-700">Forklift On-Site?</span>
+              <span class="text-xs text-slate-500">Check if your crew can load pallets onto our trailer or box truck</span>
+            </div>
+            <label for="bForklift" class="inline-flex items-center gap-3 cursor-pointer select-none px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-brand-amber transition">
+              <input type="checkbox" id="bForklift" checked class="w-4 h-4 rounded text-brand-amber focus:ring-brand-amber" />
+              <span id="bForkliftLabel" class="text-sm font-bold text-brand-navy">Yes — Forklift On-Site</span>
+            </label>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
+            <div>
+              <label for="bName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Contact Name *</label>
+              <input type="text" id="bName" required placeholder="Sarah Jenkins" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none" />
+            </div>
+            <div>
+              <label for="bCompany" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Company Name *</label>
+              <input type="text" id="bCompany" required placeholder="Metro Fulfillment Center" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none" />
+            </div>
+            <div>
+              <label for="bEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Email Address *</label>
+              <input type="email" id="bEmail" required placeholder="sjenkins@metrofulfillment.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none" />
+            </div>
+            <div>
+              <label for="bPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+              <input type="tel" id="bPhone" required placeholder="(201) 555-0188" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-brand-navy focus:ring-2 focus:ring-brand-amber focus:outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-brand-amber hover:bg-amber-500 text-slate-950 font-display font-extrabold text-base shadow-lg transition">
+            Request Surplus Pallet Valuation &amp; Pickup &rarr;
+          </button>
+        </form>
+
+        <!-- Confirmation Receipt State (Hidden until submission) -->
+        <div id="formConfirmation" class="hidden p-8 sm:p-12 text-center space-y-5">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-brand-green mx-auto flex items-center justify-center">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div class="space-y-2">
+            <span id="receiptRef" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-mono text-xs font-bold">REF #MP-84920</span>
+            <h3 id="receiptTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Quote Request Received!</h3>
+            <p id="receiptSummary" class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
+              Thank you! Our Roselle, NJ estimating team has received your specifications and will send delivered pricing shortly.
+            </p>
+          </div>
+          <div id="receiptDetailsBox" class="max-w-lg mx-auto bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-xs sm:text-sm space-y-1.5 text-slate-700">
+          </div>
+          <div class="pt-3">
+            <button onclick="resetQuoteForms()" class="px-6 py-3 rounded-xl bg-brand-navy text-white font-bold text-sm hover:bg-brand-slate transition">
+              Submit Another Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section id="faq" class="py-16 lg:py-24 bg-brand-surface border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Common Logistics Questions</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-4" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-brand-navy hover:text-brand-green transition">
+            <span>What is your minimum order quantity (MOQ) for pallet delivery?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              For box truck deliveries within Northern and Central New Jersey, our minimum order starts at <strong>50 pallets</strong>. For full 53' dry van truckloads (typically 540–616 pallets depending on stack height), we offer preferred volume pricing across NJ, NY, PA, and CT. Will-call pickup at our Roselle, NJ yard is also available.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-brand-navy hover:text-brand-green transition">
+            <span>What is the difference between Grade A and Grade B reconditioned 48"&times;40" pallets?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              <strong>Grade A (#1)</strong> pallets are clean, bright, structurally sound 48"&times;40" 4-way GMA pallets with minimal repairs (no stringer blocks/plugs) ideal for grocery, pharmaceutical, retail, and automated racking. <strong>Grade B (#2)</strong> pallets have repaired stringers (metal plates or wood plugs) while maintaining full 4-way entry and heavy load capacity—making them an economical choice for general warehousing and one-way freight.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-brand-navy hover:text-brand-green transition">
+            <span>Do you provide ISPM-15 heat-treated pallets with official export certificates?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              Yes. Both new and custom-built wood pallets and crates can be heat-treated to ISPM-15 standards (core wood heated to 56&deg;C for at least 30 minutes). Each unit receives the official IPPC wheat stamp on two opposite sides, and we provide full heat-treatment certification paperwork for international customs clearance.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-brand-navy hover:text-brand-green transition">
+            <span>How does your pallet buyback and drop-trailer program work?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+              If your facility generates 250+ surplus 48"&times;40" GMA pallets per month, we can spot a dedicated 53' dry van at your dock. Once loaded, we swap it with an empty trailer, grade the cores at our Roselle facility, and issue prompt payment or credit toward your next pallet order.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        
+        <!-- Col 1: Brand & Roselle HQ -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-brand-green flex items-center justify-center text-white font-display font-extrabold">
+              MP
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-lg text-white block leading-none">MAX PALLET CORP</span>
+              <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Roselle, New Jersey</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Industrial wood pallet manufacturing, Grade A/B reconditioning, ISPM-15 export heat treatment, and closed-loop pallet recycling serving NJ, NY, PA &amp; the Tri-State area.
+          </p>
+          <div class="pt-1">
+            <a href="https://www.facebook.com/p/Max-Pallet-61571652663607/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">
+              <svg class="w-4 h-4 fill-current text-sky-400" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              <span>Follow Max Pallet Corp on Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Products -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Pallet Inventory</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#products" class="hover:text-amber-400 transition">48"&times;40" New GMA 4-Way Pallets</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition">48"&times;40" Grade A Reconditioned</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition">48"&times;40" Grade B Warehouse Grade</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition">42"&times;42" &amp; 48"&times;48" Block Pallets</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition">ISPM-15 Export Heat-Treated</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition">Custom Shipping Crates &amp; Skids</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Services & Tools -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Programs &amp; Tools</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-amber-400 transition">JIT Delivery &amp; Drop Trailers</a></li>
+            <li><a href="#recycling" class="hover:text-amber-400 transition">Pallet Buyback &amp; Core Recovery</a></li>
+            <li><a href="#calculator" class="hover:text-amber-400 transition">Truckload Capacity Estimator</a></li>
+            <li><a href="#service-area" class="hover:text-amber-400 transition">Tri-State Service Radius</a></li>
+            <li><a href="#faq" class="hover:text-amber-400 transition">Buyer &amp; Shipping FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Hours -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Roselle Facility &amp; Dispatch</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Roselle, NJ 07203<br/><span class="text-xs text-slate-400">Minutes from Port Newark &amp; NJ Turnpike Exit 13</span></span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <a href="tel:+19085550194" class="font-bold text-white hover:text-amber-400">(908) 555-0194</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Mon – Fri: 6:30 AM – 5:30 PM<br/><span class="text-xs text-slate-400">Sat: By Appointment / Priority Dispatch</span></span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="currentYear"></span> Max Pallet Corp. All Rights Reserved. Roselle, New Jersey.</p>
+        <p>Serving New Jersey &bull; New York &bull; Pennsylvania &bull; Connecticut</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Technical Specification Modal -->
+  <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fadeIn">
+      <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="modalBadge" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">SPECIFICATION SHEET</span>
+          <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl">Pallet Specification</h3>
+        </div>
+        <button onclick="closeSpecModal()" aria-label="Close Specification Modal" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div id="modalDiagram" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center"></div>
+        <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div id="modalSpecsTable" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs"></div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3 justify-end">
+          <button onclick="closeSpecModal()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">
+            Close Specs
+          </button>
+          <button id="modalAddQuoteBtn" class="px-6 py-3 rounded-xl bg-brand-green hover:bg-brand-greenLight text-white font-bold text-sm shadow">
+            Add to Quote Request &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Structured Product Inventory Data
+    const palletCatalog = [
+      {
+        id: 'new-gma-48x40',
+        category: 'new',
+        badge: 'MOST POPULAR • NEW',
+        badgeColor: 'bg-emerald-100 text-brand-green',
+        title: '48" × 40" New GMA 4-Way Stringer Pallet',
+        dimensions: '48" × 40"',
+        entry: '4-Way Notched Stringer',
+        dynamicLoad: '2,800 lbs',
+        staticLoad: '4,600 lbs',
+        gradeValue: 'New Hardwood / Softwood',
+        vanQty: '540–616 / 53\' Van',
+        description: 'Built fresh at our Roselle, NJ facility using high-grade hardwood or Southern Yellow Pine. Features 7 top deckboards, 5 bottom boards, and notched stringers for true 4-way forklift and pallet jack entry.',
+        specs: {
+          'Top Deck': '7 Boards (5/8" thick)',
+          'Bottom Deck': '5 Boards (5/8" thick)',
+          'Stringers': '3 Notched (1-3/8" × 3-1/2")',
+          'Fasteners': 'Machine-driven spiral nails',
+          'ISPM-15 Option': 'Available upon request',
+          'Ideal For': 'Food, Beverage, 3PL, Racking'
+        },
+        diagramType: 'stringer'
+      },
+      {
+        id: 'grade-a-48x40',
+        category: 'recycled',
+        badge: 'RECONDITIONED • GRADE A',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        title: '48" × 40" Grade A (#1) Reconditioned GMA',
+        dimensions: '48" × 40"',
+        entry: '4-Way Notched Stringer',
+        dynamicLoad: '2,500 lbs',
+        staticLoad: '4,200 lbs',
+        gradeValue: 'Grade A Reconditioned',
+        vanQty: '540–600 / 53\' Van',
+        description: 'Carefully sorted and reconditioned 48"×40" GMA pallets with clean, uniform deckboards and intact stringers (no metal repair plates). Delivers near-new performance at significant cost savings.',
+        specs: {
+          'Condition': 'Clean, bright, uniform boards',
+          'Stringer Integrity': 'Unbroken / no plug repairs',
+          'Entry Type': '4-Way Forklift & Jack',
+          'Inspection': '100% hand-inspected & flushed',
+          'ISPM-15 Option': 'Available upon request',
+          'Ideal For': 'Retail, CPG, Grocery, Warehouse'
+        },
+        diagramType: 'stringer'
+      },
+      {
+        id: 'grade-b-48x40',
+        category: 'recycled',
+        badge: 'ECONOMY • GRADE B',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        title: '48" × 40" Grade B (#2) Reconditioned GMA',
+        dimensions: '48" × 40"',
+        entry: '4-Way Stringer',
+        dynamicLoad: '2,200 lbs',
+        staticLoad: '3,800 lbs',
+        gradeValue: 'Grade B Reconditioned',
+        vanQty: '540–600 / 53\' Van',
+        description: 'Our highest-value workhorse pallet for cost-sensitive distribution and one-way outbound freight. Structurally reinforced with professional stringer plugs or plates where needed.',
+        specs: {
+          'Condition': 'Structurally sound, mixed wood',
+          'Repairs': 'Flush wood plugs / metal plates',
+          'Entry Type': '4-Way Forklift & Jack',
+          'Cost Savings': 'Up to 45% vs. new pallets',
+          'Availability': 'High volume ready in Roselle',
+          'Ideal For': 'General Freight, One-Way Shipping'
+        },
+        diagramType: 'stringer'
+      },
+      {
+        id: 'block-drum-heavy',
+        category: 'custom',
+        badge: 'HEAVY INDUSTRIAL',
+        badgeColor: 'bg-slate-200 text-brand-navy',
+        title: '42" × 42" & 48" × 48" Block & Drum Pallets',
+        dimensions: '48" × 48" / 42" × 42"',
+        entry: 'True 4-Way Block / Heavy Stringer',
+        dynamicLoad: '3,500 lbs',
+        staticLoad: '6,000+ lbs',
+        gradeValue: 'New Hardwood / Softwood',
+        vanQty: '440–500 / 53\' Van',
+        description: 'Engineered for 55-gallon chemical drums, bulk gaylord boxes, bagged resins, and heavy industrial equipment requiring balanced 4-sided perimeter support.',
+        specs: {
+          'Footprints': '48"×48", 42"×42", or Custom',
+          'Construction': '9-Block or Heavy 4-Stringer',
+          'Deck Thickness': '3/4" Heavy Hardwood Option',
+          'Perimeter Base': 'Full bottom runner support',
+          'Entry Type': 'True 4-Way All-Side Entry',
+          'Ideal For': 'Chemicals, Drums, Bulk Bags'
+        },
+        diagramType: 'block'
+      },
+      {
+        id: 'ispm15-export',
+        category: 'export',
+        badge: 'IPPC CERTIFIED • EXPORT',
+        badgeColor: 'bg-emerald-100 text-brand-green',
+        title: 'ISPM-15 Certified Heat-Treated Export Pallets',
+        dimensions: '48" × 40" or Custom',
+        entry: '4-Way or 2-Way Entry',
+        dynamicLoad: '2,800 lbs',
+        staticLoad: '4,600 lbs',
+        gradeValue: 'Heat-Treated Certified',
+        vanQty: '540 / 53\' Van',
+        description: 'Phytosanitary heat-treated wood pallets stamped with our registered IPPC mark for Port Newark-Elizabeth and international air/ocean cargo compliance.',
+        specs: {
+          'Standard': 'ISPM-15 / IPPC Compliant',
+          'Treatment': '56°C core temp for 30+ mins',
+          'Documentation': 'Official Heat-Treat Certificate',
+          'Stamp': 'Legible dual-side IPPC bug stamp',
+          'Lead Time': 'Same / Next-Day from Roselle',
+          'Ideal For': 'Ocean Containers, Air Freight'
+        },
+        diagramType: 'ispm'
+      },
+      {
+        id: 'custom-crates-skids',
+        category: 'custom',
+        badge: 'MADE TO ORDER',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        title: 'Custom Wood Pallets, Skids & Shipping Crates',
+        dimensions: 'Custom CAD / Exact Specs',
+        entry: '2-Way Skid or 4-Way Pallet',
+        dynamicLoad: 'Up to 5,000+ lbs',
+        staticLoad: 'Up to 10,000+ lbs',
+        gradeValue: 'Custom Spec Build',
+        vanQty: 'Sized to Load',
+        description: 'Odd-sized machinery skids, oversized export crates, or specialized board spacing built directly to your engineering drawings in our Roselle mill.',
+        specs: {
+          'Dimensions': 'Any length up to 16+ feet',
+          'Styles': 'Open/Closed Crates, 2-Way Skids',
+          'Lumber': 'Oak, Mixed Hardwood, SYP, Plywood',
+          'Heat Treatment': 'ISPM-15 certification available',
+          'Prototyping': 'Fast sample builds available',
+          'Ideal For': 'Machinery, HVAC, Metals, OEM'
+        },
+        diagramType: 'crate'
+      }
+    ];
+
+    // Helper: Generate crisp inline SVG diagram per pallet type
+    function getPalletSvg(type) {
+      if (type === 'block') {
+        return `
+          <svg viewBox="0 0 260 110" class="w-48 h-24" aria-hidden="true">
+            <rect x="20" y="18" width="220" height="10" rx="2" fill="#d97706" stroke="#78350f"/>
+            <rect x="20" y="32" width="220" height="8" rx="1.5" fill="#b45309" stroke="#78350f"/>
+            <!-- 3 Heavy Blocks -->
+            <rect x="26" y="40" width="28" height="32" rx="2" fill="#92400e" stroke="#451a03"/>
+            <rect x="116" y="40" width="28" height="32" rx="2" fill="#92400e" stroke="#451a03"/>
+            <rect x="206" y="40" width="28" height="32" rx="2" fill="#92400e" stroke="#451a03"/>
+            <!-- Bottom Perimeter Runner -->
+            <rect x="20" y="72" width="220" height="9" rx="2" fill="#d97706" stroke="#78350f"/>
+            <text x="130" y="98" fill="#1B6B3A" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">TRUE 4-WAY BLOCK DESIGN</text>
+          </svg>
+        `;
+      }
+      if (type === 'ispm') {
+        return `
+          <svg viewBox="0 0 260 110" class="w-48 h-24" aria-hidden="true">
+            <rect x="20" y="20" width="220" height="9" rx="1.5" fill="#d97706" stroke="#78350f"/>
+            <rect x="24" y="29" width="16" height="34" fill="#92400e"/>
+            <rect x="122" y="29" width="16" height="34" fill="#92400e"/>
+            <rect x="220" y="29" width="16" height="34" fill="#92400e"/>
+            <rect x="20" y="63" width="220" height="8" rx="1.5" fill="#d97706" stroke="#78350f"/>
+            <!-- Official IPPC Stamp Box -->
+            <rect x="52" y="34" width="60" height="24" rx="2" fill="#ecfdf5" stroke="#1B6B3A" stroke-width="1.5"/>
+            <text x="82" y="45" fill="#1B6B3A" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">IPPC / HT</text>
+            <text x="82" y="54" fill="#0F1E2E" font-size="7" font-family="monospace" text-anchor="middle">ISPM-15</text>
+            <text x="130" y="95" fill="#1B6B3A" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">EXPORT HEAT-TREATED</text>
+          </svg>
+        `;
+      }
+      if (type === 'crate') {
+        return `
+          <svg viewBox="0 0 260 110" class="w-48 h-24" aria-hidden="true">
+            <rect x="45" y="14" width="170" height="62" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <line x1="45" y1="14" x2="215" y2="76" stroke="#d97706" stroke-width="2"/>
+            <line x1="215" y1="14" x2="45" y2="76" stroke="#d97706" stroke-width="2"/>
+            <rect x="45" y="14" width="170" height="62" fill="none" stroke="#78350f" stroke-width="2.5"/>
+            <rect x="38" y="76" width="184" height="8" rx="1.5" fill="#92400e"/>
+            <text x="130" y="100" fill="#0F1E2E" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">CUSTOM CAD CRATE / SKID</text>
+          </svg>
+        `;
+      }
+      // Default Stringer Diagram
+      return `
+        <svg viewBox="0 0 260 110" class="w-48 h-24" aria-hidden="true">
+          <rect x="20" y="20" width="220" height="9" rx="1.5" fill="#d97706" stroke="#78350f"/>
+          <rect x="24" y="29" width="14" height="32" fill="#92400e" stroke="#451a03"/>
+          <rect x="123" y="29" width="14" height="32" fill="#92400e" stroke="#451a03"/>
+          <rect x="222" y="29" width="14" height="32" fill="#92400e" stroke="#451a03"/>
+          <rect x="20" y="61" width="220" height="8" rx="1.5" fill="#d97706" stroke="#78350f"/>
+          <path d="M80 54 L80 42 M76 46 L80 41 L84 46" stroke="#1B6B3A" stroke-width="2" fill="none"/>
+          <path d="M180 54 L180 42 M176 46 L180 41 L184 46" stroke="#1B6B3A" stroke-width="2" fill="none"/>
+          <text x="130" y="93" fill="#0F1E2E" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">4-WAY STRINGER SPEC</text>
+        </svg>
+      `;
+    }
+
+    // Render Product Catalog Cards
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productGrid');
+      const filtered = filter === 'all'
+        ? palletCatalog
+        : palletCatalog.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden group">
+          <div>
+            <!-- Top Badge & Schematic Header -->
+            <div class="bg-slate-50 border-b border-slate-200 p-5 flex flex-col items-center relative">
+              <span class="self-start px-2.5 py-1 rounded-md text-[11px] font-extrabold tracking-wide ${item.badgeColor} mb-2">
+                ${item.badge}
+              </span>
+              <div class="my-1 transform group-hover:scale-105 transition-transform">
+                ${getPalletSvg(item.diagramType)}
+              </div>
+            </div>
+
+            <!-- Content Body -->
+            <div class="p-6 space-y-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-brand-navy leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  ${item.description}
+                </p>
+              </div>
+
+              <!-- Key Technical Specs Grid -->
+              <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 text-xs">
+                <div class="bg-slate-50 p-2.5 rounded-lg">
+                  <span class="text-slate-400 block text-[11px]">Dimensions</span>
+                  <strong class="text-brand-navy font-bold">${item.dimensions}</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-lg">
+                  <span class="text-slate-400 block text-[11px]">Entry Style</span>
+                  <strong class="text-brand-navy font-bold">${item.entry}</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-lg">
+                  <span class="text-slate-400 block text-[11px]">Dynamic / Static</span>
+                  <strong class="text-brand-green font-bold">${item.dynamicLoad} / ${item.staticLoad}</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-lg">
+                  <span class="text-slate-400 block text-[11px]">Truckload Est.</span>
+                  <strong class="text-brand-navy font-bold">${item.vanQty}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="px-6 pb-6 pt-2 flex items-center gap-2.5">
+            <button onclick="openSpecModal('${item.id}')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:border-brand-navy hover:text-brand-navy text-xs font-bold transition">
+              Full Specs
+            </button>
+            <button data-quote-id="${item.id}" class="add-to-quote-btn flex-1 py-2.5 px-4 rounded-xl bg-brand-green hover:bg-brand-greenLight text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              Add to Quote &rarr;
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.add-to-quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const product = palletCatalog.find(p => p.id === btn.dataset.quoteId);
+          if (product) {
+            selectProductForQuote(product.title, product.gradeValue, product.dimensions);
+          }
+        });
+      });
+    }
+
+    // Initialize Catalog & Filter Buttons
+    renderProducts('all');
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-brand-navy', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('active', 'bg-brand-navy', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    // Spec Modal Controls
+    function openSpecModal(productId) {
+      const item = palletCatalog.find(p => p.id === productId);
+      if (!item) return;
+
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDesc').textContent = item.description;
+      document.getElementById('modalDiagram').innerHTML = getPalletSvg(item.diagramType);
+
+      const specsHtml = Object.entries(item.specs).map(([k, v]) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <span class="block text-[11px] uppercase text-slate-400 font-semibold">${k}</span>
+          <span class="font-bold text-brand-navy mt-0.5 block">${v}</span>
+        </div>
+      `).join('');
+      document.getElementById('modalSpecsTable').innerHTML = specsHtml;
+
+      document.getElementById('modalAddQuoteBtn').onclick = () => {
+        closeSpecModal();
+        selectProductForQuote(item.title, item.gradeValue, item.dimensions);
+      };
+
+      const modal = document.getElementById('specModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSpecModal() {
+      const modal = document.getElementById('specModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('specModal').addEventListener('click', (e) => {
+      if (e.target.id === 'specModal') closeSpecModal();
+    });
+
+    // Interactive Truckload & Freight Calculator Logic
+    const calcConfigs = {
+      '53van': {
+        '48x40': { standard: { spots: 27, height: 20, unitWeight: 40 }, pinwheel: { spots: 28, height: 22, unitWeight: 40 } },
+        '48x48': { standard: { spots: 26, height: 18, unitWeight: 48 }, pinwheel: { spots: 26, height: 20, unitWeight: 48 } },
+        '42x42': { standard: { spots: 28, height: 20, unitWeight: 42 }, pinwheel: { spots: 30, height: 22, unitWeight: 42 } },
+        '48x42': { standard: { spots: 26, height: 20, unitWeight: 43 }, pinwheel: { spots: 28, height: 22, unitWeight: 43 } }
+      },
+      '26box': {
+        '48x40': { standard: { spots: 12, height: 16, unitWeight: 40 }, pinwheel: { spots: 14, height: 16, unitWeight: 40 } },
+        '48x48': { standard: { spots: 12, height: 15, unitWeight: 48 }, pinwheel: { spots: 12, height: 16, unitWeight: 48 } },
+        '42x42': { standard: { spots: 14, height: 16, unitWeight: 42 }, pinwheel: { spots: 14, height: 16, unitWeight: 42 } },
+        '48x42': { standard: { spots: 12, height: 16, unitWeight: 43 }, pinwheel: { spots: 13, height: 16, unitWeight: 43 } }
+      }
+    };
+
+    function updateTruckloadCalculator() {
+      const size = document.getElementById('calcSize').value;
+      const trailer = document.getElementById('calcTrailer').value;
+      const stack = document.getElementById('calcStack').value;
+      const qty = Math.max(1, parseInt(document.getElementById('calcQty').value || '540', 10));
+
+      const cfg = calcConfigs[trailer][size][stack];
+      const maxPerLoad = cfg.spots * cfg.height;
+      const loadsNeeded = (qty / maxPerLoad).toFixed(1);
+      const totalWeight = (qty * cfg.unitWeight).toLocaleString();
+      const remainderPct = Math.round(((qty % maxPerLoad) || maxPerLoad) / maxPerLoad * 100);
+
+      document.getElementById('resMaxPerLoad').textContent = maxPerLoad.toLocaleString();
+      document.getElementById('resTruckloads').textContent = loadsNeeded;
+      document.getElementById('resWeight').textContent = `~${totalWeight} lbs`;
+      document.getElementById('resUtilization').textContent =
+        qty % maxPerLoad === 0
+          ? '100% Full Truckload (FTL)'
+          : `${remainderPct}% Last Load Fill`;
+      document.getElementById('calcDiagramLabel').textContent =
+        `${cfg.spots} Floor Spots × ${cfg.height} Stack Height`;
+
+      // Render visual floor spots
+      const visualGrid = document.getElementById('trailerVisualGrid');
+      visualGrid.style.gridTemplateColumns = `repeat(${Math.ceil(cfg.spots / 2)}, minmax(0, 1fr))`;
+      visualGrid.innerHTML = Array.from({ length: cfg.spots }).map((_, idx) => `
+        <div class="h-6 rounded bg-amber-500/90 border border-amber-700 flex items-center justify-center text-[9px] font-bold text-slate-950" title="Floor Stack #${idx + 1} (${cfg.height} pallets)">
+          ${cfg.height}
+        </div>
+      `).join('');
+    }
+
+    ['calcSize', 'calcTrailer', 'calcStack', 'calcQty'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateTruckloadCalculator);
+    });
+    updateTruckloadCalculator();
+
+    // Transfer Calculator Results to Quote Form
+    document.getElementById('transferCalcToQuote').addEventListener('click', () => {
+      const sizeMap = {
+        '48x40': { product: '48" × 40" New GMA 4-Way Stringer Pallet', grade: 'New Hardwood / Softwood', dim: '48" × 40"' },
+        '48x48': { product: '42" × 42" & 48" × 48" Block & Drum Pallets', grade: 'New Hardwood / Softwood', dim: '48" × 48"' },
+        '42x42': { product: '42" × 42" & 48" × 48" Block & Drum Pallets', grade: 'New Hardwood / Softwood', dim: '42" × 42"' },
+        '48x42': { product: 'Custom Wood Pallets, Skids & Shipping Crates', grade: 'Custom Spec Build', dim: '48" × 42"' }
+      };
+      const sizeKey = document.getElementById('calcSize').value;
+      const qty = Math.max(10, parseInt(document.getElementById('calcQty').value || '540', 10));
+      const trailerText = document.getElementById('calcTrailer').selectedOptions[0].text;
+      const loads = document.getElementById('resTruckloads').textContent;
+
+      switchFormTab('quote');
+      addOrUpdateQuoteLineItem({
+        product: sizeMap[sizeKey].product,
+        grade: sizeMap[sizeKey].grade,
+        dimensions: sizeMap[sizeKey].dim,
+        qty: qty,
+        heatTreat: false
+      });
+
+      const notesEl = document.getElementById('qNotes');
+      const calcNote = `Truckload Estimator: ${qty} pallets (${loads} loads via ${trailerText}).`;
+      notesEl.value = notesEl.value ? `${notesEl.value}\n${calcNote}` : calcNote;
+
+      const banner = document.getElementById('quotePrefillBanner');
+      document.getElementById('quotePrefillText').textContent = `Added ${qty} units of ${sizeMap[sizeKey].dim} pallets to your quote (${quoteLineItems.length} total item${quoteLineItems.length > 1 ? 's' : ''}).`;
+      banner.classList.remove('hidden');
+
+      document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Multi-Pallet Quote Line Items State & Management
+    let quoteLineItems = [
+      {
+        id: 'li-' + Date.now(),
+        product: '48" × 40" New GMA 4-Way Stringer Pallet',
+        grade: 'New Hardwood / Softwood',
+        dimensions: '48" × 40"',
+        qty: 540,
+        heatTreat: false
+      }
+    ];
+
+    const productOptionsList = [
+      '48" × 40" New GMA 4-Way Stringer Pallet',
+      '48" × 40" Grade A (#1) Reconditioned GMA',
+      '48" × 40" Grade B (#2) Reconditioned GMA',
+      '42" × 42" & 48" × 48" Block & Drum Pallets',
+      'ISPM-15 Certified Heat-Treated Export Pallets',
+      'Custom Wood Pallets, Skids & Shipping Crates'
+    ];
+
+    const gradeOptionsList = [
+      'New Hardwood / Softwood',
+      'Grade A Reconditioned',
+      'Grade B Reconditioned',
+      'Heat-Treated Certified',
+      'Custom Spec Build'
+    ];
+
+    function updateQuoteBadges() {
+      const totalItems = quoteLineItems.length;
+      const totalUnits = quoteLineItems.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+      const navBadge = document.getElementById('navQuoteCount');
+      const mobileBadge = document.getElementById('mobileQuoteCount');
+      const totalBanner = document.getElementById('totalQuoteUnitsBadge');
+      const addBtnLabel = document.getElementById('addLineItemBtnLabel');
+      const clearAllBtn = document.getElementById('clearAllLineItemsBtn');
+
+      if (navBadge) navBadge.textContent = totalItems;
+      if (mobileBadge) mobileBadge.textContent = totalItems;
+      if (totalBanner) {
+        totalBanner.textContent = `Total: ${totalUnits.toLocaleString()} Pallets (${totalItems} Line Item${totalItems === 1 ? '' : 's'})`;
+      }
+      if (addBtnLabel) {
+        addBtnLabel.textContent = totalItems === 0 ? '+ Add Pallet Type' : '+ Add Another Pallet Type';
+      }
+      if (clearAllBtn) {
+        clearAllBtn.classList.toggle('hidden', totalItems === 0);
+      }
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderQuoteLineItems() {
+      const container = document.getElementById('quoteLineItemsContainer');
+      if (!container) return;
+
+      if (quoteLineItems.length === 0) {
+        container.innerHTML = `
+          <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-6 text-center space-y-2">
+            <p class="font-display font-bold text-sm text-brand-navy">No pallet line items selected yet</p>
+            <p class="text-xs text-slate-500">Click <strong>"+ Add Pallet Type"</strong> below or select any pallet from the catalog above to start your fresh quote.</p>
+          </div>
+        `;
+        updateQuoteBadges();
+        return;
+      }
+
+      container.innerHTML = quoteLineItems.map((item, index) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4 relative" data-line-id="${item.id}">
+          <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-navy flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-brand-navy text-white text-[11px] flex items-center justify-center">${index + 1}</span>
+              Pallet Line Item #${index + 1}
+            </span>
+            <button type="button" onclick="removeQuoteLineItem('${item.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800 inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-rose-50 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>Remove</span>
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Pallet Type / Model *</label>
+              <select onchange="updateLineItemField('${item.id}', 'product', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none">
+                ${productOptionsList.map(opt => `<option value="${escapeHtmlAttr(opt)}" ${item.product === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Condition / Spec *</label>
+              <select onchange="updateLineItemField('${item.id}', 'grade', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none">
+                ${gradeOptionsList.map(opt => `<option value="${escapeHtmlAttr(opt)}" ${item.grade === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Dimensions *</label>
+              <input type="text" required value="${escapeHtmlAttr(item.dimensions)}" oninput="updateLineItemField('${item.id}', 'dimensions', this.value)" placeholder='48" × 40"' class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Quantity *</label>
+              <input type="number" min="10" required value="${item.qty}" oninput="updateLineItemField('${item.id}', 'qty', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-brand-navy focus:ring-2 focus:ring-brand-green focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="checkbox" ${item.heatTreat ? 'checked' : ''} onchange="updateLineItemField('${item.id}', 'heatTreat', this.checked)" class="w-4 h-4 rounded text-brand-green focus:ring-brand-green" />
+              <span>ISPM-15 Heat-Treated &amp; IPPC Export Stamped for this line item</span>
+            </label>
+          </div>
+        </div>
+      `).join('');
+
+      updateQuoteBadges();
+    }
+
+    function updateLineItemField(id, field, value) {
+      const target = quoteLineItems.find(item => item.id === id);
+      if (!target) return;
+      target[field] = field === 'qty' ? (parseInt(value, 10) || 0) : value;
+      if (field === 'product' && String(value).includes('ISPM-15')) {
+        target.heatTreat = true;
+        renderQuoteLineItems();
+        return;
+      }
+      updateQuoteBadges();
+    }
+
+    function removeQuoteLineItem(id) {
+      quoteLineItems = quoteLineItems.filter(item => item.id !== id);
+      renderQuoteLineItems();
+    }
+
+    document.getElementById('clearAllLineItemsBtn').addEventListener('click', () => {
+      quoteLineItems = [];
+      document.getElementById('quotePrefillBanner').classList.add('hidden');
+      renderQuoteLineItems();
+    });
+
+    function addOrUpdateQuoteLineItem(newItem) {
+      const cleanDim = String(newItem.dimensions || '').replace(/&quot;/g, '"');
+      const existing = quoteLineItems.find(
+        item => item.product === newItem.product && item.dimensions === cleanDim && item.grade === newItem.grade
+      );
+
+      if (existing) {
+        existing.qty = (parseInt(existing.qty, 10) || 0) + (parseInt(newItem.qty, 10) || 250);
+        if (newItem.heatTreat) existing.heatTreat = true;
+      } else {
+        quoteLineItems.push({
+          id: 'li-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          product: newItem.product,
+          grade: newItem.grade || 'New Hardwood / Softwood',
+          dimensions: cleanDim || '48" × 40"',
+          qty: parseInt(newItem.qty, 10) || 250,
+          heatTreat: Boolean(newItem.heatTreat)
+        });
+      }
+      renderQuoteLineItems();
+    }
+
+    document.getElementById('addLineItemBtn').addEventListener('click', () => {
+      const isFirstItem = quoteLineItems.length === 0;
+      quoteLineItems.push({
+        id: 'li-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        product: isFirstItem ? '48" × 40" New GMA 4-Way Stringer Pallet' : '48" × 40" Grade A (#1) Reconditioned GMA',
+        grade: isFirstItem ? 'New Hardwood / Softwood' : 'Grade A Reconditioned',
+        dimensions: '48" × 40"',
+        qty: isFirstItem ? 540 : 250,
+        heatTreat: false
+      });
+      renderQuoteLineItems();
+    });
+
+    // Initialize Line Items UI
+    renderQuoteLineItems();
+
+    // Select Specific Product Card into Quote Form (Appends or Increments Line Item)
+    function selectProductForQuote(productName, gradeVal, dimensions) {
+      switchFormTab('quote');
+      const cleanDim = dimensions.replace(/&quot;/g, '"');
+      const isIspm = productName.includes('ISPM-15');
+
+      addOrUpdateQuoteLineItem({
+        product: productName,
+        grade: gradeVal,
+        dimensions: cleanDim,
+        qty: 250,
+        heatTreat: isIspm
+      });
+
+      const banner = document.getElementById('quotePrefillBanner');
+      document.getElementById('quotePrefillText').textContent = `Added "${productName}" (${cleanDim}) — your quote now has ${quoteLineItems.length} pallet line item${quoteLineItems.length === 1 ? '' : 's'}.`;
+      banner.classList.remove('hidden');
+
+      document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Dual-Tab Quote / Buyback Switcher
+    function switchFormTab(mode) {
+      const quoteForm = document.getElementById('quoteForm');
+      const buybackForm = document.getElementById('buybackForm');
+      const confirmation = document.getElementById('formConfirmation');
+      const tabQuote = document.getElementById('tabBtnQuote');
+      const tabBuyback = document.getElementById('tabBtnBuyback');
+
+      confirmation.classList.add('hidden');
+
+      if (mode === 'quote') {
+        quoteForm.classList.remove('hidden');
+        buybackForm.classList.add('hidden');
+        tabQuote.classList.add('border-brand-green', 'bg-white', 'text-brand-navy');
+        tabQuote.classList.remove('border-transparent', 'text-slate-500');
+        tabBuyback.classList.remove('border-brand-amber', 'bg-white', 'text-brand-navy');
+        tabBuyback.classList.add('border-transparent', 'text-slate-500');
+      } else {
+        buybackForm.classList.remove('hidden');
+        quoteForm.classList.add('hidden');
+        tabBuyback.classList.add('border-brand-amber', 'bg-white', 'text-brand-navy');
+        tabBuyback.classList.remove('border-transparent', 'text-slate-500');
+        tabQuote.classList.remove('border-brand-green', 'bg-white', 'text-brand-navy');
+        tabQuote.classList.add('border-transparent', 'text-slate-500');
+      }
+    }
+
+    function openQuoteTab(mode) {
+      switchFormTab(mode);
+      document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Handle Multi-Item Quote Form Submission
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (quoteLineItems.length === 0) {
+        const banner = document.getElementById('quotePrefillBanner');
+        document.getElementById('quotePrefillText').textContent = 'Please add at least one pallet line item before submitting your quote.';
+        banner.classList.remove('hidden');
+        return;
+      }
+      const refNum = 'MP-' + Math.floor(10000 + Math.random() * 90000);
+      const zip = document.getElementById('qZip').value;
+      const company = document.getElementById('qCompany').value;
+      const totalUnits = quoteLineItems.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+
+      const lineItemsSummaryHtml = quoteLineItems.map((item, idx) => `
+        <div class="py-1.5 ${idx > 0 ? 'border-t border-slate-200' : ''}">
+          <div class="font-bold text-brand-navy">${idx + 1}. ${item.product}</div>
+          <div class="text-xs text-slate-600">
+            Spec: ${item.grade} &bull; Dim: ${item.dimensions} &bull; Qty: <strong>${Number(item.qty).toLocaleString()}</strong>
+            ${item.heatTreat ? ' &bull; <span class="text-brand-green font-bold">ISPM-15 HT</span>' : ''}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('quoteForm').classList.add('hidden');
+      document.getElementById('receiptRef').textContent = `QUOTE REF #${refNum}`;
+      document.getElementById('receiptTitle').textContent = 'Multi-Item Pallet Quote Submitted!';
+      document.getElementById('receiptSummary').textContent =
+        `Thank you, ${company}. Our Roselle, NJ estimating desk is preparing delivered pricing for ${quoteLineItems.length} pallet line item${quoteLineItems.length === 1 ? '' : 's'} (${totalUnits.toLocaleString()} total units) to ZIP ${zip}.`;
+      document.getElementById('receiptDetailsBox').innerHTML = `
+        <div class="mb-2 pb-1 border-b border-slate-300 font-bold text-xs uppercase tracking-wider text-slate-500">
+          Requested Pallet Line Items (${quoteLineItems.length})
+        </div>
+        ${lineItemsSummaryHtml}
+        <div class="pt-2 mt-2 border-t border-slate-300 text-xs">
+          <strong>Delivery Destination:</strong> ZIP ${zip} &bull; <strong>Schedule:</strong> ${document.getElementById('qFreq').value}
+        </div>
+      `;
+      document.getElementById('formConfirmation').classList.remove('hidden');
+    });
+
+    // Handle Buyback Form Submission
+    const bForkliftCheckbox = document.getElementById('bForklift');
+    const bForkliftLabel = document.getElementById('bForkliftLabel');
+    if (bForkliftCheckbox && bForkliftLabel) {
+      bForkliftCheckbox.addEventListener('change', () => {
+        bForkliftLabel.textContent = bForkliftCheckbox.checked ? 'Yes — Forklift On-Site' : 'No — Liftgate / Driver Assist Needed';
+      });
+    }
+
+    document.getElementById('buybackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const refNum = 'REC-' + Math.floor(10000 + Math.random() * 90000);
+      const qty = document.getElementById('bQty').value;
+      const size = document.getElementById('bSize').value;
+      const loc = document.getElementById('bLocation').value;
+      const company = document.getElementById('bCompany').value;
+      const hasForklift = document.getElementById('bForklift').checked ? 'Yes (Forklift On-Site)' : 'No (Liftgate / Driver Assist Needed)';
+
+      document.getElementById('buybackForm').classList.add('hidden');
+      document.getElementById('receiptRef').textContent = `RECOVERY REF #${refNum}`;
+      document.getElementById('receiptTitle').textContent = 'Surplus Pallet Pickup Request Received!';
+      document.getElementById('receiptSummary').textContent =
+        `Thank you, ${company}. Our Tri-State core recovery dispatcher is reviewing your pickup location in ${loc} and will contact you shortly to schedule trailer retrieval.`;
+      document.getElementById('receiptDetailsBox').innerHTML = `
+        <div><strong>Estimated Core Count:</strong> ${qty} pallets</div>
+        <div><strong>Pallet Size &amp; Condition:</strong> ${size} (${document.getElementById('bCondition').value})</div>
+        <div><strong>Loading Dock:</strong> ${document.getElementById('bDock').value}</div>
+        <div><strong>Forklift On-Site:</strong> ${hasForklift}</div>
+        <div><strong>Pickup Location:</strong> ${loc}</div>
+      `;
+      document.getElementById('formConfirmation').classList.remove('hidden');
+    });
+
+    function resetQuoteForms() {
+      document.getElementById('quoteForm').reset();
+      document.getElementById('buybackForm').reset();
+      if (bForkliftLabel) bForkliftLabel.textContent = 'Yes — Forklift On-Site';
+      quoteLineItems = [
+        {
+          id: 'li-' + Date.now(),
+          product: '48" × 40" New GMA 4-Way Stringer Pallet',
+          grade: 'New Hardwood / Softwood',
+          dimensions: '48" × 40"',
+          qty: 540,
+          heatTreat: false
+        }
+      ];
+      renderQuoteLineItems();
+      switchFormTab('quote');
+    }
+
+    // FAQ Accordion Logic
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const parent = trigger.parentElement;
+        const isActive = parent.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+        if (!isActive) parent.classList.add('active');
+      });
+    });
+
+    // Mobile Menu Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  </script>
+</body>
+</html>
