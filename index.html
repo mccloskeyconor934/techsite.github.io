@@ -429,14 +429,6 @@
       color: var(--text);
     }
 
-    .clean-date-input {
-      width: auto;
-      min-width: 168px;
-      min-height: 40px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     .clean-date-quick-btns {
       display: flex;
       flex-wrap: wrap;
@@ -469,16 +461,6 @@
       background: var(--primary-soft);
       padding: 0.22rem 0.6rem;
       border-radius: 999px;
-    }
-
-    .clean-date-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .clean-date-input {
-      width: auto;
-      min-width: 165px;
     }
 
     .counter-carousel-box {
@@ -790,7 +772,7 @@
     }
 
     .paper-locked-field {
-      opacity: 0.72;
+      opacity: 0.78;
       background: var(--surface-alt) !important;
       cursor: not-allowed;
     }
@@ -892,19 +874,6 @@
       font-size: 0.9rem;
       max-width: 560px;
       margin: 0 auto 1rem;
-    }
-
-    .lock-gate-unlock-row {
-      display: flex;
-      flex-wrap: wrap;
-      max-width: 520px;
-      margin: 0 auto;
-      gap: 0.5rem;
-    }
-
-    .lock-gate-unlock-row .input-control {
-      flex: 1;
-      min-width: 220px;
     }
 
     .mode-notice-banner, .milestone-alert-banner, .handoff-strip {
@@ -1211,35 +1180,9 @@
 
       .topbar-actions .btn,
       .topbar-actions .pairing-pill {
-        min-height: 34px;
+        min-height: 36px;
         padding: 0.28rem 0.62rem;
         font-size: 0.76rem;
-      }
-    }
-
-    /* Mobile Responsive Polish & Touch Targets */
-    @media (max-width: 640px) {
-      .workspace-container {
-        margin: 0.85rem auto 2.5rem;
-        padding: 0 0.75rem;
-        gap: 0.85rem;
-      }
-
-      .brand-title {
-        font-size: 0.96rem;
-      }
-
-      .topbar-actions {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 0.4rem;
-      }
-
-      .topbar-actions .btn,
-      .topbar-actions .pairing-pill {
-        min-height: 36px;
-        padding: 0.3rem 0.65rem;
-        font-size: 0.78rem;
       }
 
       /* Prevent iOS Safari auto-zoom on inputs */
@@ -1266,11 +1209,6 @@
 
       .clean-date-controls,
       .clean-date-field-group {
-        width: 100%;
-      }
-
-      .clean-date-input {
-        flex: 1;
         width: 100%;
       }
 
@@ -1384,6 +1322,7 @@
       let peerRelayTimer = null;
       let peerRelayStatus = "local"; // "local" | "syncing" | "live"
       let lastSeenRelayNonce = "";
+      const processedSyncNonces = new Set();
 
       const COUNTER_VIEW_MODES = [
         { key: "days", label: "Total Days Sober" },
@@ -1651,6 +1590,8 @@
       /* ----------------------------------------------------------------------
          STATE INITIALIZATION, DISPLAY PREFS & PERSISTENCE
          ---------------------------------------------------------------------- */
+      const APP_SCHEMA_VERSION = 2;
+      const STORAGE_KEY_SHADOW_BACKUP = "bb_companion_shadow_backup_latest";
       let deviceRole = localStorage.getItem(STORAGE_KEY_ROLE) || "";
       let state = {};
       let displayPrefs = { theme: "light", fontSize: "normal" };
@@ -1679,6 +1620,7 @@
 
       function createDefaultSponseeState() {
         return {
+          schemaVersion: APP_SCHEMA_VERSION,
           nickname: "Sponsee",
           activeStep: 1,
           activeCardTab: "readings",
@@ -1710,10 +1652,57 @@
 
       function createDefaultSponsorState() {
         return {
+          schemaVersion: APP_SCHEMA_VERSION,
           activeStep: 1,
           activeSponseeId: "",
           sponsees: []
         };
+      }
+
+      /**
+       * Deep-merges new default schema fields into existing user data without
+       * ever erasing or truncating existing user entries, arrays, or nested objects.
+       */
+      function deepMergePreserveExisting(defaultsObj, existingObj) {
+        if (existingObj === null || existingObj === undefined) return defaultsObj;
+        if (Array.isArray(defaultsObj)) {
+          return Array.isArray(existingObj) ? existingObj : defaultsObj;
+        }
+        if (typeof defaultsObj === "object" && typeof existingObj === "object" && !Array.isArray(existingObj)) {
+          const merged = Object.assign({}, existingObj);
+          Object.keys(defaultsObj).forEach(k => {
+            if (!(k in merged) || merged[k] === undefined || merged[k] === null) {
+              merged[k] = defaultsObj[k];
+            } else if (
+              typeof defaultsObj[k] === "object" &&
+              defaultsObj[k] !== null &&
+              !Array.isArray(defaultsObj[k]) &&
+              typeof merged[k] === "object" &&
+              merged[k] !== null &&
+              !Array.isArray(merged[k])
+            ) {
+              merged[k] = deepMergePreserveExisting(defaultsObj[k], merged[k]);
+            }
+          });
+          return merged;
+        }
+        return existingObj;
+      }
+
+      function createPreMigrationShadowBackup() {
+        try {
+          const spRaw = localStorage.getItem(STORAGE_KEY_SPONSEE);
+          const srRaw = localStorage.getItem(STORAGE_KEY_SPONSOR);
+          if (!spRaw && !srRaw) return;
+          const shadowPayload = {
+            backedUpAt: new Date().toISOString(),
+            schemaVersion: APP_SCHEMA_VERSION,
+            role: localStorage.getItem(STORAGE_KEY_ROLE) || "",
+            sponseeState: spRaw ? JSON.parse(spRaw) : null,
+            sponsorState: srRaw ? JSON.parse(srRaw) : null
+          };
+          localStorage.setItem(STORAGE_KEY_SHADOW_BACKUP, JSON.stringify(shadowPayload));
+        } catch (e) {}
       }
 
       function loadStateForRole(role) {
@@ -1721,10 +1710,28 @@
         const key = role === "sponsor" ? STORAGE_KEY_SPONSOR : STORAGE_KEY_SPONSEE;
         const fallback = role === "sponsor" ? createDefaultSponsorState() : createDefaultSponseeState();
         try {
-          const raw = localStorage.getItem(key);
+          let raw = localStorage.getItem(key);
+          // Fallback recovery: if primary key is empty, inspect shadow backup
+          if (!raw) {
+            const shadowRaw = localStorage.getItem(STORAGE_KEY_SHADOW_BACKUP);
+            if (shadowRaw) {
+              const shadow = JSON.parse(shadowRaw);
+              const recovered = role === "sponsor" ? shadow.sponsorState : shadow.sponseeState;
+              if (recovered && typeof recovered === "object") {
+                raw = JSON.stringify(recovered);
+                localStorage.setItem(key, raw);
+              }
+            }
+          }
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
-          return Object.assign(fallback, parsed);
+          const migrated = deepMergePreserveExisting(fallback, parsed);
+          if ((parsed.schemaVersion || 1) < APP_SCHEMA_VERSION) {
+            createPreMigrationShadowBackup();
+            migrated.schemaVersion = APP_SCHEMA_VERSION;
+            localStorage.setItem(key, JSON.stringify(migrated));
+          }
+          return migrated;
         } catch (e) {
           return fallback;
         }
@@ -1733,43 +1740,27 @@
       function saveState(silent) {
         if (!deviceRole) return;
         const key = deviceRole === "sponsor" ? STORAGE_KEY_SPONSOR : STORAGE_KEY_SPONSEE;
+        state.schemaVersion = APP_SCHEMA_VERSION;
         if (deviceRole === "sponsee") {
           state.lastSavedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         }
         try {
           localStorage.setItem(key, JSON.stringify(state));
+          createPreMigrationShadowBackup();
         } catch (e) {
           if (!silent) showToast("Warning: Could not save to browser storage.");
         }
         updateTopbarChrome();
       }
 
-      function broadcastLiveSyncEvent(eventObj) {
-        if (!eventObj || typeof eventObj !== "object") return;
-        const packet = Object.assign({ ts: Date.now(), nonce: generateId("sync") }, eventObj);
-        try {
-          localStorage.setItem(STORAGE_KEY_LIVE_EVENT, JSON.stringify(packet));
-        } catch (e) {}
-        if (syncChannel) {
-          try { syncChannel.postMessage(packet); } catch (e) {}
-        }
-        // Persist in pair-keyed queue so paired sessions apply automatically without extra keys
-        if (packet.pairId) {
-          try {
-            const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
-            const q = rawQ ? JSON.parse(rawQ) : [];
-            q.push(packet);
-            localStorage.setItem(STORAGE_KEY_PAIR_QUEUE, JSON.stringify(q.slice(-30)));
-          } catch (e) {}
-        }
-      }
-
       function applyLiveSyncPacketToLocalSponsee(packet) {
         if (!packet || typeof packet !== "object") return false;
+        if (packet.nonce && processedSyncNonces.has(packet.nonce)) return false;
         let spState = loadStateForRole("sponsee");
         if (packet.pairId && spState.pairing && spState.pairing.linked && spState.pairing.pairId !== packet.pairId) {
           return false;
         }
+        if (packet.nonce) processedSyncNonces.add(packet.nonce);
         let changed = false;
 
         if (packet.type === "MODE_UPDATE" && packet.mode) {
@@ -1988,15 +1979,16 @@
               if (!wrapper || !wrapper.message) continue;
               const env = JSON.parse(wrapper.message);
               if (!env || env.pairId !== creds.pairId) continue;
-              if (env.nonce && env.nonce === lastSeenRelayNonce) continue;
+              if (env.nonce && (env.nonce === lastSeenRelayNonce || processedSyncNonces.has(env.nonce))) continue;
               const packet = await decryptRelayEnvelope(creds.pairId, creds.sharedKey, env);
               if (!packet || !packet.nonce) continue;
-              if (packet.nonce === lastSeenRelayNonce) continue;
+              if (packet.nonce === lastSeenRelayNonce || processedSyncNonces.has(packet.nonce)) continue;
               lastSeenRelayNonce = packet.nonce;
 
               if (deviceRole === "sponsee" && (packet.type === "SIGN_OFF_UNLOCK" || packet.type === "MODE_UPDATE")) {
                 applyLiveSyncPacketToLocalSponsee(packet);
               } else if (deviceRole === "sponsor" && packet.type === "SPONSEE_SNAPSHOT_PUSH" && packet.snapshot) {
+                processedSyncNonces.add(packet.nonce);
                 const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
                 if (targetSp && (!targetSp.lastRelayNonce || targetSp.lastRelayNonce !== packet.nonce)) {
                   targetSp.lastRelayNonce = packet.nonce;
@@ -2021,17 +2013,18 @@
           pollTwoDeviceRelayRoom();
         }, 5000);
       }
+
       function broadcastLiveSyncEvent(eventObj) {
         if (!eventObj || typeof eventObj !== "object") return;
         const packet = Object.assign({ ts: Date.now(), nonce: generateId("sync") }, eventObj);
         lastSeenRelayNonce = packet.nonce;
+        processedSyncNonces.add(packet.nonce);
         try {
           localStorage.setItem(STORAGE_KEY_LIVE_EVENT, JSON.stringify(packet));
         } catch (e) {}
         if (syncChannel) {
           try { syncChannel.postMessage(packet); } catch (e) {}
         }
-        // Persist in pair-keyed queue so paired sessions apply automatically without extra keys
         if (packet.pairId) {
           try {
             const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
@@ -2192,7 +2185,7 @@
 
       function formatCounterViewValue(metrics, modeKey) {
         if (!metrics || !metrics.hasDate) {
-          return { valueStr: "Set Clean Date", unitLabel: "Select your sobriety date above" };
+          return { valueStr: "Set Clean Date", unitLabel: "Enter your sobriety date above" };
         }
         if (modeKey === "seconds") {
           return {
@@ -2344,10 +2337,14 @@
           if (deviceRole !== "sponsee") {
             enterRoleWorkspace("sponsee", { suppressRender: true });
           }
-          state.sponsorAssignedMode = payload.mode === "pen_paper" ? "pen_paper" : "digital";
+          const nextMode = payload.mode === "pen_paper" ? "pen_paper" : "digital";
+          const changed = state.sponsorAssignedMode !== nextMode;
+          state.sponsorAssignedMode = nextMode;
           saveState(true);
           renderWorkspace();
-          showToast(`Mode updated to ${state.sponsorAssignedMode === "pen_paper" ? "Pen & Paper" : "Digital Companion"}.`);
+          if (changed) {
+            showToast(`Mode updated to ${nextMode === "pen_paper" ? "Pen & Paper" : "Digital Companion"}.`);
+          }
           return true;
         }
 
@@ -2694,9 +2691,15 @@
         ).join("");
 
         let formattedCleanDateDisplay = "";
+        let cdMonth = "";
+        let cdDay = "";
+        let cdYear = "";
         if (state.cleanDate) {
           const dp = state.cleanDate.split("-").map(Number);
           if (dp.length === 3 && dp[0] > 1900) {
+            cdYear = String(dp[0]);
+            cdMonth = String(dp[1]).padStart(2, "0");
+            cdDay = String(dp[2]).padStart(2, "0");
             const dtObj = new Date(dp[0], dp[1] - 1, dp[2]);
             if (!isNaN(dtObj.getTime())) {
               formattedCleanDateDisplay = dtObj.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
@@ -2752,8 +2755,18 @@
               <div class="clean-counter-body">
                 <div class="clean-date-controls">
                   <div class="clean-date-field-group">
-                    <label for="sponseeCleanDateInput" class="clean-date-label">Clean Date</label>
-                    <input id="sponseeCleanDateInput" type="date" max="${todayIso}" class="input-control clean-date-input" value="${escapeHtml(state.cleanDate || "")}" data-action="update-clean-date" />
+                    <span class="clean-date-label">Clean Date</span>
+                    <div style="display:inline-flex; align-items:center; gap:0.35rem;">
+                      <input id="cdMonthInput" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Clean Month" class="input-control" style="width:54px; text-align:center; padding:0.42rem 0.35rem; font-weight:600;" value="${escapeHtml(cdMonth)}" data-action="manual-clean-date-part" data-part="month" />
+                      <span style="font-weight:700; color:var(--text-muted);">/</span>
+                      <input id="cdDayInput" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Clean Day" class="input-control" style="width:54px; text-align:center; padding:0.42rem 0.35rem; font-weight:600;" value="${escapeHtml(cdDay)}" data-action="manual-clean-date-part" data-part="day" />
+                      <span style="font-weight:700; color:var(--text-muted);">/</span>
+                      <input id="cdYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Clean Year" class="input-control" style="width:74px; text-align:center; padding:0.42rem 0.35rem; font-weight:600;" value="${escapeHtml(cdYear)}" data-action="manual-clean-date-part" data-part="year" />
+                      <label title="Open Calendar Picker" style="position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface); cursor:pointer; font-size:0.76rem; font-weight:600;">
+                        Cal
+                        <input id="sponseeCleanDateInput" type="date" max="${todayIso}" value="${escapeHtml(state.cleanDate || "")}" data-action="update-clean-date" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;" />
+                      </label>
+                    </div>
                     ${formattedCleanDateDisplay ? `<span id="cleanDateFormattedBadge" class="clean-date-formatted-pill">${escapeHtml(formattedCleanDateDisplay)}</span>` : `<span id="cleanDateFormattedBadge" class="clean-date-formatted-pill" style="display:none;"></span>`}
                   </div>
                   <div class="clean-date-quick-btns">
@@ -2828,8 +2841,10 @@
         const activeStepNum = sanitizeStepNumber(state.activeStep || 1);
         const stepMeta = STEPS_DATA.find(s => s.number === activeStepNum) || STEPS_DATA[0];
         const isUnlocked = isStepUnlockedForSponsee(activeStepNum);
+        const isStepSignedOff = Boolean(state.completedSteps && state.completedSteps[activeStepNum]);
         const cardTab = state.activeCardTab || "readings";
         const isPaperMode = state.sponsorAssignedMode === "pen_paper";
+        const isFieldReadOnly = isPaperMode || isStepSignedOff;
 
         const stepPillsHtml = STEPS_DATA.map(s => {
           const unlocked = isStepUnlockedForSponsee(s.number);
@@ -2850,7 +2865,7 @@
             <div class="readings-panel-top">
               <span class="readings-badge">${doneReadingsCount} of ${readingsList.length} Complete</span>
               <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="switch-card-tab" data-tab="worksheet">
-                Continue to Step ${activeStepNum} Work &rarr;
+                ${isStepSignedOff ? `Review Step ${activeStepNum} Work &rarr;` : `Continue to Step ${activeStepNum} Work &rarr;`}
               </button>
             </div>
             <div class="readings-checklist">
@@ -2858,7 +2873,7 @@
                 const checked = Boolean(state.readingItemsCompleted && state.readingItemsCompleted[r.id]);
                 return `
                   <label class="reading-item-row ${checked ? "checked" : ""}">
-                    <input type="checkbox" ${checked ? "checked" : ""} data-action="toggle-reading-item" data-reading-id="${escapeHtml(r.id)}" />
+                    <input type="checkbox" ${checked ? "checked" : ""} ${isStepSignedOff ? "disabled" : ""} data-action="toggle-reading-item" data-reading-id="${escapeHtml(r.id)}" />
                     <div class="reading-item-body">
                       <div class="reading-item-head">
                         <strong>${escapeHtml(r.title)}</strong>
@@ -2871,17 +2886,19 @@
               }).join("")}
             </div>
             <div class="margin-notes-box">
-              <label for="stepReadingNoteInput">Key Takeaways &amp; Margin Notes (Step ${activeStepNum})${isPaperMode ? " — Read-Only in Pen & Paper Mode" : ""}</label>
-              <textarea id="stepReadingNoteInput" rows="3" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} placeholder="${isPaperMode ? "Pen & Paper Mode active: write margin notes in your physical notebook." : "Jot down Big Book passages or questions for your sponsor..."}" data-action="update-reading-note" data-step="${activeStepNum}">${escapeHtml((state.readingNotes && state.readingNotes[activeStepNum]) || "")}</textarea>
+              <label for="stepReadingNoteInput">Key Takeaways &amp; Margin Notes (Step ${activeStepNum})${isStepSignedOff ? " — Signed-Off Archive (Read-Only)" : (isPaperMode ? " — Read-Only in Pen & Paper Mode" : "")}</label>
+              <textarea id="stepReadingNoteInput" rows="3" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isPaperMode ? "Pen & Paper Mode active: write margin notes in your physical notebook." : "Jot down Big Book passages or questions for your sponsor...")}" data-action="update-reading-note" data-step="${activeStepNum}">${escapeHtml((state.readingNotes && state.readingNotes[activeStepNum]) || "")}</textarea>
             </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.25rem; padding-top:0.75rem; border-top:1px solid var(--border);">
-              <span style="font-size:0.8rem; color:var(--text-muted);">
-                ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
-              </span>
-              <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${activeStepNum} Readings">
-                Save Step ${activeStepNum} Readings
-              </button>
-            </div>
+            ${isFieldReadOnly ? "" : `
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.25rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+                <span style="font-size:0.8rem; color:var(--text-muted);">
+                  ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
+                </span>
+                <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${activeStepNum} Readings">
+                  Save Step ${activeStepNum} Readings
+                </button>
+              </div>
+            `}
           </div>
         `;
 
@@ -2891,10 +2908,24 @@
             <p>Complete Step ${activeStepNum - 1} with your sponsor first. Once your sponsor clicks <strong>Sign Off &amp; Archive Step ${activeStepNum - 1}</strong> on their side, Step ${activeStepNum} unlocks here automatically—no extra key needed.</p>
             <button type="button" class="btn btn-secondary" data-action="check-sponsor-sync">Refresh Sync Status</button>
           </div>
-        ` : (activeStepNum === 4 ? renderStep4WorksheetHtml(isPaperMode) : renderStandardStepWorksheetHtml(stepMeta, isPaperMode));
+        ` : (activeStepNum === 4 ? renderStep4WorksheetHtml(isFieldReadOnly, isStepSignedOff) : renderStandardStepWorksheetHtml(stepMeta, isFieldReadOnly, isStepSignedOff));
 
         return `
           <div class="workspace-container">
+            ${isStepSignedOff ? `
+              <div class="milestone-alert-banner">
+                <div>
+                  <strong>Step ${activeStepNum} Signed Off by Sponsor — Archived View</strong>
+                  <span>You can review all of your completed Step ${activeStepNum} readings, notes, and answers below anytime.</span>
+                </div>
+                ${activeStepNum < 12 ? `
+                  <button type="button" class="btn btn-primary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="select-step" data-step="${activeStepNum + 1}">
+                    Go to Step ${activeStepNum + 1} &rarr;
+                  </button>
+                ` : ""}
+              </div>
+            ` : ""}
+
             ${isPaperMode ? `
               <div class="mode-notice-banner">
                 <strong>Pen &amp; Paper Mode (Set by Sponsor):</strong> Text entry fields are locked so you can write your inventory and answers in a physical notebook. All Big Book reading assignments and reflection questions remain open below for reference.
@@ -2938,36 +2969,36 @@
         `;
       }
 
-      function renderStandardStepWorksheetHtml(stepMeta, isPaperMode) {
+      function renderStandardStepWorksheetHtml(stepMeta, isFieldReadOnly, isStepSignedOff) {
         const ws = (state.stepWorksheets && state.stepWorksheets[stepMeta.number]) || {};
         const prompts = stepMeta.prompts || [];
         const amendsHtml = (stepMeta.number === 8 || stepMeta.number === 9)
-          ? renderAmendsLedgerHtml(isPaperMode)
+          ? renderAmendsLedgerHtml(isFieldReadOnly)
           : "";
         return `
           <div class="worksheet-prompts-stack">
             ${prompts.map(p => `
               <div class="prompt-field-card">
                 <label for="ws_${escapeHtml(p.id)}">${escapeHtml(p.label)}</label>
-                <textarea id="ws_${escapeHtml(p.id)}" rows="4" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} placeholder="${isPaperMode ? "Pen & Paper Mode active: answer this question in your physical notebook." : escapeHtml(p.placeholder)}" data-action="update-worksheet-field" data-step="${stepMeta.number}" data-field="${escapeHtml(p.id)}">${escapeHtml(ws[p.id] || "")}</textarea>
+                <textarea id="ws_${escapeHtml(p.id)}" rows="4" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isFieldReadOnly ? "Pen & Paper Mode active: answer this question in your physical notebook." : escapeHtml(p.placeholder))}" data-action="update-worksheet-field" data-step="${stepMeta.number}" data-field="${escapeHtml(p.id)}">${escapeHtml(ws[p.id] || "")}</textarea>
               </div>
             `).join("")}
             ${amendsHtml}
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.75rem; border-top:1px solid var(--border);">
-              <span style="font-size:0.8rem; color:var(--text-muted);">
-                ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
-              </span>
-              ${isPaperMode ? "" : `
+            ${isFieldReadOnly ? "" : `
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+                <span style="font-size:0.8rem; color:var(--text-muted);">
+                  ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
+                </span>
                 <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${stepMeta.number} Work">
                   Save Step ${stepMeta.number} Progress
                 </button>
-              `}
-            </div>
+              </div>
+            `}
           </div>
         `;
       }
 
-      function renderStep4WorksheetHtml(isPaperMode) {
+      function renderStep4WorksheetHtml(isFieldReadOnly, isStepSignedOff) {
         const subTab = state.step4SubTab || "4a";
         const stages = [
           { id: "4a", label: "4a: Resentments" },
@@ -2978,10 +3009,10 @@
         ];
         const s4 = state.step4 || createDefaultStep4();
         const unlockedStages = state.unlockedStep4Stages || { "4a": true };
-        const stageUnlocked = Boolean(unlockedStages[subTab]);
+        const stageUnlocked = Boolean(unlockedStages[subTab]) || Boolean(isStepSignedOff);
 
         const tabsHtml = stages.map(st => {
-          const ok = Boolean(unlockedStages[st.id]);
+          const ok = Boolean(unlockedStages[st.id]) || Boolean(isStepSignedOff);
           return `
             <button type="button" class="s4-stage-btn ${subTab === st.id ? "active" : ""} ${!ok ? "locked" : ""}" data-action="select-s4-stage" data-stage="${st.id}">
               ${escapeHtml(st.label)}${!ok ? " (Locked)" : ""}
@@ -3006,29 +3037,29 @@
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
                     <strong>Resentment #${idx + 1}</strong>
-                    ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
                   <div class="s4-grid-4">
                     <div>
                       <label>Col 1: I'm Resentful At</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.who || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="who" placeholder="Person, institution, or principle..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.who || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="who" placeholder="Person, institution, or principle..." />
                     </div>
                     <div>
                       <label>Col 2: The Cause</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.cause || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="cause" placeholder="What happened..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.cause || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="cause" placeholder="What happened..." />
                     </div>
                     <div>
                       <label>Col 3: Affects My</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.affects || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="affects" placeholder="Self-esteem, security, ambitions..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affects || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="affects" placeholder="Self-esteem, security, ambitions..." />
                     </div>
                     <div>
                       <label>Col 4: The Turnarounds (Where Was I at Fault?)</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.turnaround || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="Selfish, dishonest, self-seeking, frightened..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.turnaround || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="Selfish, dishonest, self-seeking, frightened..." />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="resentments">+ Add Resentment Row</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="resentments">+ Add Resentment Row</button>`}
             </div>
           `;
         } else if (subTab === "4b") {
@@ -3039,25 +3070,25 @@
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
                     <strong>Fear #${idx + 1}</strong>
-                    ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
                   <div class="s4-grid-3">
                     <div>
                       <label>The Fear</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" />
                     </div>
                     <div>
                       <label>Why Do I Have It?</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" />
                     </div>
                     <div>
                       <label>Where Did Self-Reliance Fail Me?</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear Row</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear Row</button>`}
             </div>
           `;
         } else if (subTab === "4c") {
@@ -3068,25 +3099,25 @@
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
                     <strong>Relationship #${idx + 1}</strong>
-                    ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
                   <div class="s4-grid-3">
                     <div>
                       <label>Person</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="person" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="person" />
                     </div>
                     <div>
                       <label>Where Was I Selfish, Dishonest, or Inconsiderate?</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
                     </div>
                     <div>
                       <label>Whom Did I Hurt / Unjustifiably Arouse Jealousy?</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.whoHurt || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whoHurt" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whoHurt || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whoHurt" />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="sexConduct">+ Add Relationship Row</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="sexConduct">+ Add Relationship Row</button>`}
             </div>
           `;
         } else if (subTab === "4d") {
@@ -3097,37 +3128,37 @@
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
                     <strong>Harm #${idx + 1}</strong>
-                    ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
                   <div class="s4-grid-3">
                     <div>
                       <label>Person Harmed</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="person" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="person" />
                     </div>
                     <div>
                       <label>What I Did</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.whatIDid || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="whatIDid" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whatIDid || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="whatIDid" />
                     </div>
                     <div>
                       <label>Where Was I at Fault?</label>
-                      <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="harmsDone">+ Add Harm Row</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="harmsDone">+ Add Harm Row</button>`}
             </div>
           `;
         } else {
           stageBodyHtml = `
             <div class="prompt-field-card">
               <label for="s4SexIdealInput">Stage 4e: My Sane &amp; Sound Sex Ideal (Big Book p. 69)</label>
-              <textarea id="s4SexIdealInput" rows="5" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} placeholder="${isPaperMode ? "Pen & Paper Mode active: write your sex ideal in your physical notebook." : "Define the kind of person you intend to be in relationships going forward..."}" data-action="update-s4-ideal">${escapeHtml(s4.sexIdeal || "")}</textarea>
+              <textarea id="s4SexIdealInput" rows="5" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isFieldReadOnly ? "Pen & Paper Mode active: write your sex ideal in your physical notebook." : "Define the kind of person you intend to be in relationships going forward...")}" data-action="update-s4-ideal">${escapeHtml(s4.sexIdeal || "")}</textarea>
             </div>
           `;
         }
 
-        const saveBarHtml = (stageUnlocked && !isPaperMode) ? `
+        const saveBarHtml = (stageUnlocked && !isFieldReadOnly) ? `
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:1rem; padding-top:0.75rem; border-top:1px solid var(--border);">
             <span style="font-size:0.8rem; color:var(--text-muted);">
               ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
@@ -3147,13 +3178,13 @@
         `;
       }
 
-      function renderAmendsLedgerHtml(isPaperMode) {
+      function renderAmendsLedgerHtml(isFieldReadOnly) {
         const list = Array.isArray(state.amendsList) ? state.amendsList : [];
         return `
           <div class="s4-list-wrap" style="margin-top:0.5rem;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
               <strong style="font-size:0.95rem;">Step 8–9 Amends Ledger</strong>
-              ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="add-amends-row">+ Add Person to Amends List</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="add-amends-row">+ Add Person to Amends List</button>`}
             </div>
             ${list.length === 0 ? `
               <p style="font-size:0.84rem; color:var(--text-muted);">No entries on your amends ledger yet. Add each person harmed from Step 4 to track willingness and amends status.</p>
@@ -3161,20 +3192,20 @@
               <div class="s4-entry-card">
                 <div class="s4-entry-head">
                   <strong>Amends Entry #${idx + 1}</strong>
-                  ${isPaperMode ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-amends-row" data-id="${escapeHtml(item.id)}">Remove</button>`}
+                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-amends-row" data-id="${escapeHtml(item.id)}">Remove</button>`}
                 </div>
                 <div class="s4-grid-4">
                   <div>
                     <label>Person or Institution Harmed</label>
-                    <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(item.person || "")}" data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="person" placeholder="Name..." />
+                    <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(item.person || "")}" data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="person" placeholder="Name..." />
                   </div>
                   <div>
                     <label>Nature of Harm Done</label>
-                    <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(item.harm || "")}" data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="harm" placeholder="What I did..." />
+                    <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(item.harm || "")}" data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="harm" placeholder="What I did..." />
                   </div>
                   <div>
                     <label>Amends Status</label>
-                    <select class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled" : ""} data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="status">
+                    <select class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled" : ""} data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="status">
                       <option value="willing" ${item.status === "willing" ? "selected" : ""}>Willing / Praying</option>
                       <option value="ready" ${item.status === "ready" ? "selected" : ""}>Ready for Direct Amend</option>
                       <option value="direct_made" ${item.status === "direct_made" ? "selected" : ""}>Direct Amend Made</option>
@@ -3184,7 +3215,7 @@
                   </div>
                   <div>
                     <label>Sponsor Guidance / Notes</label>
-                    <input type="text" class="input-control ${isPaperMode ? "paper-locked-field" : ""}" ${isPaperMode ? "disabled readonly" : ""} value="${escapeHtml(item.notes || "")}" data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="notes" placeholder="Plan or restitution notes..." />
+                    <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(item.notes || "")}" data-action="update-amends-row" data-id="${escapeHtml(item.id)}" data-key="notes" placeholder="Plan or restitution notes..." />
                   </div>
                 </div>
               </div>
@@ -4054,6 +4085,64 @@
           return;
         }
 
+        if (action === "apply-sponsee-pair") {
+          const inp = document.getElementById("sponseePairTokenInput");
+          if (inp && inp.value.trim()) {
+            try {
+              const ok = await handleIncomingLinkOrToken(inp.value.trim());
+              if (ok) closeModal();
+              else showToast("Invalid pairing link or token.");
+            } catch (err) {
+              showToast(err.message || "Could not link sponsor.");
+            }
+          } else {
+            showToast("Paste your sponsor's pairing link or BBPAIR1 token first.");
+          }
+          return;
+        }
+
+        if (action === "check-sponsor-sync") {
+          flushPairedQueueForSponsee();
+          await pollTwoDeviceRelayRoom();
+          renderWorkspace();
+          showToast("Checked for sponsor sign-off updates.");
+          return;
+        }
+
+        if (action === "select-step") {
+          state.activeStep = sanitizeStepNumber(target.getAttribute("data-step"));
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+
+        if (action === "share-text-payload") {
+          await copyOrSharePayload(target.getAttribute("data-payload"), true);
+          return;
+        }
+
+        if (action === "copy-text-payload") {
+          await copyOrSharePayload(target.getAttribute("data-payload"), false);
+          return;
+        }
+
+        if (action === "download-enc-file") {
+          const payload = target.getAttribute("data-payload");
+          if (payload) triggerDownload(`sponsee-step${state.activeStep || 1}-update.enc.json`, payload);
+          return;
+        }
+
+        if (action === "download-backup-json") {
+          const exportObj = {
+            app: "BigBookSponsorshipCompanion",
+            exportedAt: new Date().toISOString(),
+            sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null,
+            sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null
+          };
+          triggerDownload(`big-book-workstation-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportObj, null, 2));
+          return;
+        }
+
         if (action === "open-pairing-modal") { openPairingModal(); return; }
         if (action === "open-install-modal") { openInstallModal(); return; }
         if (action === "trigger-native-install") {
@@ -4066,19 +4155,6 @@
           }
           return;
         }
-        if (action === "set-quick-clean-date") {
-          const offsetDays = parseInt(target.getAttribute("data-offset") || "0", 10);
-          const d = new Date();
-          d.setDate(d.getDate() + offsetDays);
-          const yyyy = d.getFullYear();
-          const mm = String(d.getMonth() + 1).padStart(2, "0");
-          const dd = String(d.getDate()).padStart(2, "0");
-          state.cleanDate = `${yyyy}-${mm}-${dd}`;
-          saveState(true);
-          renderWorkspace();
-          showToast("Clean date updated.");
-          return;
-        }
         if (action === "clear-clean-date") {
           state.cleanDate = "";
           saveState(true);
@@ -4089,6 +4165,7 @@
         if (action === "open-display-modal") { openDisplayModal(); return; }
         if (action === "open-add-sponsee-modal") { openAddSponseeModal(); return; }
         if (action === "open-edit-sponsee-modal") { openEditSponseeModal(); return; }
+        if (action === "load-sample-sponsee") { loadSampleSponseeForSponsor(); return; }
         if (action === "open-send-update-modal") { openSendUpdateModal(); return; }
         if (action === "send-update-two-device") {
           if (!state.pairing || !state.pairing.linked) {
@@ -4307,6 +4384,7 @@
           const mode = target.getAttribute("data-mode") === "pen_paper" ? "pen_paper" : "digital";
           const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
           if (!activeSp) return;
+          if (activeSp.mode === mode) return;
           activeSp.mode = mode;
           broadcastLiveSyncEvent({
             type: "MODE_UPDATE",
@@ -4409,6 +4487,51 @@
           state.step4 = state.step4 || createDefaultStep4();
           state.step4.sexIdeal = target.value;
           saveState(true);
+          return;
+        }
+
+        if (action === "manual-clean-date-part") {
+          const part = target.getAttribute("data-part");
+          const digitsOnly = String(target.value || "").replace(/\D/g, "");
+          target.value = digitsOnly;
+
+          const mInp = document.getElementById("cdMonthInput");
+          const dInp = document.getElementById("cdDayInput");
+          const yInp = document.getElementById("cdYearInput");
+          if (!mInp || !dInp || !yInp) return;
+
+          if (part === "month" && digitsOnly.length === 2) dInp.focus();
+          if (part === "day" && digitsOnly.length === 2) yInp.focus();
+
+          const mm = mInp.value.trim();
+          const dd = dInp.value.trim();
+          const yyyy = yInp.value.trim();
+
+          if (mm.length >= 1 && dd.length >= 1 && yyyy.length === 4) {
+            const mNum = parseInt(mm, 10);
+            const dNum = parseInt(dd, 10);
+            const yNum = parseInt(yyyy, 10);
+            if (mNum >= 1 && mNum <= 12 && dNum >= 1 && dNum <= 31 && yNum >= 1935 && yNum <= 2100) {
+              const iso = `${String(yNum).padStart(4, "0")}-${String(mNum).padStart(2, "0")}-${String(dNum).padStart(2, "0")}`;
+              const checkDt = new Date(yNum, mNum - 1, dNum);
+              if (checkDt.getFullYear() === yNum && checkDt.getMonth() === mNum - 1 && checkDt.getDate() === dNum) {
+                state.cleanDate = iso;
+                saveState(true);
+                const badge = document.getElementById("cleanDateFormattedBadge");
+                if (badge) {
+                  badge.textContent = checkDt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+                  badge.style.display = "inline-block";
+                }
+                const calInp = document.getElementById("sponseeCleanDateInput");
+                if (calInp) calInp.value = iso;
+                const ticker = document.getElementById("liveSobrietyTicker");
+                if (ticker) {
+                  const metrics = computeCleanDateMetrics(iso);
+                  ticker.textContent = formatCounterViewValue(metrics, state.counterViewMode || "days").valueStr;
+                }
+              }
+            }
+          }
           return;
         }
       });
