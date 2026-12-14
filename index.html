@@ -1417,14 +1417,14 @@
           shortTitle: "Fearless & Thorough Moral Inventory",
           stepText: "Made a searching and fearless moral inventory of ourselves.",
           readingsList: [
-            { id: "r4_1", title: "How It Works (Inventory Instructions)", pages: "pp. 63–71", note: "Resentments, fears, sex conduct, harms done, and sex ideal." }
+            { id: "r4_1", title: "How It Works (Inventory Instructions)", pages: "pp. 63–71", note: "Resentments (Cols 1–3), Col 4 Turnarounds, Fear Affirmations, Sex Inventory, and Ideal Partner." }
           ],
           sponsorGuide: {
-            objective: "Guide the sponsee stage-by-stage (4a Resentments, 4b Fears, 4c Sex Conduct, 4d Harms Done, 4e Sex Ideal) with emphasis on Column 4: The Turnarounds.",
+            objective: "Guide the sponsee stage-by-stage (4a Resentments Cols 1–3, 4b The Turnarounds Col 4, 4c Fear Affirmations, 4d Sex Inventory, 4e Ideal Partner).",
             keyQuestions: [
-              "Resentments & Column 4 (pp. 64–67): Putting out of our minds the wrongs others did, where were we selfish, dishonest, self-seeking, and frightened?",
-              "Fears (pp. 67–68): Why do we have each fear? Wasn't it because self-reliance failed us?",
-              "Sex Conduct & Ideal (pp. 68–70): Where were we selfish or inconsiderate, whom did we hurt, and what is our sane and sound ideal?"
+              "Resentments & Turnarounds (pp. 64–67): After listing Columns 1–3 in 4a, put out of mind the wrongs others did in 4b and ask: where were we selfish, dishonest, self-seeking, and frightened?",
+              "Fear Affirmations (pp. 67–68): Why do we have each fear? Wasn't it because self-reliance failed us? Ask God to remove the fear and direct attention to what He would have us be.",
+              "Sex Inventory & Ideal Partner (pp. 68–70): Where were we selfish, dishonest, or inconsiderate, whom did we hurt, what should we have done instead, and what are the qualities of our ideal partner?"
             ],
             sponsorTip: "Review each stage (4a–4e) sequentially and sign off as you go so the sponsee stays focused without overwhelm."
           },
@@ -1611,9 +1611,8 @@
       function createDefaultStep4() {
         return {
           resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "" }],
-          fears: [{ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "" }],
-          sexConduct: [{ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "" }],
-          harmsDone: [{ id: generateId("harm"), person: "", whatIDid: "", whereAtFault: "" }],
+          fears: [{ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" }],
+          sexConduct: [{ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" }],
           sexIdeal: ""
         };
       }
@@ -2415,8 +2414,9 @@
         const doneReadings = allReadingIds.filter(id => Boolean(readMap[id])).length;
 
         const s4 = s.step4 || {};
-        const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.turnaround).length;
-        const fearCount = (s4.fears || []).filter(f => f.fear || f.why || f.selfRelianceFailed).length;
+        const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.affects).length;
+        const turnCount = (s4.resentments || []).filter(r => r.turnaround).length;
+        const fearCount = (s4.fears || []).filter(f => f.fear || f.why || f.selfRelianceFailed || f.affirmation).length;
         const sexCount = (s4.sexConduct || []).filter(x => x.person || x.whereAtFault || x.whoHurt).length;
         const harmCount = (s4.harmsDone || []).filter(h => h.person || h.whatIDid || h.whereAtFault).length;
         const idealCount = s4.sexIdeal && s4.sexIdeal.trim() ? 1 : 0;
@@ -2437,7 +2437,7 @@
         return {
           activeStepLabel,
           readingsLabel: `${doneReadings} / ${allReadingIds.length}`,
-          step4Total: resCount + fearCount + sexCount + harmCount + idealCount,
+          step4Total: resCount + turnCount + fearCount + sexCount + harmCount + idealCount,
           amendsCount,
           otherAnswersCount,
           lastSavedAt: s.sentAt || state.lastSavedAt || "Just now"
@@ -2624,9 +2624,8 @@
         }
 
         diffRowList(pS4.resentments, nS4.resentments, ["who", "cause", "affects", "turnaround"]);
-        diffRowList(pS4.fears, nS4.fears, ["fear", "why", "selfRelianceFailed"]);
-        diffRowList(pS4.sexConduct, nS4.sexConduct, ["person", "whereAtFault", "whoHurt"]);
-        diffRowList(pS4.harmsDone, nS4.harmsDone, ["person", "whatIDid", "whereAtFault"]);
+        diffRowList(pS4.fears, nS4.fears, ["fear", "why", "selfRelianceFailed", "affirmation"]);
+        diffRowList(pS4.sexConduct, nS4.sexConduct, ["person", "whereAtFault", "whoHurt", "whatInstead"]);
 
         const pIdeal = String(pS4.sexIdeal || "").trim();
         const nIdeal = String(nS4.sexIdeal || "").trim();
@@ -2638,33 +2637,33 @@
         }
 
         const pAmendsMap = new Map((prevSnap.amendsList || []).map(a => [a.id, a]));
-        (nextSnap.amendsList || []).forEach(a => {
-          if (!a.person && !a.harm && !a.notes) return;
-          const prevA = pAmendsMap.get(a.id);
-          if (!prevA) {
-            entries[a.id] = "NEW";
-            changedStepSet.add(8);
-            newCount += 1;
-          } else if (
-            prevA.person !== a.person ||
-            prevA.harm !== a.harm ||
-            prevA.status !== a.status ||
-            prevA.notes !== a.notes
-          ) {
-            entries[a.id] = "UPDATED";
-            changedStepSet.add(8);
-            updatedCount += 1;
-          }
+        const s4 = s.step4 || {};
+        const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.affects).length;
+        const turnCount = (s4.resentments || []).filter(r => r.turnaround).length;
+        const fearCount = (s4.fears || []).filter(f => f.fear || f.why || f.selfRelianceFailed || f.affirmation).length;
+        const sexCount = (s4.sexConduct || []).filter(x => x.person || x.whereAtFault || x.whoHurt || x.whatInstead).length;
+        const idealCount = s4.sexIdeal && s4.sexIdeal.trim() ? 1 : 0;
+
+        const amendsCount = Array.isArray(s.amendsList)
+          ? s.amendsList.filter(a => a.person || a.harm || a.notes).length
+          : 0;
+
+        let otherAnswersCount = 0;
+        const ws = s.stepWorksheets || {};
+        Object.keys(ws).forEach(stKey => {
+          const row = ws[stKey] || {};
+          Object.keys(row).forEach(qKey => {
+            if (String(row[qKey] || "").trim()) otherAnswersCount += 1;
+          });
         });
 
         return {
-          hasPrevious: true,
-          totalChanges: newCount + updatedCount,
-          newCount,
-          updatedCount,
-          changedSteps: Array.from(changedStepSet).sort((a, b) => a - b),
-          entries,
-          readingItems
+          activeStepLabel,
+          readingsLabel: `${doneReadings} / ${allReadingIds.length}`,
+          step4Total: resCount + turnCount + fearCount + sexCount + idealCount,
+          amendsCount,
+          otherAnswersCount,
+          lastSavedAt: s.sentAt || state.lastSavedAt || "Just now"
         };
       }
 
@@ -3001,11 +3000,11 @@
       function renderStep4WorksheetHtml(isFieldReadOnly, isStepSignedOff) {
         const subTab = state.step4SubTab || "4a";
         const stages = [
-          { id: "4a", label: "4a: Resentments" },
-          { id: "4b", label: "4b: Fears" },
-          { id: "4c", label: "4c: Sex Conduct" },
-          { id: "4d", label: "4d: Harms Done" },
-          { id: "4e", label: "4e: Sex Ideal" }
+          { id: "4a", label: "4a: Resentments (Cols 1–3)" },
+          { id: "4b", label: "4b: The Turnarounds (Col 4)" },
+          { id: "4c", label: "4c: Fear Affirmations" },
+          { id: "4d", label: "4d: Sex Inventory" },
+          { id: "4e", label: "4e: Ideal Partner" }
         ];
         const s4 = state.step4 || createDefaultStep4();
         const unlockedStages = state.unlockedStep4Stages || { "4a": true };
@@ -3033,13 +3032,14 @@
           const rows = s4.resentments || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
+              <p style="font-size:0.84rem; color:var(--text-muted);">List Columns 1–3 first (Big Book pp. 64–65). Once signed off by your sponsor, Stage <strong>4b: The Turnarounds</strong> will unlock for Column 4.</p>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
                     <strong>Resentment #${idx + 1}</strong>
                     ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
-                  <div class="s4-grid-4">
+                  <div class="s4-grid-3">
                     <div>
                       <label>Col 1: I'm Resentful At</label>
                       <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.who || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="who" placeholder="Person, institution, or principle..." />
@@ -3052,10 +3052,6 @@
                       <label>Col 3: Affects My</label>
                       <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affects || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="affects" placeholder="Self-esteem, security, ambitions..." />
                     </div>
-                    <div>
-                      <label>Col 4: The Turnarounds (Where Was I at Fault?)</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.turnaround || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="Selfish, dishonest, self-seeking, frightened..." />
-                    </div>
                   </div>
                 </div>
               `).join("")}
@@ -3063,97 +3059,114 @@
             </div>
           `;
         } else if (subTab === "4b") {
-          const rows = s4.fears || [];
+          const rows = s4.resentments || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              ${rows.map((row, idx) => `
+              <p style="font-size:0.84rem; color:var(--text-muted);"><strong>Column 4 — The Turnarounds (Big Book p. 67):</strong> Putting out of our minds the wrongs others did, resolutely look for our own mistakes. Where had we been selfish, dishonest, self-seeking, and frightened?</p>
+              ${rows.length === 0 ? `
+                <p style="font-size:0.84rem; color:var(--text-muted);">No resentments entered in 4a yet. Return to 4a to list resentments first.</p>
+              ` : rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Fear #${idx + 1}</strong>
-                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    <strong>Turnaround #${idx + 1}: ${escapeHtml(row.who || "(Resentment from 4a)")}</strong>
                   </div>
-                  <div class="s4-grid-3">
-                    <div>
-                      <label>The Fear</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" />
-                    </div>
-                    <div>
-                      <label>Why Do I Have It?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" />
-                    </div>
-                    <div>
-                      <label>Where Did Self-Reliance Fail Me?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" />
-                    </div>
+                  <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.55rem;">
+                    Cause: ${escapeHtml(row.cause || "-")} &bull; Affects: ${escapeHtml(row.affects || "-")}
+                  </p>
+                  <div>
+                    <label style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.3rem;">Col 4: The Turnarounds (Where Was I Selfish, Dishonest, Self-Seeking, or Frightened?)</label>
+                    <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="Examine your own part, motives, and fears in this situation...">${escapeHtml(row.turnaround || "")}</textarea>
                   </div>
                 </div>
               `).join("")}
-              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear Row</button>`}
             </div>
           `;
         } else if (subTab === "4c") {
-          const rows = s4.sexConduct || [];
+          const rows = s4.fears || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
+              <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
+                <strong style="font-size:0.86rem; color:var(--primary);">Big Book Fear Inventory &amp; Affirmation (pp. 67–68)</strong>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
+                  "We reviewed our fears thoroughly. We put them on paper, even though we had no resentment in connection with them. We asked ourselves why we had them. Wasn't it because self-reliance failed us? ... We ask Him to remove our fear and direct our attention to what He would have us be."
+                </p>
+              </div>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Relationship #${idx + 1}</strong>
-                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    <strong>Fear &amp; Affirmation #${idx + 1}</strong>
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
-                  <div class="s4-grid-3">
+                  <div class="s4-grid-4">
                     <div>
-                      <label>Person</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="person" />
+                      <label>The Fear</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" placeholder="What am I afraid of losing or not getting?" />
                     </div>
                     <div>
-                      <label>Where Was I Selfish, Dishonest, or Inconsiderate?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
+                      <label>Why Do I Have It?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" placeholder="Root belief or attachment..." />
                     </div>
                     <div>
-                      <label>Whom Did I Hurt / Unjustifiably Arouse Jealousy?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whoHurt || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whoHurt" />
+                      <label>Where Did Self-Reliance Fail Me?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" placeholder="How trying to manage alone fell short..." />
+                    </div>
+                    <div>
+                      <label>Fear Affirmation (What God Would Have Me Be — p. 68)</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affirmation || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="affirmation" placeholder="Trusting God, I choose to be..." />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="sexConduct">+ Add Relationship Row</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear Affirmation Row</button>`}
             </div>
           `;
         } else if (subTab === "4d") {
-          const rows = s4.harmsDone || [];
+          const rows = s4.sexConduct || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
+              <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
+                <strong style="font-size:0.86rem; color:var(--primary);">Big Book Sex Inventory (pp. 68–69)</strong>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
+                  "We reviewed our own conduct over the years past. Where had we been selfish, dishonest, or inconsiderate? Whom had we hurt? Did we unjustifiably arouse jealousy, suspicion or bitterness? Where were we at fault, what should we have done instead? We got this all down on paper and looked at it."
+                </p>
+              </div>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Harm #${idx + 1}</strong>
-                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    <strong>Sex Inventory #${idx + 1}</strong>
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
-                  <div class="s4-grid-3">
+                  <div class="s4-grid-4">
                     <div>
-                      <label>Person Harmed</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="person" />
+                      <label>Person</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="person" placeholder="Person involved..." />
                     </div>
                     <div>
-                      <label>What I Did</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whatIDid || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="whatIDid" />
+                      <label>Where Was I Selfish, Dishonest, or Inconsiderate?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" placeholder="Where was I at fault..." />
                     </div>
                     <div>
-                      <label>Where Was I at Fault?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="harmsDone" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
+                      <label>Whom Did I Hurt / Arouse Jealousy, Suspicion, or Bitterness?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whoHurt || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whoHurt" placeholder="Impact on others..." />
+                    </div>
+                    <div>
+                      <label>What Should I Have Done Instead?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whatInstead || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whatInstead" placeholder="Right conduct..." />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="harmsDone">+ Add Harm Row</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="sexConduct">+ Add Sex Inventory Row</button>`}
             </div>
           `;
         } else {
           stageBodyHtml = `
             <div class="prompt-field-card">
-              <label for="s4SexIdealInput">Stage 4e: My Sane &amp; Sound Sex Ideal (Big Book p. 69)</label>
-              <textarea id="s4SexIdealInput" rows="5" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isFieldReadOnly ? "Pen & Paper Mode active: write your sex ideal in your physical notebook." : "Define the kind of person you intend to be in relationships going forward...")}" data-action="update-s4-ideal">${escapeHtml(s4.sexIdeal || "")}</textarea>
+              <label for="s4SexIdealInput">Stage 4e: Ideal Partner &amp; Sane Relationship Qualities (Big Book p. 69)</label>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.55rem;">
+                Write out the qualities you seek in an ideal partner and the sane, sound ideal you strive to bring into a partnership.
+              </p>
+              <textarea id="s4SexIdealInput" rows="6" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isFieldReadOnly ? "Pen & Paper Mode active: write your ideal partner qualities in your physical notebook." : "List the qualities of your ideal partner (honesty, mutual respect, emotional maturity, spiritual alignment, kindness)...")}" data-action="update-s4-ideal">${escapeHtml(s4.sexIdeal || "")}</textarea>
             </div>
           `;
         }
@@ -3408,7 +3421,6 @@
             (s4.resentments || []).length +
             (s4.fears || []).length +
             (s4.sexConduct || []).length +
-            (s4.harmsDone || []).length +
             (s4.sexIdeal ? 1 : 0);
           if (totalRows === 0) {
             return `<div class="empty-snapshot-box"><p>Step 4 inventory rows are clear on your device (either not yet sent or automatically purged upon your sign-off).</p></div>`;
@@ -3424,23 +3436,17 @@
               `).join("")}
               ${(s4.fears || []).map((f, i) => `
                 <div class="s4-entry-card">
-                  <strong>Fear #${i + 1}: ${escapeHtml(f.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[f.id])}</strong>
-                  <p>Why: ${escapeHtml(f.why || "-")} | Self-Reliance Failed: ${escapeHtml(f.selfRelianceFailed || "-")}</p>
+                  <strong>Fear Affirmation #${i + 1}: ${escapeHtml(f.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[f.id])}</strong>
+                  <p>Why: ${escapeHtml(f.why || "-")} | Self-Reliance Failed: ${escapeHtml(f.selfRelianceFailed || "-")} | Affirmation (p. 68): ${escapeHtml(f.affirmation || "-")}</p>
                 </div>
               `).join("")}
               ${(s4.sexConduct || []).map((x, i) => `
                 <div class="s4-entry-card">
-                  <strong>Sex Conduct #${i + 1}: ${escapeHtml(x.person || "(Untitled)")} ${renderDiffTag(entriesDiff[x.id])}</strong>
-                  <p>Fault: ${escapeHtml(x.whereAtFault || "-")} | Hurt: ${escapeHtml(x.whoHurt || "-")}</p>
+                  <strong>Sex Inventory #${i + 1}: ${escapeHtml(x.person || "(Untitled)")} ${renderDiffTag(entriesDiff[x.id])}</strong>
+                  <p>Fault: ${escapeHtml(x.whereAtFault || "-")} | Hurt/Jealousy: ${escapeHtml(x.whoHurt || "-")} | Done Instead: ${escapeHtml(x.whatInstead || "-")}</p>
                 </div>
               `).join("")}
-              ${(s4.harmsDone || []).map((h, i) => `
-                <div class="s4-entry-card">
-                  <strong>Harm #${i + 1}: ${escapeHtml(h.person || "(Untitled)")} ${renderDiffTag(entriesDiff[h.id])}</strong>
-                  <p>What I Did: ${escapeHtml(h.whatIDid || "-")} | Fault: ${escapeHtml(h.whereAtFault || "-")}</p>
-                </div>
-              `).join("")}
-              ${s4.sexIdeal ? `<div class="s4-entry-card"><strong>Sex Ideal: ${renderDiffTag(entriesDiff["sexIdeal"])}</strong><p>${escapeHtml(s4.sexIdeal)}</p></div>` : ""}
+              ${s4.sexIdeal ? `<div class="s4-entry-card"><strong>Ideal Partner (4e): ${renderDiffTag(entriesDiff["sexIdeal"])}</strong><p>${escapeHtml(s4.sexIdeal)}</p></div>` : ""}
             </div>
           `;
         }
@@ -3875,11 +3881,11 @@
                 id: "sample_fear_1",
                 fear: "Financial insecurity and letting others down",
                 why: "Believing I have to control every outcome alone",
-                selfRelianceFailed: "Self-reliance led to chronic anxiety and isolation."
+                selfRelianceFailed: "Self-reliance led to chronic anxiety and isolation.",
+                affirmation: "Trusting God to provide, I choose to be honest, diligent, and of service to others."
               }
             ],
             sexConduct: [],
-            harmsDone: [],
             sexIdeal: ""
           }
         };
@@ -3959,10 +3965,12 @@
 
         if (activeSp.receivedSnapshot && activeSp.receivedSnapshot.step4) {
           const s4 = activeSp.receivedSnapshot.step4;
-          if (stage === "4a") s4.resentments = [];
-          if (stage === "4b") s4.fears = [];
-          if (stage === "4c") s4.sexConduct = [];
-          if (stage === "4d") s4.harmsDone = [];
+          if (stage === "4a") {
+            s4.resentments = (s4.resentments || []).map(r => Object.assign({}, r, { who: "", cause: "", affects: "" }));
+          }
+          if (stage === "4b") s4.resentments = [];
+          if (stage === "4c") s4.fears = [];
+          if (stage === "4d") s4.sexConduct = [];
           if (stage === "4e") s4.sexIdeal = "";
         }
 
@@ -4354,9 +4362,8 @@
           state.step4 = state.step4 || createDefaultStep4();
           state.step4[listName] = state.step4[listName] || [];
           if (listName === "resentments") state.step4.resentments.push({ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "" });
-          if (listName === "fears") state.step4.fears.push({ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "" });
-          if (listName === "sexConduct") state.step4.sexConduct.push({ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "" });
-          if (listName === "harmsDone") state.step4.harmsDone.push({ id: generateId("harm"), person: "", whatIDid: "", whereAtFault: "" });
+          if (listName === "fears") state.step4.fears.push({ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" });
+          if (listName === "sexConduct") state.step4.sexConduct.push({ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" });
           saveState(true);
           renderWorkspace();
           return;
