@@ -614,10 +614,142 @@
 
     .unified-step-header {
       display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .step-title-row {
+      display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
+    }
+
+    .step-title-copy {
+      flex: 1 1 340px;
+      min-width: 0;
+    }
+
+    .step-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .step-quote {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .step-header-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .step-header-actions .btn {
+      min-height: 36px;
+      padding: 0.38rem 0.82rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    /* Segmented Toggle Bar */
+    .step-subnav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-segmented-toggle, .mode-segmented-wrap {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.24rem;
+      gap: 0.24rem;
+    }
+
+    .seg-tab-btn {
+      padding: 0.44rem 0.92rem;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+    }
+
+    /* Readings Panel */
+    .readings-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .readings-panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .readings-panel-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .readings-panel-actions .btn {
+      min-height: 34px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .readings-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
     }
 
     .step-eyebrow {
@@ -646,7 +778,14 @@
     .step-header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .step-header-actions .btn {
+      min-height: 36px;
+      padding: 0.36rem 0.78rem;
+      font-size: 0.8rem;
     }
 
     /* Segmented Toggle */
@@ -690,7 +829,14 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.6rem;
+    }
+
+    .readings-panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .readings-badge {
@@ -751,6 +897,150 @@
       border-radius: 999px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .reading-item-body p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .margin-notes-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .margin-notes-box label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .paper-locked-field {
+      opacity: 0.78;
+      background: var(--surface-alt) !important;
+      cursor: not-allowed;
+    }
+
+    /* Worksheets & Step 4 */
+    .worksheet-prompts-stack, .s4-list-wrap, .sponsor-s4-review {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .prompt-field-card, .s4-entry-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .prompt-field-card label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .s4-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .s4-stage-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .s4-stage-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .s4-stage-btn.locked:not(.active) {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .s4-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .s4-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .s4-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 820px) {
+      .s4-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .s4-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .s4-grid-4 label, .s4-grid-3 label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .sponsor-s4-signoff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .sponsor-s4-signoff-grid .btn {
+      width: 100%;
+      padding: 0.36rem 0.55rem;
+      font-size: 0.76rem;
+    }
+
+    .section-save-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-save-meta {
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -1230,6 +1520,23 @@
         white-space: nowrap;
       }
 
+      .s4-stage-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+        scrollbar-width: none;
+      }
+
+      .s4-stage-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .s4-stage-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
       .card-segmented-toggle,
       .mode-segmented-wrap {
         width: 100%;
@@ -1239,16 +1546,66 @@
       .mode-segmented-wrap .seg-tab-btn {
         flex: 1;
         text-align: center;
-        padding: 0.45rem 0.5rem;
-        font-size: 0.8rem;
+        padding: 0.48rem 0.45rem;
+        font-size: 0.78rem;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      .step-subnav-bar {
+        width: 100%;
       }
 
       .step-header-actions {
         width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
       }
 
-      .step-header-actions .btn {
-        flex: 1;
+      .step-header-actions > .btn {
+        width: 100%;
+        padding: 0.42rem 0.45rem;
+        font-size: 0.75rem;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      .sponsor-s4-signoff-grid {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .readings-panel-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .readings-badge {
+        align-self: flex-start;
+      }
+
+      .readings-panel-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+
+      .readings-panel-actions .btn {
+        width: 100%;
+      }
+
+      .section-save-bar .btn {
+        width: 100%;
+      }
+
+      .sponsor-roster-bar .roster-actions {
+        width: 100%;
+      }
+
+      .sponsor-roster-bar .roster-actions .btn {
+        flex: 1 1 auto;
       }
 
       .role-gate-link-row {
@@ -1417,16 +1774,16 @@
           shortTitle: "Fearless & Thorough Moral Inventory",
           stepText: "Made a searching and fearless moral inventory of ourselves.",
           readingsList: [
-            { id: "r4_1", title: "How It Works (Inventory Instructions)", pages: "pp. 63–71", note: "Resentments (Cols 1–3), Col 4 Turnarounds, Fear Affirmations, Sex Inventory, and Ideal Partner." }
+            { id: "r4_1", title: "How It Works (Inventory Instructions)", pages: "pp. 63–71", note: "Resentments (Cols 1–3), Col 4 Turnarounds, Fears List, Fear Affirmations, Sex Inventory, and Ideal Partner." }
           ],
           sponsorGuide: {
-            objective: "Guide the sponsee stage-by-stage (4a Resentments Cols 1–3, 4b The Turnarounds Col 4, 4c Fear Affirmations, 4d Sex Inventory, 4e Ideal Partner).",
+            objective: "Guide the sponsee stage-by-stage (4a Resentments Cols 1–3, 4b The Turnarounds Col 4, 4c Fears List, 4d Fear Affirmations, 4e Sex Inventory, 4f Ideal Partner).",
             keyQuestions: [
               "Resentments & Turnarounds (pp. 64–67): After listing Columns 1–3 in 4a, put out of mind the wrongs others did in 4b and ask: where were we selfish, dishonest, self-seeking, and frightened?",
-              "Fear Affirmations (pp. 67–68): Why do we have each fear? Wasn't it because self-reliance failed us? Ask God to remove the fear and direct attention to what He would have us be.",
-              "Sex Inventory & Ideal Partner (pp. 68–70): Where were we selfish, dishonest, or inconsiderate, whom did we hurt, what should we have done instead, and what are the qualities of our ideal partner?"
+              "Fears List & Fear Affirmations (pp. 67–68): Put all fears on paper in 4c, then in 4d ask why we have each fear, where self-reliance failed us, and what God would have us be.",
+              "Sex Inventory & Ideal Partner (pp. 68–70): In 4e examine where we were selfish, dishonest, or inconsiderate, whom we hurt, and what we should have done instead; in 4f define our ideal partner."
             ],
-            sponsorTip: "Review each stage (4a–4e) sequentially and sign off as you go so the sponsee stays focused without overwhelm."
+            sponsorTip: "Review each stage (4a–4f) sequentially and sign off as you go so the sponsee stays focused without overwhelm."
           },
           prompts: []
         },
@@ -1610,7 +1967,7 @@
 
       function createDefaultStep4() {
         return {
-          resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "" }],
+          resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFear: "" }],
           fears: [{ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" }],
           sexConduct: [{ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" }],
           sexIdeal: ""
@@ -1759,10 +2116,17 @@
         if (packet.pairId && spState.pairing && spState.pairing.linked && spState.pairing.pairId !== packet.pairId) {
           return false;
         }
-        if (packet.nonce) processedSyncNonces.add(packet.nonce);
+        if (packet.nonce) {
+          processedSyncNonces.add(packet.nonce);
+        }
         let changed = false;
 
-        if (packet.type === "MODE_UPDATE" && packet.mode) {
+        if (packet.type === "PAIR_UNLINKED") {
+          if (spState.pairing && spState.pairing.linked && (!packet.pairId || spState.pairing.pairId === packet.pairId)) {
+            spState.pairing = { linked: false, pairId: "", sharedKey: "", sponsorName: "" };
+            changed = true;
+          }
+        } else if (packet.type === "MODE_UPDATE" && packet.mode) {
           const nextMode = packet.mode === "pen_paper" ? "pen_paper" : "digital";
           if (spState.sponsorAssignedMode !== nextMode) {
             spState.sponsorAssignedMode = nextMode;
@@ -1978,14 +2342,23 @@
               if (!wrapper || !wrapper.message) continue;
               const env = JSON.parse(wrapper.message);
               if (!env || env.pairId !== creds.pairId) continue;
-              if (env.nonce && (env.nonce === lastSeenRelayNonce || processedSyncNonces.has(env.nonce))) continue;
+              if (env.nonce && env.nonce === lastSeenRelayNonce) continue;
               const packet = await decryptRelayEnvelope(creds.pairId, creds.sharedKey, env);
               if (!packet || !packet.nonce) continue;
               if (packet.nonce === lastSeenRelayNonce || processedSyncNonces.has(packet.nonce)) continue;
               lastSeenRelayNonce = packet.nonce;
 
-              if (deviceRole === "sponsee" && (packet.type === "SIGN_OFF_UNLOCK" || packet.type === "MODE_UPDATE")) {
+              if (deviceRole === "sponsee" && (packet.type === "SIGN_OFF_UNLOCK" || packet.type === "MODE_UPDATE" || packet.type === "PAIR_UNLINKED")) {
                 applyLiveSyncPacketToLocalSponsee(packet);
+              } else if (deviceRole === "sponsor" && packet.type === "SPONSEE_UNLINKED") {
+                processedSyncNonces.add(packet.nonce);
+                const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
+                if (targetSp) {
+                  targetSp.pairing = { pairId: "", sharedKey: "" };
+                  saveState(true);
+                  renderWorkspace();
+                  showToast(`${targetSp.nickname} unlinked their device.`);
+                }
               } else if (deviceRole === "sponsor" && packet.type === "SPONSEE_SNAPSHOT_PUSH" && packet.snapshot) {
                 processedSyncNonces.add(packet.nonce);
                 const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
@@ -2637,6 +3010,53 @@
         }
 
         const pAmendsMap = new Map((prevSnap.amendsList || []).map(a => [a.id, a]));
+        (nextSnap.amendsList || []).forEach(a => {
+          if (!a.person && !a.harm && !a.notes) return;
+          const prevA = pAmendsMap.get(a.id);
+          if (!prevA) {
+            entries[a.id] = "NEW";
+            changedStepSet.add(8);
+            newCount += 1;
+          } else if (
+            prevA.person !== a.person ||
+            prevA.harm !== a.harm ||
+            prevA.status !== a.status ||
+            prevA.notes !== a.notes
+          ) {
+            entries[a.id] = "UPDATED";
+            changedStepSet.add(8);
+            updatedCount += 1;
+          }
+        });
+
+        return {
+          hasPrevious: true,
+          totalChanges: newCount + updatedCount,
+          newCount,
+          updatedCount,
+          changedSteps: Array.from(changedStepSet).sort((a, b) => a - b),
+          entries,
+          readingItems
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         AES-256-GCM SNAPSHOT ENCRYPTION & SCOPE SUMMARY
+         ---------------------------------------------------------------------- */
+      function computePreSendScopeSummary(snap) {
+        const s = snap || {};
+        const activeSt = sanitizeStepNumber(s.activeStep || 1);
+        const activeStepLabel = activeSt === 4
+          ? `Step 4 (${String(s.step4SubTab || "4a").toUpperCase()})`
+          : `Step ${activeSt}`;
+
+        const allReadingIds = [];
+        STEPS_DATA.forEach(st => {
+          (st.readingsList || []).forEach(r => allReadingIds.push(r.id));
+        });
+        const readMap = s.readingItemsCompleted || {};
+        const doneReadings = allReadingIds.filter(id => Boolean(readMap[id])).length;
+
         const s4 = s.step4 || {};
         const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.affects).length;
         const turnCount = (s4.resentments || []).filter(r => r.turnaround).length;
@@ -2862,10 +3282,15 @@
         const readingsPanelHtml = `
           <div class="readings-panel">
             <div class="readings-panel-top">
-              <span class="readings-badge">${doneReadingsCount} of ${readingsList.length} Complete</span>
-              <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="switch-card-tab" data-tab="worksheet">
-                ${isStepSignedOff ? `Review Step ${activeStepNum} Work &rarr;` : `Continue to Step ${activeStepNum} Work &rarr;`}
-              </button>
+              <span class="readings-badge">${doneReadingsCount} of ${readingsList.length} Readings Complete</span>
+              <div class="readings-panel-actions">
+                <button type="button" class="btn btn-secondary" data-action="download-readings-docx">
+                  Download All Reading Assignments (.docx)
+                </button>
+                <button type="button" class="btn btn-primary" data-action="switch-card-tab" data-tab="worksheet">
+                  ${isStepSignedOff ? `Review Step ${activeStepNum} Work &rarr;` : `Open Step ${activeStepNum} Work &rarr;`}
+                </button>
+              </div>
             </div>
             <div class="readings-checklist">
               ${readingsList.map(r => {
@@ -2889,8 +3314,8 @@
               <textarea id="stepReadingNoteInput" rows="3" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isPaperMode ? "Pen & Paper Mode active: write margin notes in your physical notebook." : "Jot down Big Book passages or questions for your sponsor...")}" data-action="update-reading-note" data-step="${activeStepNum}">${escapeHtml((state.readingNotes && state.readingNotes[activeStepNum]) || "")}</textarea>
             </div>
             ${isFieldReadOnly ? "" : `
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.25rem; padding-top:0.75rem; border-top:1px solid var(--border);">
-                <span style="font-size:0.8rem; color:var(--text-muted);">
+              <div class="section-save-bar">
+                <span class="section-save-meta">
                   ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
                 </span>
                 <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${activeStepNum} Readings">
@@ -2937,23 +3362,28 @@
 
             <section class="unified-step-card">
               <div class="unified-step-header">
-                <div>
-                  <span class="step-eyebrow">Step ${stepMeta.number} of 12</span>
-                  <h2 class="step-title">${escapeHtml(stepMeta.shortTitle)}</h2>
-                  <p class="step-quote">"${escapeHtml(stepMeta.stepText)}"</p>
+                <div class="step-title-row">
+                  <div class="step-title-copy">
+                    <span class="step-eyebrow">Step ${stepMeta.number} of 12</span>
+                    <h2 class="step-title">${escapeHtml(stepMeta.shortTitle)}</h2>
+                    <p class="step-quote">"${escapeHtml(stepMeta.stepText)}"</p>
+                  </div>
+                  <div class="step-header-actions">
+                    <button type="button" class="btn btn-secondary" data-action="download-sponsee-step-docx" data-step="${stepMeta.number}">Download Step ${stepMeta.number} (.docx)</button>
+                    <button type="button" class="btn btn-primary" data-action="send-update-two-device">Send Update to Sponsor</button>
+                  </div>
                 </div>
-                <div class="step-header-actions">
-                  <button type="button" class="btn btn-primary" data-action="send-update-two-device">Send Update to Sponsor</button>
-                </div>
-              </div>
 
-              <div class="card-segmented-toggle" role="tablist">
-                <button type="button" class="seg-tab-btn ${cardTab === "readings" ? "active" : ""}" data-action="switch-card-tab" data-tab="readings">
-                  Reading Assignments (${doneReadingsCount}/${readingsList.length})
-                </button>
-                <button type="button" class="seg-tab-btn ${cardTab === "worksheet" ? "active" : ""}" data-action="switch-card-tab" data-tab="worksheet">
-                  Step Work &amp; Inventory
-                </button>
+                <div class="step-subnav-bar">
+                  <div class="card-segmented-toggle" role="tablist">
+                    <button type="button" class="seg-tab-btn ${cardTab === "readings" ? "active" : ""}" data-action="switch-card-tab" data-tab="readings">
+                      Reading Assignments (${doneReadingsCount}/${readingsList.length})
+                    </button>
+                    <button type="button" class="seg-tab-btn ${cardTab === "worksheet" ? "active" : ""}" data-action="switch-card-tab" data-tab="worksheet">
+                      Step Work &amp; Inventory
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <div class="unified-step-body">
@@ -2984,8 +3414,8 @@
             `).join("")}
             ${amendsHtml}
             ${isFieldReadOnly ? "" : `
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.75rem; border-top:1px solid var(--border);">
-                <span style="font-size:0.8rem; color:var(--text-muted);">
+              <div class="section-save-bar">
+                <span class="section-save-meta">
                   ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
                 </span>
                 <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${stepMeta.number} Work">
@@ -3002,9 +3432,10 @@
         const stages = [
           { id: "4a", label: "4a: Resentments (Cols 1–3)" },
           { id: "4b", label: "4b: The Turnarounds (Col 4)" },
-          { id: "4c", label: "4c: Fear Affirmations" },
-          { id: "4d", label: "4d: Sex Inventory" },
-          { id: "4e", label: "4e: Ideal Partner" }
+          { id: "4c", label: "4c: Fears List" },
+          { id: "4d", label: "4d: Fear Affirmations" },
+          { id: "4e", label: "4e: Sex Inventory" },
+          { id: "4f", label: "4f: Ideal Partner" }
         ];
         const s4 = state.step4 || createDefaultStep4();
         const unlockedStages = state.unlockedStep4Stages || { "4a": true };
@@ -3062,20 +3493,31 @@
           const rows = s4.resentments || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              <p style="font-size:0.84rem; color:var(--text-muted);"><strong>Column 4 — The Turnarounds (Big Book p. 67):</strong> Putting out of our minds the wrongs others did, resolutely look for our own mistakes. Where had we been selfish, dishonest, self-seeking, and frightened?</p>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+                <p style="font-size:0.84rem; color:var(--text-muted); flex:1;"><strong>Column 4 — The Turnarounds (Big Book p. 67):</strong> Putting out of our minds the wrongs others did, examine each person/entry imported from 4a across the Big Book questions.</p>
+                ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="import-from-4a" data-target="4b">Sync List from 4a</button>`}
+              </div>
               ${rows.length === 0 ? `
                 <p style="font-size:0.84rem; color:var(--text-muted);">No resentments entered in 4a yet. Return to 4a to list resentments first.</p>
               ` : rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Turnaround #${idx + 1}: ${escapeHtml(row.who || "(Resentment from 4a)")}</strong>
+                    <strong>#${idx + 1}: ${escapeHtml(row.who || "(Resentment from 4a)")}</strong>
+                    <span style="font-size:0.76rem; color:var(--text-muted);">Cause: ${escapeHtml(row.cause || "-")} &bull; Affects: ${escapeHtml(row.affects || "-")}</span>
                   </div>
-                  <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.55rem;">
-                    Cause: ${escapeHtml(row.cause || "-")} &bull; Affects: ${escapeHtml(row.affects || "-")}
-                  </p>
-                  <div>
-                    <label style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.3rem;">Col 4: The Turnarounds (Where Was I Selfish, Dishonest, Self-Seeking, or Frightened?)</label>
-                    <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="Examine your own part, motives, and fears in this situation...">${escapeHtml(row.turnaround || "")}</textarea>
+                  <div class="s4-grid-3">
+                    <div>
+                      <label>1. Where Was I Selfish &amp; Self-Seeking?</label>
+                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaroundSelfish" placeholder="How did I put myself first or demand my way?">${escapeHtml(row.turnaroundSelfish || "")}</textarea>
+                    </div>
+                    <div>
+                      <label>2. Where Was I Dishonest?</label>
+                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaroundDishonest" placeholder="Self-deception, rationalizations, or withholding truth...">${escapeHtml(row.turnaroundDishonest || "")}</textarea>
+                    </div>
+                    <div>
+                      <label>3. Where Was I Frightened &amp; At Fault?</label>
+                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="What fear drove my reaction and what was my part?">${escapeHtml(row.turnaround || "")}</textarea>
+                    </div>
                   </div>
                 </div>
               `).join("")}
@@ -3086,46 +3528,77 @@
           stageBodyHtml = `
             <div class="s4-list-wrap">
               <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
-                <strong style="font-size:0.86rem; color:var(--primary);">Big Book Fear Inventory &amp; Affirmation (pp. 67–68)</strong>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+                  <strong style="font-size:0.86rem; color:var(--primary);">Stage 4c: Fears List (Big Book p. 67)</strong>
+                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.76rem;" data-action="import-from-4a" data-target="4c">Import List from 4a</button>`}
+                </div>
                 <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
-                  "We reviewed our fears thoroughly. We put them on paper, even though we had no resentment in connection with them. We asked ourselves why we had them. Wasn't it because self-reliance failed us? ... We ask Him to remove our fear and direct our attention to what He would have us be."
+                  "We reviewed our fears thoroughly. We put them on paper, even though we had no resentment in connection with them." List every fear below; once signed off, Stage <strong>4d: Fear Affirmations</strong> will unlock for deeper reflection.
                 </p>
               </div>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Fear &amp; Affirmation #${idx + 1}</strong>
+                    <strong>Fear #${idx + 1}</strong>
                     ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
-                  <div class="s4-grid-4">
+                  <div>
+                    <label>Fear / Person or Situation I Am Afraid Of</label>
+                    <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" placeholder="e.g., Financial insecurity, rejection, losing control, or person from 4a..." />
+                  </div>
+                </div>
+              `).join("")}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear to List</button>`}
+            </div>
+          `;
+        } else if (subTab === "4d") {
+          const rows = s4.fears || [];
+          stageBodyHtml = `
+            <div class="s4-list-wrap">
+              <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+                  <strong style="font-size:0.86rem; color:var(--primary);">Stage 4d: Fear Affirmations (Big Book p. 68)</strong>
+                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.76rem;" data-action="import-from-4a" data-target="4c">Import List from 4a</button>`}
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
+                  "We asked ourselves why we had them. Wasn't it because self-reliance failed us? ... We ask Him to remove our fear and direct our attention to what He would have us be."
+                </p>
+              </div>
+              ${rows.length === 0 ? `
+                <p style="font-size:0.84rem; color:var(--text-muted);">No fears listed in 4c yet. Return to 4c to put your fears on paper first.</p>
+              ` : rows.map((row, idx) => `
+                <div class="s4-entry-card">
+                  <div class="s4-entry-head">
+                    <strong>Fear #${idx + 1}: ${escapeHtml(row.fear || "(Fear from 4c)")}</strong>
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                  </div>
+                  <div class="s4-grid-3">
                     <div>
-                      <label>The Fear</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" placeholder="What am I afraid of losing or not getting?" />
-                    </div>
-                    <div>
-                      <label>Why Do I Have It?</label>
+                      <label>1. Why Do I Have This Fear?</label>
                       <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" placeholder="Root belief or attachment..." />
                     </div>
                     <div>
-                      <label>Where Did Self-Reliance Fail Me?</label>
+                      <label>2. Where Did Self-Reliance Fail Me?</label>
                       <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" placeholder="How trying to manage alone fell short..." />
                     </div>
                     <div>
-                      <label>Fear Affirmation (What God Would Have Me Be — p. 68)</label>
+                      <label>3. Fear Affirmation (What God Would Have Me Be — p. 68)</label>
                       <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affirmation || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="affirmation" placeholder="Trusting God, I choose to be..." />
                     </div>
                   </div>
                 </div>
               `).join("")}
-              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear Affirmation Row</button>`}
             </div>
           `;
-        } else if (subTab === "4d") {
+        } else if (subTab === "4e") {
           const rows = s4.sexConduct || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
               <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
-                <strong style="font-size:0.86rem; color:var(--primary);">Big Book Sex Inventory (pp. 68–69)</strong>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+                  <strong style="font-size:0.86rem; color:var(--primary);">Stage 4e: Big Book Sex Inventory (pp. 68–69)</strong>
+                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.76rem;" data-action="import-from-4a" data-target="4e">Import List from 4a</button>`}
+                </div>
                 <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
                   "We reviewed our own conduct over the years past. Where had we been selfish, dishonest, or inconsiderate? Whom had we hurt? Did we unjustifiably arouse jealousy, suspicion or bitterness? Where were we at fault, what should we have done instead? We got this all down on paper and looked at it."
                 </p>
@@ -3162,7 +3635,7 @@
         } else {
           stageBodyHtml = `
             <div class="prompt-field-card">
-              <label for="s4SexIdealInput">Stage 4e: Ideal Partner &amp; Sane Relationship Qualities (Big Book p. 69)</label>
+              <label for="s4SexIdealInput">Stage 4f: Ideal Partner &amp; Sane Relationship Qualities (Big Book p. 69)</label>
               <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.55rem;">
                 Write out the qualities you seek in an ideal partner and the sane, sound ideal you strive to bring into a partnership.
               </p>
@@ -3172,8 +3645,8 @@
         }
 
         const saveBarHtml = (stageUnlocked && !isFieldReadOnly) ? `
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:1rem; padding-top:0.75rem; border-top:1px solid var(--border);">
-            <span style="font-size:0.8rem; color:var(--text-muted);">
+          <div class="section-save-bar" style="margin-top:1rem;">
+            <span class="section-save-meta">
               ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
             </span>
             <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${subTab.toUpperCase()} Inventory">
@@ -3195,9 +3668,14 @@
         const list = Array.isArray(state.amendsList) ? state.amendsList : [];
         return `
           <div class="s4-list-wrap" style="margin-top:0.5rem;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
               <strong style="font-size:0.95rem;">Step 8–9 Amends Ledger</strong>
-              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="add-amends-row">+ Add Person to Amends List</button>`}
+              ${isFieldReadOnly ? "" : `
+                <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+                  <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="import-from-4a" data-target="amends">Import List from 4a</button>
+                  <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="add-amends-row">+ Add Person to Amends List</button>
+                </div>
+              `}
             </div>
             ${list.length === 0 ? `
               <p style="font-size:0.84rem; color:var(--text-muted);">No entries on your amends ledger yet. Add each person harmed from Step 4 to track willingness and amends status.</p>
@@ -3372,12 +3850,18 @@
                   <h3 class="step-title">${escapeHtml(stepMeta.shortTitle)}</h3>
                 </div>
                 <div class="step-header-actions">
+                  <button type="button" class="btn btn-secondary" data-action="download-sponsor-guide-docx" data-step="${activeStepNum}">
+                    Download Sponsor Guide (.docx)
+                  </button>
                   ${activeStepNum === 4 ? `
-                    <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4a">Sign Off &amp; Archive 4a</button>
-                    <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4b">Sign Off &amp; Archive 4b</button>
-                    <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4c">Sign Off &amp; Archive 4c</button>
-                    <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4d">Sign Off &amp; Archive 4d</button>
-                    <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4e">Sign Off &amp; Archive 4e</button>
+                    <div class="sponsor-s4-signoff-grid">
+                      <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4a">Sign Off &amp; Archive 4a</button>
+                      <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4b">Sign Off &amp; Archive 4b</button>
+                      <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4c">Sign Off &amp; Archive 4c</button>
+                      <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4d">Sign Off &amp; Archive 4d</button>
+                      <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4e">Sign Off &amp; Archive 4e</button>
+                      <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4f">Sign Off &amp; Archive 4f</button>
+                    </div>
                   ` : `
                     <button type="button" class="btn btn-primary" data-action="sponsor-signoff-step" data-step="${activeStepNum}">
                       Sign Off &amp; Archive Step ${activeStepNum}
@@ -3398,7 +3882,7 @@
               </div>
 
               <div class="data-safety-note">
-                <strong>Data Safety &amp; Auto-Deletion:</strong> Roster nicknames, coaching notes, and sign-offs stay locally in your browser with no external server. Shared sponsee updates are encrypted in transit and decrypted locally on your device. Clicking <strong>Sign Off &amp; Archive</strong> on any Step 4 stage (4a–4e) immediately wipes that sponsee's Step 4 inventory rows from your device while keeping your sign-off record and the sponsee's own local copy intact.
+                <strong>Data Safety &amp; Auto-Deletion:</strong> Roster nicknames, coaching notes, and sign-offs stay locally in your browser with no external server. Shared sponsee updates are encrypted in transit and decrypted locally on your device. Clicking <strong>Sign Off &amp; Archive</strong> on any Step 4 stage (4a–4f) immediately wipes that sponsee's Step 4 inventory rows from your device while keeping your sign-off record and the sponsee's own local copy intact.
               </div>
             </section>
           </div>
@@ -3431,22 +3915,23 @@
               ${(s4.resentments || []).map((r, i) => `
                 <div class="s4-entry-card">
                   <strong>Resentment #${i + 1}: ${escapeHtml(r.who || "(Untitled)")} ${renderDiffTag(entriesDiff[r.id])}</strong>
-                  <p>Cause: ${escapeHtml(r.cause || "-")} | Affects: ${escapeHtml(r.affects || "-")} | The Turnarounds: ${escapeHtml(r.turnaround || "-")}</p>
+                  <p>Cause: ${escapeHtml(r.cause || "-")} | Affects: ${escapeHtml(r.affects || "-")}</p>
+                  <p style="margin-top:0.25rem;">Selfish/Self-Seeking: ${escapeHtml(r.turnaroundSelfish || "-")} | Dishonest: ${escapeHtml(r.turnaroundDishonest || "-")} | Frightened/Fault: ${escapeHtml(r.turnaround || "-")}</p>
                 </div>
               `).join("")}
               ${(s4.fears || []).map((f, i) => `
                 <div class="s4-entry-card">
-                  <strong>Fear Affirmation #${i + 1}: ${escapeHtml(f.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[f.id])}</strong>
+                  <strong>Fear &amp; Affirmation #${i + 1}: ${escapeHtml(f.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[f.id])}</strong>
                   <p>Why: ${escapeHtml(f.why || "-")} | Self-Reliance Failed: ${escapeHtml(f.selfRelianceFailed || "-")} | Affirmation (p. 68): ${escapeHtml(f.affirmation || "-")}</p>
                 </div>
               `).join("")}
               ${(s4.sexConduct || []).map((x, i) => `
                 <div class="s4-entry-card">
-                  <strong>Sex Inventory #${i + 1}: ${escapeHtml(x.person || "(Untitled)")} ${renderDiffTag(entriesDiff[x.id])}</strong>
+                  <strong>Sex Inventory (4e) #${i + 1}: ${escapeHtml(x.person || "(Untitled)")} ${renderDiffTag(entriesDiff[x.id])}</strong>
                   <p>Fault: ${escapeHtml(x.whereAtFault || "-")} | Hurt/Jealousy: ${escapeHtml(x.whoHurt || "-")} | Done Instead: ${escapeHtml(x.whatInstead || "-")}</p>
                 </div>
               `).join("")}
-              ${s4.sexIdeal ? `<div class="s4-entry-card"><strong>Ideal Partner (4e): ${renderDiffTag(entriesDiff["sexIdeal"])}</strong><p>${escapeHtml(s4.sexIdeal)}</p></div>` : ""}
+              ${s4.sexIdeal ? `<div class="s4-entry-card"><strong>Ideal Partner (4f): ${renderDiffTag(entriesDiff["sexIdeal"])}</strong><p>${escapeHtml(s4.sexIdeal)}</p></div>` : ""}
             </div>
           `;
         }
@@ -3734,7 +4219,10 @@
             </div>
             ${linked ? `
               <div class="mode-notice-banner" style="background:var(--success-soft); border-color:var(--success); color:var(--success);">
-                <strong>Linked to Sponsor</strong> &bull; Pair ID: ${escapeHtml(state.pairing.pairId)}
+                <div>
+                  <strong>Linked to Sponsor</strong> &bull; Pair ID: ${escapeHtml(state.pairing.pairId)}
+                </div>
+                <button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.78rem; color:var(--danger); border-color:var(--danger);" data-action="unlink-sponsee-device">Unlink Sponsor</button>
               </div>
             ` : `
               <p style="font-size:0.88rem; color:var(--text-muted);">Ask your sponsor for their Pairing Link or <code>BBPAIR1:</code> invite token and paste it below.</p>
@@ -3749,170 +4237,307 @@
           `);
         }
       }
-
-      async function openSendUpdateModal() {
-        if (!state.pairing || !state.pairing.linked) {
-          openPairingModal();
-          return;
-        }
-        try {
-          const pkg = await encryptSponseeSnapshot();
-          const scope = computePreSendScopeSummary(pkg.snapshot);
-          openModal(`
-            <div class="modal-head">
-              <h3>Send Encrypted Update to Sponsor</h3>
-              <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
-            </div>
-            <div class="scope-grid">
-              <div><strong>Active Step:</strong> ${escapeHtml(scope.activeStepLabel)}</div>
-              <div><strong>Readings Done:</strong> ${escapeHtml(scope.readingsLabel)}</div>
-              <div><strong>Step 4 Entries:</strong> ${scope.step4Total}</div>
-              <div><strong>Worksheet Answers:</strong> ${scope.otherAnswersCount}</div>
-            </div>
-            <p style="font-size:0.82rem; color:var(--text-muted);">
-              Encrypted locally with <strong>AES-256-GCM</strong> (IV: <code>${escapeHtml(pkg.ivHex.slice(0, 12))}...</code>). Only your linked sponsor (Pair ID ${escapeHtml(state.pairing.pairId)}) can decrypt it.
-            </p>
-            <div class="modal-section">
-              <label>Encrypted Bundle Token (BBENC1)</label>
-              <textarea class="input-control" rows="3" readonly>${escapeHtml(pkg.bundleToken)}</textarea>
-              <div class="modal-row">
-                <button type="button" class="btn btn-primary" data-action="share-text-payload" data-payload="${escapeHtml(pkg.shareUrl)}">Share Update Link</button>
-                <button type="button" class="btn btn-secondary" data-action="copy-text-payload" data-payload="${escapeHtml(pkg.bundleToken)}">Copy BBENC1 Bundle</button>
-                <button type="button" class="btn btn-secondary" data-action="download-enc-file" data-payload="${escapeHtml(JSON.stringify(pkg.envelope))}">Download .enc.json</button>
-              </div>
-            </div>
-          `);
-        } catch (err) {
-          showToast(err && err.message ? err.message : "Could not encrypt update.");
-        }
-      }
-
-      function openImportUpdateModal() {
-        openModal(`
-          <div class="modal-head">
-            <h3>Decrypt Sponsee Update</h3>
-            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
-          </div>
-          <p style="font-size:0.86rem; color:var(--text-muted);">
-            Paste your sponsee's encrypted <code>#update=</code> link, <code>BBENC1:</code> bundle, or upload their <code>.enc.json</code> file.
-          </p>
-          <div class="modal-section">
-            <label for="sponsorDecryptTextarea">Encrypted Link or BBENC1 Bundle</label>
-            <textarea id="sponsorDecryptTextarea" class="input-control" rows="4" placeholder="Paste #update=... or BBENC1:..."></textarea>
-            <div class="modal-row">
-              <button type="button" class="btn btn-primary" data-action="run-sponsor-decrypt">Decrypt &amp; Load Snapshot</button>
-              <label class="btn btn-secondary" style="cursor:pointer;">
-                Upload .enc.json
-                <input type="file" accept=".json" data-action="upload-enc-json" style="display:none;" />
-              </label>
-            </div>
-          </div>
-        `);
-      }
-
-      function openBackupModal() {
-        const exportObj = {
-          app: "BigBookSponsorshipCompanion",
-          exportedAt: new Date().toISOString(),
-          role: deviceRole,
-          sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null,
-          sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null
-        };
-        const jsonStr = JSON.stringify(exportObj, null, 2);
-
-        openModal(`
-          <div class="modal-head">
-            <h3>Local Backup &amp; Restore</h3>
-            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
-          </div>
-          <p style="font-size:0.85rem; color:var(--text-muted);">
-            All records stay stored locally in your browser. Download a JSON backup anytime to safeguard your data before clearing browser history or switching browsers.
-          </p>
-          <div class="modal-row">
-            <button type="button" class="btn btn-primary" data-action="download-backup-json">Download Full Backup (.json)</button>
-            <label class="btn btn-secondary" style="cursor:pointer;">
-              Restore from Backup (.json)
-              <input type="file" accept=".json" data-action="restore-backup-json" style="display:none;" />
-            </label>
-          </div>
-          <div class="modal-section">
-            <label>Raw Local Data Snapshot</label>
-            <textarea class="input-control" rows="4" readonly>${escapeHtml(jsonStr)}</textarea>
-          </div>
-        `);
+      function triggerDownload(filename, contentStr, mimeType) {
+        const blob = contentStr instanceof Blob
+          ? contentStr
+          : new Blob([contentStr], { type: mimeType || "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
       }
 
       /* ----------------------------------------------------------------------
-         SPONSOR SIGN-OFF, SAMPLE DEMO & STEP 4 AUTO-DELETION ENGINE
+         PURE CLIENT-SIDE .DOCX (WORDPROCESSINGML + STORE ZIP) GENERATOR
          ---------------------------------------------------------------------- */
-      function loadSampleSponseeForSponsor() {
-        const sampleDate = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
-        const sampleSnap = {
-          v: 1,
-          sentAt: new Date().toLocaleString(),
-          activeStep: 4,
-          step4SubTab: "4a",
-          cleanDate: sampleDate,
-          cleanMetrics: computeCleanDateMetrics(sampleDate),
-          readingItemsCompleted: { r1_1: true, r1_2: true, r1_3: true, r2_1: true, r3_1: true, r4_1: true },
-          readingNotes: {
-            1: "Identified strongly with the phenomenon of craving on p. xxviii and Jim's story on p. 35.",
-            4: "Completed resentments column 1 through 4 (The Turnarounds) for review."
-          },
-          stepWorksheets: {
-            1: {
-              s1_p1: "Once I take the first drink, I cannot predict or control how many I will have.",
-              s1_p2: "Repeatedly convinced myself I could moderate after weeks of staying dry.",
-              s1_p3: "Restlessness, irritability, and discontent when sober without a spiritual program."
-            }
-          },
-          step4: {
-            resentments: [
-              {
-                id: "sample_res_1",
-                who: "Former Supervisor",
-                cause: "Passed over for promotion after extra hours",
-                affects: "Pride, financial security, self-esteem",
-                turnaround: "Self-seeking for validation; dishonest about cutting corners; failed to communicate boundaries."
-              }
-            ],
-            fears: [
-              {
-                id: "sample_fear_1",
-                fear: "Financial insecurity and letting others down",
-                why: "Believing I have to control every outcome alone",
-                selfRelianceFailed: "Self-reliance led to chronic anxiety and isolation.",
-                affirmation: "Trusting God to provide, I choose to be honest, diligent, and of service to others."
-              }
-            ],
-            sexConduct: [],
-            sexIdeal: ""
-          }
-        };
+      function xmlEscapeDocx(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
 
-        state.sponsees = state.sponsees || [];
-        let target = state.sponsees.find(s => s.id === "sp_sample_alex");
-        if (!target) {
-          target = {
-            id: "sp_sample_alex",
-            nickname: "Alex M. (Sample)",
-            mode: "digital",
-            pairing: {
-              pairId: "PAIR-SMPL1",
-              sharedKey: generateRandomKeyHex(16)
-            },
-            signedSteps: { 1: "Signed", 2: "Signed", 3: "Signed" },
-            signedStep4Stages: {},
-            receivedSnapshot: null
-          };
-          state.sponsees.push(target);
+      function computeCrc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i];
+          for (let j = 0; j < 8; j++) {
+            crc = (crc & 1) ? ((crc >>> 1) ^ 0xEDB88320) : (crc >>> 1);
+          }
         }
-        applyDecryptedSnapshotToSponsee(target, sampleSnap);
-        state.activeSponseeId = target.id;
-        state.activeStep = 4;
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function buildDocxBlobFromParagraphs(paragraphs) {
+        const bodyXml = paragraphs.map(p => {
+          if (p.heading) {
+            const sz = p.level === 1 ? "32" : "26";
+            return `<w:p><w:pPr><w:spacing w:before="200" w:after="100"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="${sz}"/><w:color w:val="1E3A8A"/></w:rPr><w:t xml:space="preserve">${xmlEscapeDocx(p.text)}</w:t></w:r></w:p>`;
+          }
+          if (p.label) {
+            return `<w:p><w:pPr><w:spacing w:before="120" w:after="40"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${xmlEscapeDocx(p.label)}</w:t></w:r></w:p>`;
+          }
+          const lines = String(p.text || "").split("\n");
+          const runs = lines.map((ln, idx) =>
+            `${idx > 0 ? "<w:br/>" : ""}<w:t xml:space="preserve">${xmlEscapeDocx(ln)}</w:t>`
+          ).join("");
+          return `<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr>${runs}</w:r></w:p>`;
+        }).join("");
+
+        const files = [
+          {
+            name: "[Content_Types].xml",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`
+          },
+          {
+            name: "_rels/.rels",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
+          },
+          {
+            name: "word/document.xml",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`
+          }
+        ];
+
+        const enc = new TextEncoder();
+        const localChunks = [];
+        const centralChunks = [];
+        let offset = 0;
+
+        files.forEach(f => {
+          const nameBytes = enc.encode(f.name);
+          const dataBytes = enc.encode(f.content);
+          const crc = computeCrc32(dataBytes);
+
+          const localHdr = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(localHdr.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          localHdr.set(nameBytes, 30);
+
+          localChunks.push(localHdr, dataBytes);
+
+          const centralHdr = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(centralHdr.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          centralHdr.set(nameBytes, 46);
+          centralChunks.push(centralHdr);
+
+          offset += localHdr.length + dataBytes.length;
+        });
+
+        const centralSize = centralChunks.reduce((acc, c) => acc + c.length, 0);
+        const endRec = new Uint8Array(22);
+        const ev = new DataView(endRec.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localChunks, ...centralChunks, endRec], {
+          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        });
+      }
+
+      function exportSponseeStepDocx(stepNum) {
+        const stNum = sanitizeStepNumber(stepNum);
+        const stepMeta = STEPS_DATA.find(s => s.number === stNum) || STEPS_DATA[0];
+        const paragraphs = [
+          { heading: true, level: 1, text: `Big Book Sponsorship Workstation — Step ${stNum}: ${stepMeta.shortTitle}` },
+          { text: `"${stepMeta.stepText}"` },
+          { text: `Exported: ${new Date().toLocaleDateString()}` }
+        ];
+
+        const rNotes = (state.readingNotes && state.readingNotes[stNum]) || "";
+        if (rNotes.trim()) {
+          paragraphs.push({ heading: true, level: 2, text: "Reading & Margin Notes" });
+          paragraphs.push({ text: rNotes });
+        }
+
+        if (stNum === 4) {
+          const s4 = state.step4 || createDefaultStep4();
+          paragraphs.push({ heading: true, level: 2, text: "4a & 4b: Resentments & The Turnarounds" });
+          (s4.resentments || []).forEach((r, idx) => {
+            if (!r.who && !r.cause && !r.affects && !r.turnaround) return;
+            paragraphs.push({ label: `#${idx + 1}: ${r.who || "(Untitled)"}` });
+            paragraphs.push({ text: `Cause: ${r.cause || "-"}\nAffects: ${r.affects || "-"}\nSelfish/Self-Seeking: ${r.turnaroundSelfish || "-"}\nDishonest: ${r.turnaroundDishonest || "-"}\nFrightened/Fault: ${r.turnaround || "-"}` });
+          });
+          paragraphs.push({ heading: true, level: 2, text: "4c & 4d: Fears List & Fear Affirmations" });
+          (s4.fears || []).forEach((f, idx) => {
+            if (!f.fear && !f.why && !f.affirmation) return;
+            paragraphs.push({ label: `#${idx + 1}: ${f.fear || "(Untitled)"}` });
+            paragraphs.push({ text: `Why: ${f.why || "-"}\nSelf-Reliance Failed: ${f.selfRelianceFailed || "-"}\nAffirmation: ${f.affirmation || "-"}` });
+          });
+          paragraphs.push({ heading: true, level: 2, text: "4e: Sex Inventory" });
+          (s4.sexConduct || []).forEach((x, idx) => {
+            if (!x.person && !x.whereAtFault && !x.whoHurt) return;
+            paragraphs.push({ label: `#${idx + 1}: ${x.person || "(Untitled)"}` });
+            paragraphs.push({ text: `At Fault: ${x.whereAtFault || "-"}\nHurt/Jealousy: ${x.whoHurt || "-"}\nDone Instead: ${x.whatInstead || "-"}` });
+          });
+          if (s4.sexIdeal && s4.sexIdeal.trim()) {
+            paragraphs.push({ heading: true, level: 2, text: "4f: Ideal Partner" });
+            paragraphs.push({ text: s4.sexIdeal });
+          }
+        } else {
+          const ws = (state.stepWorksheets && state.stepWorksheets[stNum]) || {};
+          paragraphs.push({ heading: true, level: 2, text: `Step ${stNum} Worksheet Responses` });
+          (stepMeta.prompts || []).forEach(p => {
+            paragraphs.push({ label: p.label });
+            paragraphs.push({ text: ws[p.id] || "(No response entered yet)" });
+          });
+          if ((stNum === 8 || stNum === 9) && Array.isArray(state.amendsList) && state.amendsList.length > 0) {
+            paragraphs.push({ heading: true, level: 2, text: "Step 8–9 Amends Ledger" });
+            state.amendsList.forEach((a, idx) => {
+              paragraphs.push({ label: `#${idx + 1}: ${a.person || "(Unnamed)"} (${a.status || "willing"})` });
+              paragraphs.push({ text: `Harm: ${a.harm || "-"}\nNotes: ${a.notes || "-"}` });
+            });
+          }
+        }
+
+        const blob = buildDocxBlobFromParagraphs(paragraphs);
+        triggerDownload(`Step-${stNum}-Work.docx`, blob);
+        showToast(`Downloaded Step-${stNum}-Work.docx`);
+      }
+
+      function exportReadingAssignmentsDocx() {
+        const paragraphs = [
+          { heading: true, level: 1, text: "Big Book 12-Step Reading Assignments Checklist (4th Edition)" },
+          { text: "Reference list of assigned chapters and page numbers for each step." }
+        ];
+        STEPS_DATA.forEach(st => {
+          paragraphs.push({ heading: true, level: 2, text: `Step ${st.number}: ${st.shortTitle}` });
+          (st.readingsList || []).forEach(r => {
+            const done = state.readingItemsCompleted && state.readingItemsCompleted[r.id] ? "[Completed] " : "[ ] ";
+            paragraphs.push({ label: `${done}${r.title} (${r.pages})` });
+            paragraphs.push({ text: r.note });
+          });
+        });
+        const blob = buildDocxBlobFromParagraphs(paragraphs);
+        triggerDownload("Big-Book-Reading-Assignments.docx", blob);
+        showToast("Downloaded Big-Book-Reading-Assignments.docx");
+      }
+
+      function exportSponsorGuideDocx(stepNum) {
+        const stNum = sanitizeStepNumber(stepNum);
+        const stepMeta = STEPS_DATA.find(s => s.number === stNum) || STEPS_DATA[0];
+        const paragraphs = [
+          { heading: true, level: 1, text: "Big Book Sponsor Coaching Guide — Steps 1 to 12" },
+          { text: `Focused on Step ${stNum}: ${stepMeta.shortTitle}` }
+        ];
+        STEPS_DATA.forEach(st => {
+          const g = st.sponsorGuide;
+          if (!g) return;
+          paragraphs.push({ heading: true, level: 2, text: `Step ${st.number}: ${st.shortTitle}` });
+          paragraphs.push({ text: `"${st.stepText}"` });
+          paragraphs.push({ label: "Coaching Objective" });
+          paragraphs.push({ text: g.objective });
+          paragraphs.push({ label: "Key Big Book Questions" });
+          paragraphs.push({ text: (g.keyQuestions || []).map((q, i) => `${i + 1}. ${q}`).join("\n") });
+          paragraphs.push({ label: "Practical Sponsorship Tip" });
+          paragraphs.push({ text: g.sponsorTip });
+        });
+        const blob = buildDocxBlobFromParagraphs(paragraphs);
+        triggerDownload(`Sponsor-Coaching-Guide-Step-${stNum}.docx`, blob);
+        showToast(`Downloaded Sponsor-Coaching-Guide-Step-${stNum}.docx`);
+      }
+
+      function importNamesFrom4aIntoTarget(target) {
+        const s4 = state.step4 || createDefaultStep4();
+        const names = (s4.resentments || [])
+          .map(r => String(r.who || "").trim())
+          .filter(Boolean);
+        if (names.length === 0) {
+          showToast("No names or entries found in 4a yet.");
+          return;
+        }
+        const uniqueNames = Array.from(new Set(names));
+        let added = 0;
+
+        if (target === "4b") {
+          saveState(true);
+          renderWorkspace();
+          showToast(`Synced ${uniqueNames.length} entry(s) from 4a into 4b.`);
+          return;
+        }
+
+        if (target === "4c") {
+          s4.fears = s4.fears || [];
+          const existing = new Set(s4.fears.map(f => String(f.fear || "").trim().toLowerCase()));
+          uniqueNames.forEach(name => {
+            if (!existing.has(name.toLowerCase())) {
+              if (s4.fears.length === 1 && !s4.fears[0].fear && !s4.fears[0].why && !s4.fears[0].affirmation) {
+                s4.fears[0].fear = name;
+              } else {
+                s4.fears.push({ id: generateId("fear"), fear: name, why: "", selfRelianceFailed: "", affirmation: "" });
+              }
+              existing.add(name.toLowerCase());
+              added += 1;
+            }
+          });
+        } else if (target === "4e" || target === "4d") {
+          s4.sexConduct = s4.sexConduct || [];
+          const existing = new Set(s4.sexConduct.map(x => String(x.person || "").trim().toLowerCase()));
+          uniqueNames.forEach(name => {
+            if (!existing.has(name.toLowerCase())) {
+              if (s4.sexConduct.length === 1 && !s4.sexConduct[0].person && !s4.sexConduct[0].whereAtFault) {
+                s4.sexConduct[0].person = name;
+              } else {
+                s4.sexConduct.push({ id: generateId("sex"), person: name, whereAtFault: "", whoHurt: "", whatInstead: "" });
+              }
+              existing.add(name.toLowerCase());
+              added += 1;
+            }
+          });
+        } else if (target === "amends") {
+          state.amendsList = Array.isArray(state.amendsList) ? state.amendsList : [];
+          const existing = new Set(state.amendsList.map(a => String(a.person || "").trim().toLowerCase()));
+          uniqueNames.forEach(name => {
+            if (!existing.has(name.toLowerCase())) {
+              state.amendsList.push({ id: generateId("amend"), person: name, harm: "", status: "willing", notes: "" });
+              existing.add(name.toLowerCase());
+              added += 1;
+            }
+          });
+        }
+
         saveState(true);
         renderWorkspace();
-        showToast("Loaded sample sponsee update for review.");
+        showToast(added > 0 ? `Imported ${added} person(s) from 4a.` : "All 4a names are already listed.");
       }
 
       function handleSponsorSignOffStep(stepNum) {
@@ -3959,19 +4584,16 @@
         const activeSp = sponsees.find(s => s.id === state.activeSponseeId) || sponsees[0];
         if (!activeSp) return;
 
-        const order = ["4a", "4b", "4c", "4d", "4e"];
+        const order = ["4a", "4b", "4c", "4d", "4e", "4f"];
         const idx = order.indexOf(stage);
         if (idx === -1) return;
 
         if (activeSp.receivedSnapshot && activeSp.receivedSnapshot.step4) {
           const s4 = activeSp.receivedSnapshot.step4;
-          if (stage === "4a") {
-            s4.resentments = (s4.resentments || []).map(r => Object.assign({}, r, { who: "", cause: "", affects: "" }));
-          }
           if (stage === "4b") s4.resentments = [];
-          if (stage === "4c") s4.fears = [];
-          if (stage === "4d") s4.sexConduct = [];
-          if (stage === "4e") s4.sexIdeal = "";
+          if (stage === "4d") s4.fears = [];
+          if (stage === "4e") s4.sexConduct = [];
+          if (stage === "4f") s4.sexIdeal = "";
         }
 
         activeSp.signedStep4Stages = activeSp.signedStep4Stages || {};
@@ -4016,44 +4638,7 @@
 
         saveState(true);
         renderWorkspace();
-        showToast(`${label} & purged ${stage.toUpperCase()} inventory from your device.`);
-      }
-
-      /* ----------------------------------------------------------------------
-         CLIPBOARD & FILE HELPERS
-         ---------------------------------------------------------------------- */
-      async function copyOrSharePayload(text, tryNativeShare) {
-        if (!text) return;
-        if (tryNativeShare && navigator.share) {
-          try {
-            await navigator.share({ title: "Big Book Sponsorship Update", text });
-            return;
-          } catch (e) {}
-        }
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast("Copied to clipboard!");
-        } catch (e) {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showToast("Copied to clipboard!");
-        }
-      }
-
-      function triggerDownload(filename, contentStr) {
-        const blob = new Blob([contentStr], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        showToast(`${label} & synced to paired device.`);
       }
 
       /* ----------------------------------------------------------------------
@@ -4066,6 +4651,46 @@
           return;
         }
         const action = target.getAttribute("data-action");
+
+        if (action === "import-from-4a") {
+          importNamesFrom4aIntoTarget(target.getAttribute("data-target"));
+          return;
+        }
+
+        if (action === "download-sponsee-step-docx") {
+          exportSponseeStepDocx(target.getAttribute("data-step"));
+          return;
+        }
+
+        if (action === "download-readings-docx") {
+          exportReadingAssignmentsDocx();
+          return;
+        }
+
+        if (action === "download-sponsor-guide-docx") {
+          exportSponsorGuideDocx(target.getAttribute("data-step"));
+          return;
+        }
+
+        if (action === "unlink-sponsee-device") {
+          if (state && state.pairing && state.pairing.linked) {
+            const oldPairId = state.pairing.pairId;
+            const oldKey = state.pairing.sharedKey;
+            if (oldPairId && oldKey) {
+              await pushTwoDeviceRelayPacket(oldPairId, oldKey, {
+                type: "SPONSEE_UNLINKED",
+                pairId: oldPairId,
+                nonce: generateId("unlnk")
+              });
+            }
+            state.pairing = { linked: false, pairId: "", sharedKey: "", sponsorName: "" };
+            saveState(true);
+            closeModal();
+            renderWorkspace();
+            showToast("Unlinked from sponsor.");
+          }
+          return;
+        }
 
         if (action === "select-role") {
           enterRoleWorkspace(target.getAttribute("data-role"));
@@ -4265,12 +4890,26 @@
         if (action === "confirm-remove-sponsee") {
           const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
           if (activeSp) {
+            if (activeSp.pairing && activeSp.pairing.pairId) {
+              broadcastLiveSyncEvent({
+                type: "PAIR_UNLINKED",
+                pairId: activeSp.pairing.pairId,
+                label: "Sponsor unlinked this device."
+              });
+              if (activeSp.pairing.sharedKey) {
+                await pushTwoDeviceRelayPacket(activeSp.pairing.pairId, activeSp.pairing.sharedKey, {
+                  type: "PAIR_UNLINKED",
+                  pairId: activeSp.pairing.pairId,
+                  nonce: generateId("unlnk")
+                });
+              }
+            }
             state.sponsees = (state.sponsees || []).filter(s => s.id !== activeSp.id);
             state.activeSponseeId = state.sponsees[0] ? state.sponsees[0].id : "";
             saveState(true);
             closeModal();
             renderWorkspace();
-            showToast(`Removed ${activeSp.nickname} from your roster.`);
+            showToast(`Removed and unlinked ${activeSp.nickname}.`);
           }
           return;
         }
