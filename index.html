@@ -2284,7 +2284,7 @@
             const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
             const q = rawQ ? JSON.parse(rawQ) : [];
             q.push(packet);
-            localStorage.setItem(STORAGE_KEY_PAIR_QUEUE, JSON.stringify(q.slice(-30)));
+            localStorage.setItem(STORAGE_KEY_PAIR_QUEUE, JSON.stringify(q.slice(-60)));
           } catch (e) {}
           const creds = getActivePairCredentials();
           if (creds && creds.pairId === packet.pairId) {
@@ -2292,13 +2292,73 @@
           }
         }
       }
+      function applyLiveSyncPacketToLocalSponsee(packet) {
+        if (!packet || typeof packet !== "object") return false;
+        if (packet.nonce && processedSyncNonces.has(packet.nonce)) return false;
 
-      /* ----------------------------------------------------------------------
-         UTILITY HELPERS, PEN & PAPER SCOPING, STEP UNLOCKING & CLEAN DATE
-         ---------------------------------------------------------------------- */
-      function generateId(prefix) {
-        const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
-        return `${prefix || "id"}_${Date.now().toString(36)}_${rand}`;
+        let spState = loadStateForRole("sponsee");
+        if (packet.pairId && spState.pairing && spState.pairing.linked && spState.pairing.pairId !== packet.pairId) {
+          return false;
+        }
+        if (packet.nonce) processedSyncNonces.add(packet.nonce);
+        let changed = false;
+
+        if (packet.type === "PAIR_UNLINKED") {
+          if (spState.pairing && spState.pairing.linked && (!packet.pairId || spState.pairing.pairId === packet.pairId)) {
+            spState.pairing = { linked: false, pairId: "", sharedKey: "", sponsorName: "" };
+            changed = true;
+          }
+        } else if (packet.type === "MODE_UPDATE" && packet.mode) {
+          const nextMode = packet.mode === "pen_paper" ? "pen_paper" : "digital";
+          const nextScopeStr = JSON.stringify(packet.penPaperScope || { all: true, steps: {}, s4Stages: {} });
+          const prevScopeStr = JSON.stringify(spState.penPaperScope || { all: true, steps: {}, s4Stages: {} });
+          if (spState.sponsorAssignedMode !== nextMode || prevScopeStr !== nextScopeStr) {
+            spState.sponsorAssignedMode = nextMode;
+            spState.penPaperScope = packet.penPaperScope || { all: true, steps: {}, s4Stages: {} };
+            changed = true;
+          }
+        } else if (packet.type === "SIGN_OFF_UNLOCK") {
+          const signedStepNum = packet.signedStep != null ? Number(packet.signedStep) : null;
+          const unlockStepNum = packet.unlockStep != null ? Number(packet.unlockStep) : null;
+          if (signedStepNum && !isNaN(signedStepNum)) {
+            spState.completedSteps = spState.completedSteps || {};
+            if (!spState.completedSteps[signedStepNum]) {
+              spState.completedSteps[signedStepNum] = true;
+              changed = true;
+            }
+          }
+          if (unlockStepNum && !isNaN(unlockStepNum)) {
+            spState.unlockedSteps = spState.unlockedSteps || { 1: true };
+            if (!spState.unlockedSteps[unlockStepNum]) {
+              spState.unlockedSteps[unlockStepNum] = true;
+              spState.activeStep = sanitizeStepNumber(unlockStepNum);
+              changed = true;
+            }
+          }
+          if (packet.unlockS4Stage) {
+            spState.unlockedStep4Stages = spState.unlockedStep4Stages || { "4a": true };
+            if (!spState.unlockedStep4Stages[packet.unlockS4Stage]) {
+              spState.unlockedStep4Stages[packet.unlockS4Stage] = true;
+              spState.step4SubTab = packet.unlockS4Stage;
+              spState.activeStep = 4;
+              spState.activeCardTab = "worksheet";
+              changed = true;
+            }
+          }
+        }
+
+        if (changed) {
+          try {
+            localStorage.setItem(STORAGE_KEY_SPONSEE, JSON.stringify(spState));
+            updateShadowBackup();
+          } catch (e) {}
+          if (deviceRole === "sponsee") {
+            state = spState;
+            renderWorkspace();
+            showToast(packet.label || "Synced update from Sponsor.");
+          }
+        }
+        return changed;
       }
 
       function sanitizeStepNumber(val) {
@@ -2369,9 +2429,11 @@
       }
 
       function isStepUnlockedForSponsee(stepNum) {
-        if (stepNum <= 1) return true;
-        if (state.unlockedSteps && state.unlockedSteps[stepNum]) return true;
-        if (state.completedSteps && state.completedSteps[stepNum - 1]) return true;
+        const n = sanitizeStepNumber(stepNum);
+        if (n <= 1) return true;
+        if (state.unlockedSteps && (state.unlockedSteps[n] || state.unlockedSteps[String(n)])) return true;
+        if (state.completedSteps && (state.completedSteps[n - 1] || state.completedSteps[String(n - 1)])) return true;
+        if (state.completedSteps && (state.completedSteps[n] || state.completedSteps[String(n)])) return true;
         return false;
       }
 
@@ -2664,14 +2726,16 @@
           if (deviceRole !== "sponsee") {
             enterRoleWorkspace("sponsee", { suppressRender: true });
           }
-          if (payload.signedStep) {
+          const signedStepNum = payload.signedStep != null ? Number(payload.signedStep) : null;
+          const unlockStepNum = payload.unlockStep != null ? Number(payload.unlockStep) : null;
+          if (signedStepNum && !isNaN(signedStepNum)) {
             state.completedSteps = state.completedSteps || {};
-            state.completedSteps[payload.signedStep] = true;
+            state.completedSteps[signedStepNum] = true;
           }
-          if (payload.unlockStep) {
+          if (unlockStepNum && !isNaN(unlockStepNum)) {
             state.unlockedSteps = state.unlockedSteps || { 1: true };
-            state.unlockedSteps[payload.unlockStep] = true;
-            state.activeStep = sanitizeStepNumber(payload.unlockStep);
+            state.unlockedSteps[unlockStepNum] = true;
+            state.activeStep = sanitizeStepNumber(unlockStepNum);
           }
           if (payload.unlockS4Stage) {
             state.unlockedStep4Stages = state.unlockedStep4Stages || { "4a": true };
@@ -4763,24 +4827,25 @@
         const activeSp = sponsees.find(s => s.id === state.activeSponseeId) || sponsees[0];
         if (!activeSp) return;
 
+        const cleanStep = sanitizeStepNumber(stepNum);
         activeSp.signedSteps = activeSp.signedSteps || {};
-        activeSp.signedSteps[stepNum] = new Date().toLocaleDateString();
-        const nextStep = Math.min(12, stepNum + 1);
-        const label = stepNum < 12 ? `Step ${stepNum} Signed — Step ${nextStep} Unlocked` : "Step 12 Completed";
+        activeSp.signedSteps[cleanStep] = new Date().toLocaleDateString();
+        const nextStep = Math.min(12, cleanStep + 1);
+        const label = cleanStep < 12 ? `Step ${cleanStep} Signed — Step ${nextStep} Unlocked` : "Step 12 Completed";
 
         broadcastLiveSyncEvent({
           type: "SIGN_OFF_UNLOCK",
           pairId: activeSp.pairing ? activeSp.pairing.pairId : "",
-          signedStep: stepNum,
-          unlockStep: stepNum < 12 ? nextStep : 12,
+          signedStep: cleanStep,
+          unlockStep: cleanStep < 12 ? nextStep : 12,
           label
         });
 
         const unlockObj = {
           v: 1,
           pairId: activeSp.pairing ? activeSp.pairing.pairId : "",
-          signedStep: stepNum,
-          unlockStep: stepNum < 12 ? nextStep : 12,
+          signedStep: cleanStep,
+          unlockStep: cleanStep < 12 ? nextStep : 12,
           label
         };
         const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(unlockObj)));
@@ -4789,7 +4854,7 @@
           url: `${getBaseShareUrl()}#unlock=${encodeURIComponent(encoded)}`
         };
 
-        if (stepNum < 12) {
+        if (cleanStep < 12) {
           state.activeStep = nextStep;
         }
         saveState(true);
@@ -5410,7 +5475,8 @@
         }
 
         if (action === "sponsor-signoff-step") {
-          const stepNum = sanitizeStepNumber(target.getAttribute("data-step"));
+          const rawStep = target.getAttribute("data-step") || (state && state.activeStep) || 1;
+          const stepNum = sanitizeStepNumber(rawStep);
           handleSponsorSignOffStep(stepNum);
           return;
         }
