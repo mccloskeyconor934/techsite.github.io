@@ -1081,7 +1081,17 @@
       }
 
       .sponsor-signoff-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        width: 100%;
+      }
+
+      .sponsor-signoff-grid .btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 0.92rem;
+        padding: 0.55rem 0.9rem;
       }
     }
 
@@ -1176,17 +1186,16 @@
       }
 
       .step-header-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
         width: 100%;
       }
 
       .step-header-actions .btn {
         width: 100%;
-      }
-
-      .step-header-actions > .btn:only-child {
-        grid-column: 1 / -1;
+        min-height: 44px;
+        font-size: 0.92rem;
       }
 
       .readings-panel-top,
@@ -3778,6 +3787,7 @@
                 </div>
                 <div class="handoff-strip-actions">
                   <button type="button" class="btn btn-secondary" data-action="share-text-payload" data-payload="${escapeHtml(activeSp.lastModeHandOff.url)}">Share Mode Link</button>
+                  <button type="button" class="btn btn-secondary" data-action="dismiss-mode-handoff">Hide</button>
                 </div>
               </div>
             ` : ""}
@@ -3790,6 +3800,7 @@
                 </div>
                 <div class="handoff-strip-actions">
                   <button type="button" class="btn btn-primary" data-action="share-text-payload" data-payload="${escapeHtml(activeSp.lastUnlockHandOff.url)}">Share Unlock Link</button>
+                  <button type="button" class="btn btn-secondary" data-action="dismiss-unlock-handoff">Hide</button>
                 </div>
               </div>
             ` : ""}
@@ -5101,6 +5112,26 @@
             activeSp.acknowledgedMilestones = activeSp.acknowledgedMilestones || {};
             activeSp.acknowledgedMilestones[activeSp.milestoneAlert.days] = true;
             activeSp.milestoneAlert = null;
+            saveState(true);
+            renderWorkspace();
+          }
+          return;
+        }
+
+        if (action === "dismiss-unlock-handoff") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (activeSp && activeSp.lastUnlockHandOff) {
+            activeSp.lastUnlockHandOff = null;
+            saveState(true);
+            renderWorkspace();
+          }
+          return;
+        }
+
+        if (action === "dismiss-mode-handoff") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (activeSp && activeSp.lastModeHandOff) {
+            activeSp.lastModeHandOff = null;
             saveState(true);
             renderWorkspace();
           }
