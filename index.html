@@ -741,6 +741,46 @@
       margin-bottom: 0.35rem;
     }
 
+    .affects-my-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .affects-my-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.38rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .affects-my-chip.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .affects-my-chip input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    .affects-my-chip.disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
     .s4-stage-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1579,12 +1619,34 @@
 
       function createDefaultStep4() {
         return {
-          resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" }],
+          resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", affectsList: [], turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" }],
           fearsList: [{ id: generateId("flist"), fear: "", sourcePerson: "" }],
           fears: [{ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" }],
           sexConduct: [{ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" }],
           sexIdeal: ""
         };
+      }
+
+      const AFFECTS_MY_OPTIONS = [
+        "Self-Esteem",
+        "Security",
+        "Ambitions",
+        "Personal Relations",
+        "Sex Relations"
+      ];
+
+      function getResentmentAffectsArray(row) {
+        if (!row) return [];
+        if (Array.isArray(row.affectsList)) return row.affectsList;
+        const legacy = String(row.affects || "").toLowerCase();
+        if (!legacy) return [];
+        return AFFECTS_MY_OPTIONS.filter(opt => legacy.includes(opt.toLowerCase()));
+      }
+
+      function formatResentmentAffectsSummary(row) {
+        const arr = getResentmentAffectsArray(row);
+        if (arr.length > 0) return arr.join(", ");
+        return String((row && row.affects) || "-");
       }
 
       function createDefaultSponseeState() {
@@ -2655,7 +2717,7 @@
           });
         }
 
-        diffRowList(pS4.resentments, nS4.resentments, ["who", "cause", "affects", "turnaround", "turnaroundSelfish", "turnaroundDishonest", "turnaroundFrightened"]);
+        diffRowList(pS4.resentments, nS4.resentments, ["who", "cause", "affects", "affectsList", "turnaround", "turnaroundSelfish", "turnaroundDishonest", "turnaroundFrightened"]);
         diffRowList(pS4.fearsList, nS4.fearsList, ["fear", "sourcePerson"]);
         diffRowList(pS4.fears, nS4.fears, ["fear", "why", "selfRelianceFailed", "affirmation"]);
         diffRowList(pS4.sexConduct, nS4.sexConduct, ["person", "whereAtFault", "whoHurt", "whatInstead"]);
@@ -2966,9 +3028,10 @@
           const s4 = state.step4 || createDefaultStep4();
           paras.push({ text: "4a: Resentments (Cols 1–3) & 4b: The Turnarounds (Col 4)", bold: true });
           (s4.resentments || []).forEach((r, i) => {
-            if (!r.who && !r.cause && !r.affects && !r.turnaroundSelfish && !r.turnaroundDishonest && !r.turnaroundFrightened && !r.turnaround) return;
+            const affStr = formatResentmentAffectsSummary(r);
+            if (!r.who && !r.cause && affStr === "-" && !r.turnaroundSelfish && !r.turnaroundDishonest && !r.turnaroundFrightened && !r.turnaround) return;
             paras.push(`#${i + 1} Resentful At: ${r.who || "-"}`);
-            paras.push(`   Cause: ${r.cause || "-"} | Affects: ${r.affects || "-"}`);
+            paras.push(`   Cause: ${r.cause || "-"} | Affects My: ${affStr}`);
             paras.push(`   Turnaround (Selfish/Self-Seeking): ${r.turnaroundSelfish || r.turnaround || "-"}`);
             paras.push(`   Turnaround (Dishonest): ${r.turnaroundDishonest || "-"}`);
             paras.push(`   Turnaround (Frightened / My Part): ${r.turnaroundFrightened || "-"}`);
@@ -3436,7 +3499,9 @@
           const rows = s4.resentments || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              ${rows.map((row, idx) => `
+              ${rows.map((row, idx) => {
+                const selectedAffects = getResentmentAffectsArray(row);
+                return `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
                     <strong>Resentment #${idx + 1}</strong>
@@ -3452,12 +3517,23 @@
                       <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.cause || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="cause" placeholder="What happened..." />
                     </div>
                     <div>
-                      <label>Col 3: Affects My</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affects || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="affects" placeholder="Self-esteem, security, ambitions, personal/sex relations..." />
+                      <label>Col 3: Affects My (Big Book p. 65)</label>
+                      <div class="affects-my-group">
+                        ${AFFECTS_MY_OPTIONS.map(opt => {
+                          const isChecked = selectedAffects.includes(opt);
+                          return `
+                            <label class="affects-my-chip ${isChecked ? "checked" : ""} ${isFieldReadOnly ? "disabled" : ""}">
+                              <input type="checkbox" ${isChecked ? "checked" : ""} ${isFieldReadOnly ? "disabled" : ""} data-action="toggle-s4-affects" data-id="${escapeHtml(row.id)}" data-option="${escapeHtml(opt)}" />
+                              <span>${escapeHtml(opt)}</span>
+                            </label>
+                          `;
+                        }).join("")}
+                      </div>
                     </div>
                   </div>
                 </div>
-              `).join("")}
+              `;
+              }).join("")}
               ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="resentments">+ Add Resentment Row</button>`}
             </div>
           `;
@@ -3886,7 +3962,7 @@
               ${(s4.resentments || []).map((r, i) => `
                 <div class="s4-entry-card">
                   <strong>4a/4b Resentment #${i + 1}: ${escapeHtml(r.who || "(Untitled)")} ${renderDiffTag(entriesDiff[r.id])}</strong>
-                  <p>Cause: ${escapeHtml(r.cause || "-")} | Affects: ${escapeHtml(r.affects || "-")}</p>
+                  <p>Cause: ${escapeHtml(r.cause || "-")} | Affects My: ${escapeHtml(formatResentmentAffectsSummary(r))}</p>
                   <p>Turnarounds: Selfish: ${escapeHtml(r.turnaroundSelfish || r.turnaround || "-")} | Dishonest: ${escapeHtml(r.turnaroundDishonest || "-")} | Frightened: ${escapeHtml(r.turnaroundFrightened || "-")}</p>
                 </div>
               `).join("")}
@@ -4538,7 +4614,7 @@
         if (activeSp.receivedSnapshot && activeSp.receivedSnapshot.step4) {
           const s4 = activeSp.receivedSnapshot.step4;
           if (stage === "4a") {
-            (s4.resentments || []).forEach(r => { r.who = ""; r.cause = ""; r.affects = ""; });
+            (s4.resentments || []).forEach(r => { r.who = ""; r.cause = ""; r.affects = ""; r.affectsList = []; });
           }
           if (stage === "4b") {
             (s4.resentments || []).forEach(r => {
@@ -5014,7 +5090,7 @@
           const listName = target.getAttribute("data-list");
           state.step4 = state.step4 || createDefaultStep4();
           state.step4[listName] = state.step4[listName] || [];
-          if (listName === "resentments") state.step4.resentments.push({ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" });
+          if (listName === "resentments") state.step4.resentments.push({ id: generateId("res"), who: "", cause: "", affects: "", affectsList: [], turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" });
           if (listName === "fearsList") state.step4.fearsList.push({ id: generateId("flist"), fear: "", sourcePerson: "" });
           if (listName === "fears") state.step4.fears.push({ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" });
           if (listName === "sexConduct") state.step4.sexConduct.push({ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" });
@@ -5288,21 +5364,22 @@
           return;
         }
 
-        if (action === "upload-enc-json") {
-          const file = target.files && target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            try {
-              const res = await decryptAndApplySponseeEnvelope(String(reader.result || ""));
-              closeModal();
+        if (action === "toggle-s4-affects") {
+          const rowId = target.getAttribute("data-id");
+          const opt = target.getAttribute("data-option");
+          if (state.step4 && Array.isArray(state.step4.resentments) && opt) {
+            const row = state.step4.resentments.find(r => r.id === rowId);
+            if (row) {
+              const current = getResentmentAffectsArray(row);
+              const next = target.checked
+                ? Array.from(new Set([...current, opt]))
+                : current.filter(item => item !== opt);
+              row.affectsList = next;
+              row.affects = next.join(", ");
+              saveState(true);
               renderWorkspace();
-              showToast(`Decrypted update from ${res.sponsee.nickname}!`);
-            } catch (err) {
-              showToast(err.message || "Could not decrypt uploaded file.");
             }
-          };
-          reader.readAsText(file);
+          }
           return;
         }
 
