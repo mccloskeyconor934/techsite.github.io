@@ -4310,6 +4310,56 @@
             <button type="button" class="btn btn-primary" data-action="confirm-add-sponsee">Create Sponsee &amp; Pairing Link</button>
           </div>
         `);
+        setTimeout(() => {
+          const inp = document.getElementById("newSponseeNicknameInput");
+          if (inp) {
+            inp.focus();
+            inp.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter") {
+                ev.preventDefault();
+                createNewSponseeFromModal();
+              }
+            });
+          }
+        }, 30);
+      }
+
+      function createNewSponseeFromModal() {
+        if (deviceRole !== "sponsor") {
+          enterRoleWorkspace("sponsor", { suppressRender: true });
+        }
+        const inp = document.getElementById("newSponseeNicknameInput");
+        const name = inp ? inp.value.trim() : "";
+        if (!name) {
+          showToast("Enter a sponsee nickname first.");
+          if (inp) inp.focus();
+          return;
+        }
+        if (!state || typeof state !== "object") {
+          state = createDefaultSponsorState();
+        }
+        if (!Array.isArray(state.sponsees)) {
+          state.sponsees = [];
+        }
+        const newSp = {
+          id: generateId("sp"),
+          nickname: name,
+          mode: "digital",
+          penPaperScope: { all: true, steps: {}, s4Stages: {} },
+          pairing: {
+            pairId: "PAIR-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+            sharedKey: generateRandomKeyHex(16)
+          },
+          signedSteps: {},
+          signedStep4Stages: {},
+          receivedSnapshot: null
+        };
+        state.sponsees.push(newSp);
+        state.activeSponseeId = newSp.id;
+        saveState(true);
+        renderWorkspace();
+        openPairingModal();
+        showToast(`Added ${name} to your roster!`);
       }
 
       function openEditSponseeModal() {
@@ -5190,31 +5240,7 @@
         }
 
         if (action === "confirm-add-sponsee") {
-          const inp = document.getElementById("newSponseeNicknameInput");
-          const name = inp ? inp.value.trim() : "";
-          if (!name) {
-            showToast("Enter a sponsee nickname first.");
-            return;
-          }
-          const newSp = {
-            id: generateId("sp"),
-            nickname: name,
-            mode: "digital",
-            penPaperScope: { all: true, steps: {}, s4Stages: {} },
-            pairing: {
-              pairId: "PAIR-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
-              sharedKey: generateRandomKeyHex(16)
-            },
-            signedSteps: {},
-            signedStep4Stages: {},
-            receivedSnapshot: null
-          };
-          state.sponsees = state.sponsees || [];
-          state.sponsees.push(newSp);
-          state.activeSponseeId = newSp.id;
-          saveState(true);
-          renderWorkspace();
-          openPairingModal();
+          createNewSponseeFromModal();
           return;
         }
 
