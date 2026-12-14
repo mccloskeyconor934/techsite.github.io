@@ -2058,21 +2058,6 @@
         return changed;
       }
 
-      function flushPairedQueueForSponsee() {
-        if (deviceRole !== "sponsee" || !state || !state.pairing || !state.pairing.linked) return;
-        try {
-          const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
-          if (!rawQ) return;
-          const q = JSON.parse(rawQ);
-          if (!Array.isArray(q)) return;
-          q.forEach(pkt => {
-            if (pkt && (!pkt.pairId || pkt.pairId === state.pairing.pairId)) {
-              applyLiveSyncPacketToLocalSponsee(pkt);
-            }
-          });
-        } catch (e) {}
-      }
-
       function loadDisplayPrefs() {
         try {
           const rawPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
@@ -2138,9 +2123,45 @@
         }
       }
 
-      /* ----------------------------------------------------------------------
-         TWO-DEVICE ENCRYPTED RELAY SYNC (KEYED BY PAIRED PAIR ID — ZERO EXTRA KEYS)
-         ---------------------------------------------------------------------- */
+      function broadcastLiveSyncEvent(eventObj) {
+        if (!eventObj || typeof eventObj !== "object") return;
+        const packet = Object.assign({ ts: Date.now(), nonce: generateId("sync") }, eventObj);
+        lastSeenRelayNonce = packet.nonce;
+        try {
+          localStorage.setItem(STORAGE_KEY_LIVE_EVENT, JSON.stringify(packet));
+        } catch (e) {}
+        if (syncChannel) {
+          try { syncChannel.postMessage(packet); } catch (e) {}
+        }
+        if (packet.pairId) {
+          try {
+            const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
+            const q = rawQ ? JSON.parse(rawQ) : [];
+            q.push(packet);
+            localStorage.setItem(STORAGE_KEY_PAIR_QUEUE, JSON.stringify(q.slice(-40)));
+          } catch (e) {}
+          const creds = getActivePairCredentials();
+          if (creds && creds.pairId === packet.pairId) {
+            pushTwoDeviceRelayPacket(creds.pairId, creds.sharedKey, packet);
+          }
+        }
+      }
+
+      function flushPairedQueueForSponsee() {
+        if (deviceRole !== "sponsee" || !state || !state.pairing || !state.pairing.linked) return;
+        try {
+          const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
+          if (!rawQ) return;
+          const q = JSON.parse(rawQ);
+          if (!Array.isArray(q)) return;
+          q.forEach(pkt => {
+            if (pkt && (!pkt.pairId || pkt.pairId === state.pairing.pairId)) {
+              applyLiveSyncPacketToLocalSponsee(pkt);
+            }
+          });
+        } catch (e) {}
+      }
+
       function getActivePairCredentials() {
         if (deviceRole === "sponsee" && state && state.pairing && state.pairing.linked && state.pairing.pairId && state.pairing.sharedKey) {
           return {
@@ -2227,28 +2248,15 @@
               if (!wrapper || !wrapper.message) continue;
               const env = JSON.parse(wrapper.message);
               if (!env || env.pairId !== creds.pairId) continue;
-              if (env.nonce && (env.nonce === lastSeenRelayNonce || processedSyncNonces.has(env.nonce))) continue;
               const packet = await decryptRelayEnvelope(creds.pairId, creds.sharedKey, env);
-              if (!packet || !packet.nonce) continue;
-              if (packet.nonce === lastSeenRelayNonce || processedSyncNonces.has(packet.nonce)) continue;
-              lastSeenRelayNonce = packet.nonce;
+              if (!packet) continue;
 
               if (deviceRole === "sponsee" && (packet.type === "SIGN_OFF_UNLOCK" || packet.type === "MODE_UPDATE" || packet.type === "PAIR_UNLINKED")) {
                 applyLiveSyncPacketToLocalSponsee(packet);
-              } else if (deviceRole === "sponsor" && packet.type === "PAIR_UNLINKED") {
-                const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
-                if (targetSp && targetSp.pairing && targetSp.pairing.pairId) {
-                  processedSyncNonces.add(packet.nonce);
-                  targetSp.pairing = { pairId: "", sharedKey: "" };
-                  saveState(true);
-                  renderWorkspace();
-                  showToast(`${targetSp.nickname} unlinked their device.`);
-                }
               } else if (deviceRole === "sponsor" && packet.type === "SPONSEE_SNAPSHOT_PUSH" && packet.snapshot) {
                 const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
                 if (targetSp && (!targetSp.lastRelayNonce || targetSp.lastRelayNonce !== packet.nonce)) {
                   targetSp.lastRelayNonce = packet.nonce;
-                  processedSyncNonces.add(packet.nonce);
                   applyDecryptedSnapshotToSponsee(targetSp, packet.snapshot);
                   saveState(true);
                   renderWorkspace();
@@ -2268,97 +2276,9 @@
         }, 5000);
       }
 
-      function broadcastLiveSyncEvent(eventObj) {
-        if (!eventObj || typeof eventObj !== "object") return;
-        const packet = Object.assign({ ts: Date.now(), nonce: generateId("sync") }, eventObj);
-        lastSeenRelayNonce = packet.nonce;
-        processedSyncNonces.add(packet.nonce);
-        try {
-          localStorage.setItem(STORAGE_KEY_LIVE_EVENT, JSON.stringify(packet));
-        } catch (e) {}
-        if (syncChannel) {
-          try { syncChannel.postMessage(packet); } catch (e) {}
-        }
-        if (packet.pairId) {
-          try {
-            const rawQ = localStorage.getItem(STORAGE_KEY_PAIR_QUEUE);
-            const q = rawQ ? JSON.parse(rawQ) : [];
-            q.push(packet);
-            localStorage.setItem(STORAGE_KEY_PAIR_QUEUE, JSON.stringify(q.slice(-60)));
-          } catch (e) {}
-          const creds = getActivePairCredentials();
-          if (creds && creds.pairId === packet.pairId) {
-            pushTwoDeviceRelayPacket(creds.pairId, creds.sharedKey, packet);
-          }
-        }
-      }
-      function applyLiveSyncPacketToLocalSponsee(packet) {
-        if (!packet || typeof packet !== "object") return false;
-        if (packet.nonce && processedSyncNonces.has(packet.nonce)) return false;
-
-        let spState = loadStateForRole("sponsee");
-        if (packet.pairId && spState.pairing && spState.pairing.linked && spState.pairing.pairId !== packet.pairId) {
-          return false;
-        }
-        if (packet.nonce) processedSyncNonces.add(packet.nonce);
-        let changed = false;
-
-        if (packet.type === "PAIR_UNLINKED") {
-          if (spState.pairing && spState.pairing.linked && (!packet.pairId || spState.pairing.pairId === packet.pairId)) {
-            spState.pairing = { linked: false, pairId: "", sharedKey: "", sponsorName: "" };
-            changed = true;
-          }
-        } else if (packet.type === "MODE_UPDATE" && packet.mode) {
-          const nextMode = packet.mode === "pen_paper" ? "pen_paper" : "digital";
-          const nextScopeStr = JSON.stringify(packet.penPaperScope || { all: true, steps: {}, s4Stages: {} });
-          const prevScopeStr = JSON.stringify(spState.penPaperScope || { all: true, steps: {}, s4Stages: {} });
-          if (spState.sponsorAssignedMode !== nextMode || prevScopeStr !== nextScopeStr) {
-            spState.sponsorAssignedMode = nextMode;
-            spState.penPaperScope = packet.penPaperScope || { all: true, steps: {}, s4Stages: {} };
-            changed = true;
-          }
-        } else if (packet.type === "SIGN_OFF_UNLOCK") {
-          const signedStepNum = packet.signedStep != null ? Number(packet.signedStep) : null;
-          const unlockStepNum = packet.unlockStep != null ? Number(packet.unlockStep) : null;
-          if (signedStepNum && !isNaN(signedStepNum)) {
-            spState.completedSteps = spState.completedSteps || {};
-            if (!spState.completedSteps[signedStepNum]) {
-              spState.completedSteps[signedStepNum] = true;
-              changed = true;
-            }
-          }
-          if (unlockStepNum && !isNaN(unlockStepNum)) {
-            spState.unlockedSteps = spState.unlockedSteps || { 1: true };
-            if (!spState.unlockedSteps[unlockStepNum]) {
-              spState.unlockedSteps[unlockStepNum] = true;
-              spState.activeStep = sanitizeStepNumber(unlockStepNum);
-              changed = true;
-            }
-          }
-          if (packet.unlockS4Stage) {
-            spState.unlockedStep4Stages = spState.unlockedStep4Stages || { "4a": true };
-            if (!spState.unlockedStep4Stages[packet.unlockS4Stage]) {
-              spState.unlockedStep4Stages[packet.unlockS4Stage] = true;
-              spState.step4SubTab = packet.unlockS4Stage;
-              spState.activeStep = 4;
-              spState.activeCardTab = "worksheet";
-              changed = true;
-            }
-          }
-        }
-
-        if (changed) {
-          try {
-            localStorage.setItem(STORAGE_KEY_SPONSEE, JSON.stringify(spState));
-            updateShadowBackup();
-          } catch (e) {}
-          if (deviceRole === "sponsee") {
-            state = spState;
-            renderWorkspace();
-            showToast(packet.label || "Synced update from Sponsor.");
-          }
-        }
-        return changed;
+      function generateId(prefix) {
+        const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+        return `${prefix || "id"}_${Date.now().toString(36)}_${rand}`;
       }
 
       function sanitizeStepNumber(val) {
@@ -4302,38 +4222,78 @@
             <h3>Add Sponsee to Roster</h3>
             <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
           </div>
-          <div class="modal-section">
+          <form id="addSponseeModalForm" class="modal-section" onsubmit="return false;">
             <label for="newSponseeNicknameInput">Sponsee Nickname or First Name + Initial</label>
-            <input id="newSponseeNicknameInput" type="text" class="input-control" placeholder="e.g., Jordan K." />
-          </div>
-          <div class="modal-row">
-            <button type="button" class="btn btn-primary" data-action="confirm-add-sponsee">Create Sponsee &amp; Pairing Link</button>
-          </div>
+            <input id="newSponseeNicknameInput" type="text" class="input-control" placeholder="e.g., Jordan K." autocomplete="off" />
+            <div class="modal-row" style="margin-top:0.45rem;">
+              <button type="submit" class="btn btn-primary" data-action="confirm-add-sponsee">Create Sponsee &amp; Pairing Link</button>
+            </div>
+          </form>
         `);
         setTimeout(() => {
           const inp = document.getElementById("newSponseeNicknameInput");
-          if (inp) {
-            inp.focus();
-            inp.addEventListener("keydown", (ev) => {
-              if (ev.key === "Enter") {
-                ev.preventDefault();
-                createNewSponseeFromModal();
-              }
-            });
-          }
+          if (inp) inp.focus();
         }, 30);
       }
 
-      function createNewSponseeFromModal() {
-        if (deviceRole !== "sponsor") {
-          enterRoleWorkspace("sponsor", { suppressRender: true });
+      function buildPairingInviteDetails(sponseeObj) {
+        if (!sponseeObj.pairing || !sponseeObj.pairing.pairId || !sponseeObj.pairing.sharedKey) {
+          sponseeObj.pairing = {
+            pairId: "PAIR-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+            sharedKey: generateRandomKeyHex(16)
+          };
         }
+        const inviteObj = {
+          v: 1,
+          pairId: sponseeObj.pairing.pairId,
+          sharedKey: sponseeObj.pairing.sharedKey,
+          sponseeNickname: sponseeObj.nickname,
+          sponsorName: "Sponsor"
+        };
+        const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(inviteObj)));
+        const token = "BBPAIR1:" + encoded;
+        const url = `${getBaseShareUrl()}#pair=${encodeURIComponent(encoded)}`;
+        return { pairId: sponseeObj.pairing.pairId, token, url };
+      }
+
+      function renderSponsorPairingModalBody(sponseeObj) {
+        const invite = buildPairingInviteDetails(sponseeObj);
+        return `
+          <div class="modal-head">
+            <h3>Pair Device with ${escapeHtml(sponseeObj.nickname)}</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted);">
+            Send this pairing link or <code>BBPAIR1:</code> token to <strong>${escapeHtml(sponseeObj.nickname)}</strong>. Both devices will share Pair ID <strong>${escapeHtml(invite.pairId)}</strong> for end-to-end encrypted sync.
+          </p>
+          <div class="modal-section">
+            <label for="sponsorGeneratedPairLinkBox">Pairing Share Link</label>
+            <textarea id="sponsorGeneratedPairLinkBox" class="input-control" rows="3" readonly onclick="this.select()">${escapeHtml(invite.url)}</textarea>
+            <div class="modal-row">
+              <button type="button" class="btn btn-primary" data-action="copy-text-payload" data-payload="${escapeHtml(invite.url)}">Copy Pairing Link</button>
+              <button type="button" class="btn btn-secondary" data-action="share-text-payload" data-payload="${escapeHtml(invite.url)}">Share Link</button>
+            </div>
+          </div>
+          <div class="modal-section">
+            <label for="sponsorGeneratedPairTokenBox">Pairing Invite Token (BBPAIR1)</label>
+            <textarea id="sponsorGeneratedPairTokenBox" class="input-control" rows="2" readonly onclick="this.select()">${escapeHtml(invite.token)}</textarea>
+            <div class="modal-row">
+              <button type="button" class="btn btn-secondary" data-action="copy-text-payload" data-payload="${escapeHtml(invite.token)}">Copy BBPAIR1 Token</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function createNewSponseeFromModal() {
         const inp = document.getElementById("newSponseeNicknameInput");
         const name = inp ? inp.value.trim() : "";
         if (!name) {
           showToast("Enter a sponsee nickname first.");
           if (inp) inp.focus();
           return;
+        }
+        if (deviceRole !== "sponsor") {
+          enterRoleWorkspace("sponsor", { suppressRender: true });
         }
         if (!state || typeof state !== "object") {
           state = createDefaultSponsorState();
@@ -4358,8 +4318,8 @@
         state.activeSponseeId = newSp.id;
         saveState(true);
         renderWorkspace();
-        openPairingModal();
-        showToast(`Added ${name} to your roster!`);
+        openModal(renderSponsorPairingModalBody(newSp));
+        showToast(`Created ${name} & generated pairing link!`);
       }
 
       function openEditSponseeModal() {
@@ -4632,41 +4592,9 @@
             openAddSponseeModal();
             return;
           }
-          if (!activeSp.pairing || !activeSp.pairing.pairId) {
-            activeSp.pairing = {
-              pairId: "PAIR-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
-              sharedKey: generateRandomKeyHex(16)
-            };
-            saveState(true);
-          }
-          const inviteObj = {
-            v: 1,
-            pairId: activeSp.pairing.pairId,
-            sharedKey: activeSp.pairing.sharedKey,
-            sponseeNickname: activeSp.nickname,
-            sponsorName: "Sponsor"
-          };
-          const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(inviteObj)));
-          const token = "BBPAIR1:" + encoded;
-          const url = `${getBaseShareUrl()}#pair=${encodeURIComponent(encoded)}`;
-
-          openModal(`
-            <div class="modal-head">
-              <h3>Pair Device with ${escapeHtml(activeSp.nickname)}</h3>
-              <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
-            </div>
-            <p style="font-size:0.88rem; color:var(--text-muted);">
-              Send this pairing link or <code>BBPAIR1:</code> token to <strong>${escapeHtml(activeSp.nickname)}</strong>. Both devices will share Pair ID <strong>${escapeHtml(activeSp.pairing.pairId)}</strong> for end-to-end AES-256-GCM updates.
-            </p>
-            <div class="modal-section">
-              <label>Pairing Share Link</label>
-              <input type="text" class="input-control" readonly value="${escapeHtml(url)}" />
-              <div class="modal-row">
-                <button type="button" class="btn btn-primary" data-action="share-text-payload" data-payload="${escapeHtml(url)}">Share Pairing Link</button>
-                <button type="button" class="btn btn-secondary" data-action="copy-text-payload" data-payload="${escapeHtml(token)}">Copy BBPAIR1 Token</button>
-              </div>
-            </div>
-          `);
+          const html = renderSponsorPairingModalBody(activeSp);
+          saveState(true);
+          openModal(html);
         } else {
           const linked = state.pairing && state.pairing.linked;
           openModal(`
@@ -5023,9 +4951,13 @@
         URL.revokeObjectURL(url);
       }
 
-      /* ----------------------------------------------------------------------
-         DELEGATED EVENT LISTENERS (CLICK, INPUT, CHANGE)
-         ---------------------------------------------------------------------- */
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "addSponseeModalForm") {
+          e.preventDefault();
+          createNewSponseeFromModal();
+        }
+      });
+
       document.addEventListener("click", async (e) => {
         const target = e.target.closest("[data-action]");
         if (!target) {
