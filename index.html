@@ -5233,10 +5233,25 @@
         }
 
         if (action === "confirm-remove-sponsee") {
-          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
-          if (activeSp) {
-            const oldPairId = activeSp.pairing ? activeSp.pairing.pairId : "";
-            const oldSharedKey = activeSp.pairing ? activeSp.pairing.sharedKey : "";
+          const sponsees = Array.isArray(state.sponsees) ? state.sponsees : [];
+          const activeSp = sponsees.find(s => s.id === state.activeSponseeId) || sponsees[0];
+          if (!activeSp) {
+            closeModal();
+            return;
+          }
+          const removedName = activeSp.nickname || "Sponsee";
+          const removedId = activeSp.id;
+          const oldPairId = activeSp.pairing ? activeSp.pairing.pairId : "";
+          const oldSharedKey = activeSp.pairing ? activeSp.pairing.sharedKey : "";
+
+          state.sponsees = sponsees.filter(s => s.id !== removedId);
+          state.activeSponseeId = state.sponsees.length > 0 ? state.sponsees[0].id : "";
+          saveState(true);
+          closeModal();
+          renderWorkspace();
+          showToast(`Unlinked and removed ${removedName} from your roster.`);
+
+          try {
             if (oldPairId && oldSharedKey) {
               pushTwoDeviceRelayPacket(oldPairId, oldSharedKey, {
                 type: "PAIR_UNLINKED",
@@ -5250,13 +5265,7 @@
               pairId: oldPairId,
               label: "Sponsor unlinked this device."
             });
-            state.sponsees = (state.sponsees || []).filter(s => s.id !== activeSp.id);
-            state.activeSponseeId = state.sponsees[0] ? state.sponsees[0].id : "";
-            saveState(true);
-            closeModal();
-            renderWorkspace();
-            showToast(`Unlinked and removed ${activeSp.nickname} from your roster.`);
-          }
+          } catch (err) {}
           return;
         }
 
