@@ -420,13 +420,63 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .clean-date-label {
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .clean-date-ymd-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .clean-date-seg {
+      width: 56px;
+      min-height: 38px;
+      padding: 0.35rem 0.4rem;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .clean-date-seg.year {
+      width: 74px;
+    }
+
+    .clean-date-seg:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .clean-date-sep {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .clean-date-cal-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .clean-date-cal-hidden {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
     }
 
     .clean-date-quick-btns {
@@ -615,20 +665,13 @@
     .unified-step-header {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .step-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
       gap: 0.85rem;
     }
 
-    .step-title-copy {
-      flex: 1 1 340px;
-      min-width: 0;
+    .step-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
     }
 
     .step-eyebrow {
@@ -638,7 +681,6 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
-      margin-bottom: 0.2rem;
     }
 
     .step-title {
@@ -648,148 +690,52 @@
     }
 
     .step-quote {
-      margin-top: 0.35rem;
+      margin-top: 0.2rem;
       font-size: 0.9rem;
       color: var(--text-muted);
       font-style: italic;
     }
 
     .step-header-actions {
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      flex-shrink: 0;
     }
 
     .step-header-actions .btn {
       min-height: 36px;
-      padding: 0.38rem 0.82rem;
-      font-size: 0.8rem;
-      white-space: nowrap;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
     }
 
-    /* Segmented Toggle Bar */
-    .step-subnav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
+    .sponsor-signoff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      width: 100%;
     }
 
-    .card-segmented-toggle, .mode-segmented-wrap {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.24rem;
-      gap: 0.24rem;
-    }
-
-    .seg-tab-btn {
-      padding: 0.44rem 0.92rem;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .seg-tab-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
-    }
-
-    /* Readings Panel */
-    .readings-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .readings-panel-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.65rem 0.85rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .readings-panel-actions {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .readings-panel-actions .btn {
-      min-height: 34px;
-      padding: 0.3rem 0.75rem;
+    .sponsor-signoff-grid .btn {
+      min-height: 36px;
+      padding: 0.32rem 0.6rem;
       font-size: 0.78rem;
       white-space: nowrap;
     }
 
-    .readings-badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.26rem 0.7rem;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .step-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      margin-bottom: 0.2rem;
-    }
-
-    .step-title {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .step-quote {
-      margin-top: 0.35rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .step-header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .step-header-actions .btn {
-      min-height: 36px;
-      padding: 0.36rem 0.78rem;
-      font-size: 0.8rem;
-    }
-
     /* Segmented Toggle */
-    .card-segmented-toggle, .mode-segmented-wrap {
+    .card-segmented-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .mode-segmented-wrap {
       display: inline-flex;
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -800,14 +746,15 @@
     }
 
     .seg-tab-btn {
-      padding: 0.42rem 0.85rem;
-      border-radius: 6px;
+      padding: 0.48rem 0.85rem;
+      border-radius: 7px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 0.84rem;
       font-weight: 600;
       font-family: inherit;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -830,6 +777,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.6rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .readings-panel-actions {
@@ -842,7 +791,7 @@
     .readings-badge {
       font-size: 0.8rem;
       font-weight: 700;
-      padding: 0.25rem 0.65rem;
+      padding: 0.28rem 0.7rem;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -918,7 +867,7 @@
     }
 
     .paper-locked-field {
-      opacity: 0.78;
+      opacity: 0.72;
       background: var(--surface-alt) !important;
       cursor: not-allowed;
     }
@@ -947,17 +896,17 @@
     .s4-stage-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
       margin-bottom: 1rem;
     }
 
     .s4-stage-btn {
-      padding: 0.4rem 0.75rem;
+      padding: 0.42rem 0.82rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -979,170 +928,68 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.45rem;
       margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .s4-grid-4 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .s4-grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
     }
 
-    @media (max-width: 820px) {
-      .s4-grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .s4-grid-4 {
-        grid-template-columns: 1fr;
-      }
+    .s4-grid-4 > div:last-child:nth-child(odd),
+    .s4-grid-3 > div:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     .s4-grid-4 label, .s4-grid-3 label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
-    .sponsor-s4-signoff-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.45rem;
-      width: 100%;
-    }
-
-    .sponsor-s4-signoff-grid .btn {
-      width: 100%;
-      padding: 0.36rem 0.55rem;
-      font-size: 0.76rem;
-    }
-
-    .section-save-bar {
+    .s4-stage-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+    }
+
+    .s4-stage-toolbar span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .save-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
       margin-top: 0.5rem;
-      padding-top: 0.8rem;
+      padding-top: 0.85rem;
       border-top: 1px solid var(--border);
     }
 
-    .section-save-meta {
+    .save-footer-bar span {
       font-size: 0.8rem;
       color: var(--text-muted);
-    }
-
-    .reading-item-body p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .margin-notes-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-top: 0.35rem;
-    }
-
-    .margin-notes-box label {
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .paper-locked-field {
-      opacity: 0.78;
-      background: var(--surface-alt) !important;
-      cursor: not-allowed;
-    }
-
-    /* Worksheets & Step 4 */
-    .worksheet-prompts-stack, .s4-list-wrap, .sponsor-s4-review {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .prompt-field-card, .s4-entry-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 1rem;
-    }
-
-    .prompt-field-card label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .s4-stage-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
-    }
-
-    .s4-stage-btn {
-      padding: 0.4rem 0.8rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .s4-stage-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .s4-stage-btn.locked:not(.active) {
-      background: var(--surface-alt);
-      color: var(--text-muted);
-    }
-
-    .s4-entry-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-    }
-
-    .s4-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .s4-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .s4-grid-4 label, .s4-grid-3 label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
     }
 
     /* Step Lock Gate & Banners */
@@ -1440,6 +1287,22 @@
     }
 
     /* Mobile Responsive Polish & Touch Targets */
+    @media (max-width: 768px) {
+      .s4-grid-4,
+      .s4-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .s4-grid-4 > div:last-child:nth-child(odd),
+      .s4-grid-3 > div:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+
+      .sponsor-signoff-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 640px) {
       .app-topbar {
         padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 0.75rem 0.55rem;
@@ -1471,14 +1334,15 @@
       .topbar-actions .btn,
       .topbar-actions .pairing-pill {
         min-height: 36px;
-        padding: 0.28rem 0.62rem;
-        font-size: 0.76rem;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.78rem;
       }
 
       /* Prevent iOS Safari auto-zoom on inputs */
       .input-control,
       select.input-control,
-      textarea.input-control {
+      textarea.input-control,
+      .clean-date-seg {
         font-size: 16px;
       }
 
@@ -1502,24 +1366,8 @@
         width: 100%;
       }
 
-      /* Horizontal swipeable Step Rail on Mobile */
-      .step-rail {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 0.35rem;
-        scrollbar-width: none;
-      }
-
-      .step-rail::-webkit-scrollbar {
-        display: none;
-      }
-
-      .step-pill {
-        flex: 0 0 auto;
-        white-space: nowrap;
-      }
-
+      /* Horizontal swipeable Step Rail & 4a-4f Stage Bar on Mobile */
+      .step-rail,
       .s4-stage-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1528,84 +1376,57 @@
         scrollbar-width: none;
       }
 
+      .step-rail::-webkit-scrollbar,
       .s4-stage-bar::-webkit-scrollbar {
         display: none;
       }
 
+      .step-pill,
       .s4-stage-btn {
         flex: 0 0 auto;
         white-space: nowrap;
       }
 
-      .card-segmented-toggle,
-      .mode-segmented-wrap {
-        width: 100%;
-      }
-
       .card-segmented-toggle .seg-tab-btn,
       .mode-segmented-wrap .seg-tab-btn {
-        flex: 1;
-        text-align: center;
-        padding: 0.48rem 0.45rem;
-        font-size: 0.78rem;
-        white-space: normal;
-        line-height: 1.25;
-      }
-
-      .step-subnav-bar {
-        width: 100%;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.8rem;
       }
 
       .step-header-actions {
-        width: 100%;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.45rem;
-      }
-
-      .step-header-actions > .btn {
         width: 100%;
-        padding: 0.42rem 0.45rem;
-        font-size: 0.75rem;
-        white-space: normal;
-        line-height: 1.25;
       }
 
-      .sponsor-s4-signoff-grid {
+      .step-header-actions .btn {
+        width: 100%;
+      }
+
+      .step-header-actions > .btn:only-child {
         grid-column: 1 / -1;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .readings-panel-top {
+      .readings-panel-top,
+      .readings-panel-actions,
+      .s4-stage-toolbar,
+      .save-footer-bar {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .readings-badge {
-        align-self: flex-start;
-      }
-
-      .readings-panel-actions {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.45rem;
-      }
-
-      .readings-panel-actions .btn {
+      .readings-panel-actions .btn,
+      .s4-stage-toolbar .btn,
+      .save-footer-bar .btn {
         width: 100%;
       }
 
-      .section-save-bar .btn {
+      .roster-actions {
         width: 100%;
       }
 
-      .sponsor-roster-bar .roster-actions {
-        width: 100%;
-      }
-
-      .sponsor-roster-bar .roster-actions .btn {
-        flex: 1 1 auto;
+      .roster-actions .btn {
+        flex: 1;
       }
 
       .role-gate-link-row {
@@ -1664,11 +1485,13 @@
       "use strict";
 
       /* ----------------------------------------------------------------------
-         CONSTANTS, 12-STEP CURRICULUM DATA & MILESTONES (ZERO EMOJIS)
+         CONSTANTS, SCHEMA PROTECTION & 12-STEP CURRICULUM DATA
          ---------------------------------------------------------------------- */
+      const APP_SCHEMA_VERSION = 2;
       const STORAGE_KEY_ROLE = "bb_companion_device_role_v1";
       const STORAGE_KEY_SPONSEE = "bb_companion_sponsee_state_v1";
       const STORAGE_KEY_SPONSOR = "bb_companion_sponsor_state_v1";
+      const STORAGE_KEY_SHADOW_BACKUP = "bb_companion_shadow_backup_latest";
       const STORAGE_KEY_PREFS = "bb_companion_display_prefs_v1";
       const STORAGE_KEY_LIVE_EVENT = "bb_companion_live_sync_v1";
       const STORAGE_KEY_PAIR_QUEUE = "bb_companion_pair_queue_v1";
@@ -1677,7 +1500,7 @@
         ? new BroadcastChannel("bb_sponsorship_sync_v1")
         : null;
       let peerRelayTimer = null;
-      let peerRelayStatus = "local"; // "local" | "syncing" | "live"
+      let peerRelayStatus = "local";
       let lastSeenRelayNonce = "";
       const processedSyncNonces = new Set();
 
@@ -1774,14 +1597,14 @@
           shortTitle: "Fearless & Thorough Moral Inventory",
           stepText: "Made a searching and fearless moral inventory of ourselves.",
           readingsList: [
-            { id: "r4_1", title: "How It Works (Inventory Instructions)", pages: "pp. 63–71", note: "Resentments (Cols 1–3), Col 4 Turnarounds, Fears List, Fear Affirmations, Sex Inventory, and Ideal Partner." }
+            { id: "r4_1", title: "How It Works (Inventory Instructions)", pages: "pp. 63–71", note: "Resentments (Cols 1–3), The Turnarounds (Col 4), Fears List, Fear Affirmations, Sex Inventory, and Ideal Partner." }
           ],
           sponsorGuide: {
-            objective: "Guide the sponsee stage-by-stage (4a Resentments Cols 1–3, 4b The Turnarounds Col 4, 4c Fears List, 4d Fear Affirmations, 4e Sex Inventory, 4f Ideal Partner).",
+            objective: "Guide the sponsee stage-by-stage through 4a Resentments (Cols 1–3), 4b The Turnarounds (Col 4), 4c Fears List, 4d Fear Affirmations, 4e Sex Inventory, and 4f Ideal Partner.",
             keyQuestions: [
-              "Resentments & Turnarounds (pp. 64–67): After listing Columns 1–3 in 4a, put out of mind the wrongs others did in 4b and ask: where were we selfish, dishonest, self-seeking, and frightened?",
-              "Fears List & Fear Affirmations (pp. 67–68): Put all fears on paper in 4c, then in 4d ask why we have each fear, where self-reliance failed us, and what God would have us be.",
-              "Sex Inventory & Ideal Partner (pp. 68–70): In 4e examine where we were selfish, dishonest, or inconsiderate, whom we hurt, and what we should have done instead; in 4f define our ideal partner."
+              "Resentments & Turnarounds (pp. 64–67): Putting out of our minds the wrongs others did, where were we selfish, dishonest, self-seeking, and frightened?",
+              "Fears & Fear Affirmations (pp. 67–68): Why do we have each fear? Wasn't it because self-reliance failed us, and what would God have us be instead?",
+              "Sex Inventory & Ideal Partner (pp. 68–70): Where were we selfish or inconsiderate, whom did we hurt, and what is our sane and sound ideal?"
             ],
             sponsorTip: "Review each stage (4a–4f) sequentially and sign off as you go so the sponsee stays focused without overwhelm."
           },
@@ -1945,10 +1768,8 @@
       ];
 
       /* ----------------------------------------------------------------------
-         STATE INITIALIZATION, DISPLAY PREFS & PERSISTENCE
+         STATE INITIALIZATION, NON-DESTRUCTIVE MIGRATION & SHADOW BACKUP
          ---------------------------------------------------------------------- */
-      const APP_SCHEMA_VERSION = 2;
-      const STORAGE_KEY_SHADOW_BACKUP = "bb_companion_shadow_backup_latest";
       let deviceRole = localStorage.getItem(STORAGE_KEY_ROLE) || "";
       let state = {};
       let displayPrefs = { theme: "light", fontSize: "normal" };
@@ -1967,7 +1788,8 @@
 
       function createDefaultStep4() {
         return {
-          resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFear: "" }],
+          resentments: [{ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" }],
+          fearsList: [{ id: generateId("flist"), fear: "", sourcePerson: "" }],
           fears: [{ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" }],
           sexConduct: [{ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" }],
           sexIdeal: ""
@@ -1982,6 +1804,7 @@
           activeCardTab: "readings",
           step4SubTab: "4a",
           sponsorAssignedMode: "digital",
+          penPaperScope: { all: true, steps: {}, s4Stages: {} },
           cleanDate: "",
           counterOpen: true,
           badgesOpen: false,
@@ -2015,77 +1838,89 @@
         };
       }
 
-      /**
-       * Deep-merges new default schema fields into existing user data without
-       * ever erasing or truncating existing user entries, arrays, or nested objects.
-       */
-      function deepMergePreserveExisting(defaultsObj, existingObj) {
-        if (existingObj === null || existingObj === undefined) return defaultsObj;
-        if (Array.isArray(defaultsObj)) {
-          return Array.isArray(existingObj) ? existingObj : defaultsObj;
+      function deepMergePreserveExisting(defaultsObj, savedObj) {
+        if (savedObj === null || savedObj === undefined) return defaultsObj;
+        if (Array.isArray(savedObj)) return savedObj;
+        if (typeof defaultsObj !== "object" || defaultsObj === null) {
+          return savedObj !== undefined ? savedObj : defaultsObj;
         }
-        if (typeof defaultsObj === "object" && typeof existingObj === "object" && !Array.isArray(existingObj)) {
-          const merged = Object.assign({}, existingObj);
-          Object.keys(defaultsObj).forEach(k => {
-            if (!(k in merged) || merged[k] === undefined || merged[k] === null) {
-              merged[k] = defaultsObj[k];
-            } else if (
-              typeof defaultsObj[k] === "object" &&
-              defaultsObj[k] !== null &&
-              !Array.isArray(defaultsObj[k]) &&
-              typeof merged[k] === "object" &&
-              merged[k] !== null &&
-              !Array.isArray(merged[k])
-            ) {
-              merged[k] = deepMergePreserveExisting(defaultsObj[k], merged[k]);
-            }
-          });
-          return merged;
-        }
-        return existingObj;
+        if (typeof savedObj !== "object") return defaultsObj;
+
+        const merged = Object.assign({}, defaultsObj);
+        Object.keys(savedObj).forEach(k => {
+          const savedVal = savedObj[k];
+          if (savedVal === undefined) return;
+          if (
+            savedVal !== null &&
+            typeof savedVal === "object" &&
+            !Array.isArray(savedVal) &&
+            defaultsObj[k] !== null &&
+            typeof defaultsObj[k] === "object" &&
+            !Array.isArray(defaultsObj[k])
+          ) {
+            merged[k] = deepMergePreserveExisting(defaultsObj[k], savedVal);
+          } else {
+            merged[k] = savedVal;
+          }
+        });
+        return merged;
       }
 
-      function createPreMigrationShadowBackup() {
+      function updateShadowBackup() {
         try {
-          const spRaw = localStorage.getItem(STORAGE_KEY_SPONSEE);
-          const srRaw = localStorage.getItem(STORAGE_KEY_SPONSOR);
-          if (!spRaw && !srRaw) return;
-          const shadowPayload = {
-            backedUpAt: new Date().toISOString(),
+          const rawSponsee = localStorage.getItem(STORAGE_KEY_SPONSEE);
+          const rawSponsor = localStorage.getItem(STORAGE_KEY_SPONSOR);
+          if (!rawSponsee && !rawSponsor) return;
+          const shadow = {
             schemaVersion: APP_SCHEMA_VERSION,
-            role: localStorage.getItem(STORAGE_KEY_ROLE) || "",
-            sponseeState: spRaw ? JSON.parse(spRaw) : null,
-            sponsorState: srRaw ? JSON.parse(srRaw) : null
+            updatedAt: new Date().toISOString(),
+            sponseeState: rawSponsee ? JSON.parse(rawSponsee) : null,
+            sponsorState: rawSponsor ? JSON.parse(rawSponsor) : null
           };
-          localStorage.setItem(STORAGE_KEY_SHADOW_BACKUP, JSON.stringify(shadowPayload));
+          localStorage.setItem(STORAGE_KEY_SHADOW_BACKUP, JSON.stringify(shadow));
+        } catch (e) {}
+      }
+
+      function recoverFromShadowIfPrimaryEmpty(role) {
+        try {
+          const primaryKey = role === "sponsor" ? STORAGE_KEY_SPONSOR : STORAGE_KEY_SPONSEE;
+          if (localStorage.getItem(primaryKey)) return;
+          const rawShadow = localStorage.getItem(STORAGE_KEY_SHADOW_BACKUP);
+          if (!rawShadow) return;
+          const shadow = JSON.parse(rawShadow);
+          const candidate = role === "sponsor" ? shadow.sponsorState : shadow.sponseeState;
+          if (candidate && typeof candidate === "object") {
+            localStorage.setItem(primaryKey, JSON.stringify(candidate));
+          }
         } catch (e) {}
       }
 
       function loadStateForRole(role) {
         if (!role) return {};
+        recoverFromShadowIfPrimaryEmpty(role);
         const key = role === "sponsor" ? STORAGE_KEY_SPONSOR : STORAGE_KEY_SPONSEE;
         const fallback = role === "sponsor" ? createDefaultSponsorState() : createDefaultSponseeState();
         try {
-          let raw = localStorage.getItem(key);
-          // Fallback recovery: if primary key is empty, inspect shadow backup
-          if (!raw) {
-            const shadowRaw = localStorage.getItem(STORAGE_KEY_SHADOW_BACKUP);
-            if (shadowRaw) {
-              const shadow = JSON.parse(shadowRaw);
-              const recovered = role === "sponsor" ? shadow.sponsorState : shadow.sponseeState;
-              if (recovered && typeof recovered === "object") {
-                raw = JSON.stringify(recovered);
-                localStorage.setItem(key, raw);
-              }
-            }
-          }
+          const raw = localStorage.getItem(key);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
           const migrated = deepMergePreserveExisting(fallback, parsed);
+          if (role === "sponsee" && migrated.step4) {
+            if (!Array.isArray(migrated.step4.fearsList)) {
+              migrated.step4.fearsList = (migrated.step4.fears || []).map(f => ({
+                id: f.id || generateId("flist"),
+                fear: f.fear || "",
+                sourcePerson: ""
+              }));
+            }
+            if (!Array.isArray(migrated.step4.sexConduct)) {
+              migrated.step4.sexConduct = [{ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" }];
+            }
+          }
           if ((parsed.schemaVersion || 1) < APP_SCHEMA_VERSION) {
-            createPreMigrationShadowBackup();
             migrated.schemaVersion = APP_SCHEMA_VERSION;
             localStorage.setItem(key, JSON.stringify(migrated));
+            updateShadowBackup();
           }
           return migrated;
         } catch (e) {
@@ -2102,7 +1937,7 @@
         }
         try {
           localStorage.setItem(key, JSON.stringify(state));
-          createPreMigrationShadowBackup();
+          updateShadowBackup();
         } catch (e) {
           if (!silent) showToast("Warning: Could not save to browser storage.");
         }
@@ -2112,12 +1947,11 @@
       function applyLiveSyncPacketToLocalSponsee(packet) {
         if (!packet || typeof packet !== "object") return false;
         if (packet.nonce && processedSyncNonces.has(packet.nonce)) return false;
+        if (packet.nonce) processedSyncNonces.add(packet.nonce);
+
         let spState = loadStateForRole("sponsee");
         if (packet.pairId && spState.pairing && spState.pairing.linked && spState.pairing.pairId !== packet.pairId) {
           return false;
-        }
-        if (packet.nonce) {
-          processedSyncNonces.add(packet.nonce);
         }
         let changed = false;
 
@@ -2128,8 +1962,11 @@
           }
         } else if (packet.type === "MODE_UPDATE" && packet.mode) {
           const nextMode = packet.mode === "pen_paper" ? "pen_paper" : "digital";
-          if (spState.sponsorAssignedMode !== nextMode) {
+          const nextScopeStr = JSON.stringify(packet.penPaperScope || { all: true, steps: {}, s4Stages: {} });
+          const prevScopeStr = JSON.stringify(spState.penPaperScope || { all: true, steps: {}, s4Stages: {} });
+          if (spState.sponsorAssignedMode !== nextMode || prevScopeStr !== nextScopeStr) {
             spState.sponsorAssignedMode = nextMode;
+            spState.penPaperScope = packet.penPaperScope || { all: true, steps: {}, s4Stages: {} };
             changed = true;
           }
         } else if (packet.type === "SIGN_OFF_UNLOCK") {
@@ -2342,7 +2179,7 @@
               if (!wrapper || !wrapper.message) continue;
               const env = JSON.parse(wrapper.message);
               if (!env || env.pairId !== creds.pairId) continue;
-              if (env.nonce && env.nonce === lastSeenRelayNonce) continue;
+              if (env.nonce && (env.nonce === lastSeenRelayNonce || processedSyncNonces.has(env.nonce))) continue;
               const packet = await decryptRelayEnvelope(creds.pairId, creds.sharedKey, env);
               if (!packet || !packet.nonce) continue;
               if (packet.nonce === lastSeenRelayNonce || processedSyncNonces.has(packet.nonce)) continue;
@@ -2350,23 +2187,20 @@
 
               if (deviceRole === "sponsee" && (packet.type === "SIGN_OFF_UNLOCK" || packet.type === "MODE_UPDATE" || packet.type === "PAIR_UNLINKED")) {
                 applyLiveSyncPacketToLocalSponsee(packet);
-              } else if (deviceRole === "sponsor" && packet.type === "SPONSEE_UNLINKED") {
-                processedSyncNonces.add(packet.nonce);
+              } else if (deviceRole === "sponsor" && packet.type === "PAIR_UNLINKED") {
                 const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
-                if (targetSp) {
+                if (targetSp && targetSp.pairing && targetSp.pairing.pairId) {
+                  processedSyncNonces.add(packet.nonce);
                   targetSp.pairing = { pairId: "", sharedKey: "" };
                   saveState(true);
                   renderWorkspace();
                   showToast(`${targetSp.nickname} unlinked their device.`);
                 }
               } else if (deviceRole === "sponsor" && packet.type === "SPONSEE_SNAPSHOT_PUSH" && packet.snapshot) {
-                processedSyncNonces.add(packet.nonce);
                 const targetSp = (state.sponsees || []).find(s => s.pairing && s.pairing.pairId === creds.pairId);
                 if (targetSp && (!targetSp.lastRelayNonce || targetSp.lastRelayNonce !== packet.nonce)) {
                   targetSp.lastRelayNonce = packet.nonce;
-                  if (targetSp.mode === "pen_paper") {
-                    targetSp.mode = "digital";
-                  }
+                  processedSyncNonces.add(packet.nonce);
                   applyDecryptedSnapshotToSponsee(targetSp, packet.snapshot);
                   saveState(true);
                   renderWorkspace();
@@ -2412,7 +2246,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         UTILITY HELPERS, STEP UNLOCKING & CLEAN DATE METRICS
+         UTILITY HELPERS, PEN & PAPER SCOPING, STEP UNLOCKING & CLEAN DATE
          ---------------------------------------------------------------------- */
       function generateId(prefix) {
         const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -2449,6 +2283,41 @@
 
       function getBaseShareUrl() {
         return window.location.href.split("#")[0];
+      }
+
+      function normalizePenPaperScope(rawScope) {
+        if (!rawScope || rawScope.all !== false) {
+          return { all: true, steps: {}, s4Stages: {} };
+        }
+        return {
+          all: false,
+          steps: Object.assign({}, rawScope.steps || {}),
+          s4Stages: Object.assign({}, rawScope.s4Stages || {})
+        };
+      }
+
+      function formatPenPaperScopeLabel(rawScope) {
+        const sc = normalizePenPaperScope(rawScope);
+        if (sc.all) return "Pen & Paper (All Steps)";
+        const tokens = [];
+        for (let i = 1; i <= 12; i++) {
+          if (i !== 4 && sc.steps[i]) tokens.push(`Step ${i}`);
+        }
+        ["4a", "4b", "4c", "4d", "4e", "4f"].forEach(st => {
+          if (sc.s4Stages[st]) tokens.push(st.toUpperCase());
+        });
+        return tokens.length > 0 ? `Pen & Paper (${tokens.join(", ")})` : "Pen & Paper (Custom)";
+      }
+
+      function isStepOrStageInPenPaperMode(stepNum, s4Stage) {
+        if (state.sponsorAssignedMode !== "pen_paper") return false;
+        const sc = normalizePenPaperScope(state.penPaperScope);
+        if (sc.all) return true;
+        if (stepNum === 4) {
+          if (s4Stage) return Boolean(sc.s4Stages[s4Stage]);
+          return ["4a", "4b", "4c", "4d", "4e", "4f"].some(k => Boolean(sc.s4Stages[k]));
+        }
+        return Boolean(sc.steps[stepNum]);
       }
 
       function isStepUnlockedForSponsee(stepNum) {
@@ -2693,8 +2562,9 @@
           }
           saveState(true);
           flushPairedQueueForSponsee();
+          startTwoDeviceRelayLoop();
           renderWorkspace();
-          showToast(`Paired with ${state.pairing.sponsorName} (ID: ${payload.pairId})! Sign-offs and mode changes now sync automatically.`);
+          showToast(`Paired with ${state.pairing.sponsorName} (ID: ${payload.pairId})!`);
           return true;
         }
 
@@ -2710,12 +2580,14 @@
             enterRoleWorkspace("sponsee", { suppressRender: true });
           }
           const nextMode = payload.mode === "pen_paper" ? "pen_paper" : "digital";
-          const changed = state.sponsorAssignedMode !== nextMode;
+          const nextScope = payload.penPaperScope || { all: true, steps: {}, s4Stages: {} };
+          const changed = state.sponsorAssignedMode !== nextMode || JSON.stringify(state.penPaperScope || {}) !== JSON.stringify(nextScope);
           state.sponsorAssignedMode = nextMode;
+          state.penPaperScope = nextScope;
           saveState(true);
           renderWorkspace();
           if (changed) {
-            showToast(`Mode updated to ${nextMode === "pen_paper" ? "Pen & Paper" : "Digital Companion"}.`);
+            showToast(`Mode updated to ${nextMode === "pen_paper" ? formatPenPaperScopeLabel(nextScope) : "Digital Companion"}.`);
           }
           return true;
         }
@@ -2787,11 +2659,10 @@
         const doneReadings = allReadingIds.filter(id => Boolean(readMap[id])).length;
 
         const s4 = s.step4 || {};
-        const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.affects).length;
-        const turnCount = (s4.resentments || []).filter(r => r.turnaround).length;
+        const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.turnaround || r.turnaroundSelfish || r.turnaroundDishonest || r.turnaroundFrightened).length;
+        const fListCount = (s4.fearsList || []).filter(fl => fl.fear).length;
         const fearCount = (s4.fears || []).filter(f => f.fear || f.why || f.selfRelianceFailed || f.affirmation).length;
-        const sexCount = (s4.sexConduct || []).filter(x => x.person || x.whereAtFault || x.whoHurt).length;
-        const harmCount = (s4.harmsDone || []).filter(h => h.person || h.whatIDid || h.whereAtFault).length;
+        const sexCount = (s4.sexConduct || []).filter(x => x.person || x.whereAtFault || x.whoHurt || x.whatInstead).length;
         const idealCount = s4.sexIdeal && s4.sexIdeal.trim() ? 1 : 0;
 
         const amendsCount = Array.isArray(s.amendsList)
@@ -2810,7 +2681,7 @@
         return {
           activeStepLabel,
           readingsLabel: `${doneReadings} / ${allReadingIds.length}`,
-          step4Total: resCount + turnCount + fearCount + sexCount + harmCount + idealCount,
+          step4Total: resCount + fListCount + fearCount + sexCount + idealCount,
           amendsCount,
           otherAnswersCount,
           lastSavedAt: s.sentAt || state.lastSavedAt || "Just now"
@@ -2914,9 +2785,6 @@
         const snapshot = JSON.parse(new TextDecoder().decode(new Uint8Array(plainBuffer)));
         snapshot.encryptedVerified = true;
 
-        if (targetSponsee.mode === "pen_paper") {
-          targetSponsee.mode = "digital";
-        }
         applyDecryptedSnapshotToSponsee(targetSponsee, snapshot);
         state.activeSponseeId = targetSponsee.id;
         state.activeStep = sanitizeStepNumber(snapshot.activeStep || 1);
@@ -2996,7 +2864,8 @@
           });
         }
 
-        diffRowList(pS4.resentments, nS4.resentments, ["who", "cause", "affects", "turnaround"]);
+        diffRowList(pS4.resentments, nS4.resentments, ["who", "cause", "affects", "turnaround", "turnaroundSelfish", "turnaroundDishonest", "turnaroundFrightened"]);
+        diffRowList(pS4.fearsList, nS4.fearsList, ["fear", "sourcePerson"]);
         diffRowList(pS4.fears, nS4.fears, ["fear", "why", "selfRelianceFailed", "affirmation"]);
         diffRowList(pS4.sexConduct, nS4.sexConduct, ["person", "whereAtFault", "whoHurt", "whatInstead"]);
 
@@ -3040,51 +2909,354 @@
         };
       }
 
+      function importNamesFrom4aIntoTarget(targetStage) {
+        state.step4 = state.step4 || createDefaultStep4();
+        const names4a = (state.step4.resentments || [])
+          .map(r => String(r.who || "").trim())
+          .filter(Boolean);
+        const uniqueNames = Array.from(new Set(names4a));
+        if (uniqueNames.length === 0) {
+          showToast("No names listed in 4a yet. Add entries in 4a first.");
+          return 0;
+        }
+        let added = 0;
+        if (targetStage === "4b") {
+          return uniqueNames.length;
+        } else if (targetStage === "4c") {
+          state.step4.fearsList = Array.isArray(state.step4.fearsList) ? state.step4.fearsList : [];
+          const existing = new Set(state.step4.fearsList.map(fl => String(fl.sourcePerson || fl.fear || "").trim().toLowerCase()));
+          uniqueNames.forEach(nm => {
+            if (!existing.has(nm.toLowerCase())) {
+              state.step4.fearsList.push({
+                id: generateId("flist"),
+                fear: `Fear involving ${nm}`,
+                sourcePerson: nm
+              });
+              added += 1;
+            }
+          });
+        } else if (targetStage === "4d") {
+          state.step4.fears = Array.isArray(state.step4.fears) ? state.step4.fears : [];
+          const existing = new Set(state.step4.fears.map(f => String(f.fear || "").trim().toLowerCase()));
+          const from4c = (state.step4.fearsList || []).map(fl => String(fl.fear || "").trim()).filter(Boolean);
+          const pool = from4c.length > 0 ? Array.from(new Set(from4c)) : uniqueNames.map(nm => `Fear involving ${nm}`);
+          pool.forEach(itemLabel => {
+            if (!existing.has(itemLabel.toLowerCase())) {
+              state.step4.fears.push({
+                id: generateId("fear"),
+                fear: itemLabel,
+                why: "",
+                selfRelianceFailed: "",
+                affirmation: ""
+              });
+              added += 1;
+            }
+          });
+        } else if (targetStage === "4e") {
+          state.step4.sexConduct = Array.isArray(state.step4.sexConduct) ? state.step4.sexConduct : [];
+          const existing = new Set(state.step4.sexConduct.map(x => String(x.person || "").trim().toLowerCase()));
+          uniqueNames.forEach(nm => {
+            if (!existing.has(nm.toLowerCase())) {
+              state.step4.sexConduct.push({
+                id: generateId("sex"),
+                person: nm,
+                whereAtFault: "",
+                whoHurt: "",
+                whatInstead: ""
+              });
+              added += 1;
+            }
+          });
+        } else if (targetStage === "amends") {
+          state.amendsList = Array.isArray(state.amendsList) ? state.amendsList : [];
+          const existing = new Set(state.amendsList.map(a => String(a.person || "").trim().toLowerCase()));
+          uniqueNames.forEach(nm => {
+            if (!existing.has(nm.toLowerCase())) {
+              state.amendsList.push({
+                id: generateId("amend"),
+                person: nm,
+                harm: "",
+                status: "willing",
+                notes: ""
+              });
+              added += 1;
+            }
+          });
+        }
+        return added;
+      }
+
       /* ----------------------------------------------------------------------
-         AES-256-GCM SNAPSHOT ENCRYPTION & SCOPE SUMMARY
+         PURE CLIENT-SIDE .DOCX GENERATOR (ZERO EXTERNAL DEPENDENCIES)
          ---------------------------------------------------------------------- */
-      function computePreSendScopeSummary(snap) {
-        const s = snap || {};
-        const activeSt = sanitizeStepNumber(s.activeStep || 1);
-        const activeStepLabel = activeSt === 4
-          ? `Step 4 (${String(s.step4SubTab || "4a").toUpperCase()})`
-          : `Step ${activeSt}`;
+      function buildMinimalStoreZip(entries) {
+        const enc = new TextEncoder();
+        const fileRecords = [];
+        let offset = 0;
 
-        const allReadingIds = [];
-        STEPS_DATA.forEach(st => {
-          (st.readingsList || []).forEach(r => allReadingIds.push(r.id));
+        const crcTable = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          crcTable[i] = c >>> 0;
+        }
+        function computeCrc32(bytes) {
+          let crc = 0xffffffff;
+          for (let i = 0; i < bytes.length; i++) {
+            crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+          }
+          return (crc ^ 0xffffffff) >>> 0;
+        }
+
+        entries.forEach(ent => {
+          const nameBytes = enc.encode(ent.name);
+          const dataBytes = typeof ent.content === "string" ? enc.encode(ent.content) : ent.content;
+          const crc = computeCrc32(dataBytes);
+
+          const localHeader = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(localHeader.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          localHeader.set(nameBytes, 30);
+
+          fileRecords.push({
+            nameBytes,
+            dataBytes,
+            crc,
+            offset,
+            localHeader
+          });
+          offset += localHeader.length + dataBytes.length;
         });
-        const readMap = s.readingItemsCompleted || {};
-        const doneReadings = allReadingIds.filter(id => Boolean(readMap[id])).length;
 
-        const s4 = s.step4 || {};
-        const resCount = (s4.resentments || []).filter(r => r.who || r.cause || r.affects).length;
-        const turnCount = (s4.resentments || []).filter(r => r.turnaround).length;
-        const fearCount = (s4.fears || []).filter(f => f.fear || f.why || f.selfRelianceFailed || f.affirmation).length;
-        const sexCount = (s4.sexConduct || []).filter(x => x.person || x.whereAtFault || x.whoHurt || x.whatInstead).length;
-        const idealCount = s4.sexIdeal && s4.sexIdeal.trim() ? 1 : 0;
+        const centralHeaders = [];
+        let centralSize = 0;
+        fileRecords.forEach(rec => {
+          const ch = new Uint8Array(46 + rec.nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0, true);
+          cv.setUint32(16, rec.crc, true);
+          cv.setUint32(20, rec.dataBytes.length, true);
+          cv.setUint32(24, rec.dataBytes.length, true);
+          cv.setUint16(28, rec.nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, rec.offset, true);
+          ch.set(rec.nameBytes, 46);
+          centralHeaders.push(ch);
+          centralSize += ch.length;
+        });
 
-        const amendsCount = Array.isArray(s.amendsList)
-          ? s.amendsList.filter(a => a.person || a.harm || a.notes).length
-          : 0;
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, fileRecords.length, true);
+        ev.setUint16(10, fileRecords.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
 
-        let otherAnswersCount = 0;
-        const ws = s.stepWorksheets || {};
-        Object.keys(ws).forEach(stKey => {
-          const row = ws[stKey] || {};
-          Object.keys(row).forEach(qKey => {
-            if (String(row[qKey] || "").trim()) otherAnswersCount += 1;
+        const totalBytes = offset + centralSize + eocd.length;
+        const out = new Uint8Array(totalBytes);
+        let ptr = 0;
+        fileRecords.forEach(rec => {
+          out.set(rec.localHeader, ptr); ptr += rec.localHeader.length;
+          out.set(rec.dataBytes, ptr); ptr += rec.dataBytes.length;
+        });
+        centralHeaders.forEach(ch => {
+          out.set(ch, ptr); ptr += ch.length;
+        });
+        out.set(eocd, ptr);
+        return out;
+      }
+
+      function escapeXml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function downloadDocxDocument(filename, docTitle, paragraphs) {
+        const bodyXml = paragraphs.map(p => {
+          const text = typeof p === "string" ? p : (p.text || "");
+          const isHeading = typeof p === "object" && p.heading;
+          const isBold = typeof p === "object" && p.bold;
+          const sz = isHeading ? "32" : "22";
+          const bTag = (isHeading || isBold) ? "<w:b/>" : "";
+          const lines = String(text).split("\n");
+          const runsXml = lines.map((ln, idx) => {
+            const br = idx > 0 ? "<w:br/>" : "";
+            return `${br}<w:t xml:space="preserve">${escapeXml(ln)}</w:t>`;
+          }).join("");
+          return `<w:p><w:r><w:rPr>${bTag}<w:sz w:val="${sz}"/></w:rPr>${runsXml}</w:r></w:p>`;
+        }).join("");
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+        const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:rPr><w:b/><w:sz w:val="36"/></w:rPr><w:t>${escapeXml(docTitle)}</w:t></w:r></w:p>
+    ${bodyXml}
+    <w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+        const zipBytes = buildMinimalStoreZip([
+          { name: "[Content_Types].xml", content: contentTypesXml },
+          { name: "_rels/.rels", content: relsXml },
+          { name: "word/document.xml", content: documentXml }
+        ]);
+
+        const blob = new Blob([zipBytes], {
+          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${filename}`);
+      }
+
+      function exportSponseeStepDocx(stepNum) {
+        const stepMeta = STEPS_DATA.find(s => s.number === stepNum) || STEPS_DATA[0];
+        const paras = [
+          { text: `Step ${stepMeta.number}: ${stepMeta.shortTitle}`, heading: true },
+          { text: `"${stepMeta.stepText}"` },
+          { text: `Exported: ${new Date().toLocaleString()}` }
+        ];
+
+        const rNotes = (state.readingNotes && state.readingNotes[stepNum]) || "";
+        if (rNotes.trim()) {
+          paras.push({ text: "Reading & Margin Notes", bold: true });
+          paras.push(rNotes);
+        }
+
+        if (stepNum === 4) {
+          const s4 = state.step4 || createDefaultStep4();
+          paras.push({ text: "4a: Resentments (Cols 1–3) & 4b: The Turnarounds (Col 4)", bold: true });
+          (s4.resentments || []).forEach((r, i) => {
+            if (!r.who && !r.cause && !r.affects && !r.turnaroundSelfish && !r.turnaroundDishonest && !r.turnaroundFrightened && !r.turnaround) return;
+            paras.push(`#${i + 1} Resentful At: ${r.who || "-"}`);
+            paras.push(`   Cause: ${r.cause || "-"} | Affects: ${r.affects || "-"}`);
+            paras.push(`   Turnaround (Selfish/Self-Seeking): ${r.turnaroundSelfish || r.turnaround || "-"}`);
+            paras.push(`   Turnaround (Dishonest): ${r.turnaroundDishonest || "-"}`);
+            paras.push(`   Turnaround (Frightened / My Part): ${r.turnaroundFrightened || "-"}`);
+          });
+
+          paras.push({ text: "4c: Fears List", bold: true });
+          (s4.fearsList || []).forEach((fl, i) => {
+            if (!fl.fear) return;
+            paras.push(`#${i + 1} Fear: ${fl.fear}${fl.sourcePerson ? ` (From 4a: ${fl.sourcePerson})` : ""}`);
+          });
+
+          paras.push({ text: "4d: Fear Affirmations (Big Book pp. 67–68)", bold: true });
+          (s4.fears || []).forEach((f, i) => {
+            if (!f.fear && !f.why && !f.selfRelianceFailed && !f.affirmation) return;
+            paras.push(`#${i + 1} Fear: ${f.fear || "-"}`);
+            paras.push(`   Why / Where Self-Reliance Failed: ${f.why || "-"} | ${f.selfRelianceFailed || "-"}`);
+            paras.push(`   Big Book Fear Affirmation: ${f.affirmation || "-"}`);
+          });
+
+          paras.push({ text: "4e: Sex Inventory (Big Book pp. 68–69)", bold: true });
+          (s4.sexConduct || []).forEach((x, i) => {
+            if (!x.person && !x.whereAtFault && !x.whoHurt && !x.whatInstead) return;
+            paras.push(`#${i + 1} Person: ${x.person || "-"}`);
+            paras.push(`   Where Selfish/Dishonest/Inconsiderate: ${x.whereAtFault || "-"}`);
+            paras.push(`   Whom Hurt / Jealousy Aroused: ${x.whoHurt || "-"} | Sane Alternative: ${x.whatInstead || "-"}`);
+          });
+
+          paras.push({ text: "4f: Ideal Partner (Big Book p. 69)", bold: true });
+          paras.push(s4.sexIdeal || "(No response yet)");
+        } else {
+          const ws = (state.stepWorksheets && state.stepWorksheets[stepNum]) || {};
+          (stepMeta.prompts || []).forEach(p => {
+            paras.push({ text: p.label, bold: true });
+            paras.push(ws[p.id] || "(No response yet)");
+          });
+
+          if ((stepNum === 8 || stepNum === 9) && Array.isArray(state.amendsList) && state.amendsList.length > 0) {
+            paras.push({ text: "Amends Ledger", bold: true });
+            state.amendsList.forEach((a, i) => {
+              paras.push(`#${i + 1} ${a.person || "(Unnamed)"} [${a.status || "willing"}] — Harm: ${a.harm || "-"} | Notes: ${a.notes || "-"}`);
+            });
+          }
+        }
+
+        downloadDocxDocument(`Step-${stepNum}-Work.docx`, `Big Book Step ${stepNum} Work`, paras);
+      }
+
+      function exportReadingAssignmentsDocx() {
+        const paras = [
+          { text: "12-Step Big Book Reading Assignments Checklist (Alcoholics Anonymous, 4th Ed.)", bold: true },
+          { text: "Note: This document lists each step's assigned chapters and page citations." }
+        ];
+        STEPS_DATA.forEach(st => {
+          paras.push({ text: `Step ${st.number}: ${st.shortTitle}`, bold: true });
+          (st.readingsList || []).forEach(r => {
+            const done = state.readingItemsCompleted && state.readingItemsCompleted[r.id] ? "[Completed]" : "[ ]";
+            paras.push(`${done} ${r.title} (${r.pages}) — ${r.note}`);
           });
         });
+        downloadDocxDocument("Big-Book-12-Step-Reading-Assignments.docx", "12-Step Big Book Reading Assignments", paras);
+      }
 
-        return {
-          activeStepLabel,
-          readingsLabel: `${doneReadings} / ${allReadingIds.length}`,
-          step4Total: resCount + turnCount + fearCount + sexCount + idealCount,
-          amendsCount,
-          otherAnswersCount,
-          lastSavedAt: s.sentAt || state.lastSavedAt || "Just now"
-        };
+      function exportSponsorCoachingGuideDocx() {
+        const paras = [
+          { text: "Big Book Sponsor Coaching Guide (Steps 1–12)", bold: true },
+          { text: "Reference guide with step objectives, Big Book page-cited questions, and sponsorship tips." }
+        ];
+        STEPS_DATA.forEach(st => {
+          paras.push({ text: `Step ${st.number}: ${st.shortTitle}`, bold: true });
+          paras.push(`Step Text: "${st.stepText}"`);
+          if (st.sponsorGuide) {
+            paras.push(`Objective: ${st.sponsorGuide.objective}`);
+            (st.sponsorGuide.keyQuestions || []).forEach(q => {
+              paras.push(`• ${q}`);
+            });
+            paras.push(`Practical Tip: ${st.sponsorGuide.sponsorTip}`);
+          }
+        });
+        downloadDocxDocument("Big-Book-Sponsor-Coaching-Guide.docx", "Big Book Sponsor Coaching Guide", paras);
       }
 
       /* ----------------------------------------------------------------------
@@ -3109,18 +3281,18 @@
           `<span class="counter-dot ${idx === activeViewIdx ? "active" : ""}"></span>`
         ).join("");
 
+        let valYear = "";
+        let valMonth = "";
+        let valDay = "";
         let formattedCleanDateDisplay = "";
-        let cdMonth = "";
-        let cdDay = "";
-        let cdYear = "";
         if (state.cleanDate) {
-          const dp = state.cleanDate.split("-").map(Number);
-          if (dp.length === 3 && dp[0] > 1900) {
-            cdYear = String(dp[0]);
-            cdMonth = String(dp[1]).padStart(2, "0");
-            cdDay = String(dp[2]).padStart(2, "0");
-            const dtObj = new Date(dp[0], dp[1] - 1, dp[2]);
-            if (!isNaN(dtObj.getTime())) {
+          const dp = state.cleanDate.split("-");
+          if (dp.length === 3) {
+            valYear = dp[0] || "";
+            valMonth = dp[1] || "";
+            valDay = dp[2] || "";
+            const dtObj = new Date(Number(valYear), Number(valMonth) - 1, Number(valDay));
+            if (!isNaN(dtObj.getTime()) && Number(valYear) > 1900) {
               formattedCleanDateDisplay = dtObj.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
             }
           }
@@ -3175,17 +3347,17 @@
                 <div class="clean-date-controls">
                   <div class="clean-date-field-group">
                     <span class="clean-date-label">Clean Date</span>
-                    <div style="display:inline-flex; align-items:center; gap:0.35rem;">
-                      <input id="cdMonthInput" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Clean Month" class="input-control" style="width:54px; text-align:center; padding:0.42rem 0.35rem; font-weight:600;" value="${escapeHtml(cdMonth)}" data-action="manual-clean-date-part" data-part="month" />
-                      <span style="font-weight:700; color:var(--text-muted);">/</span>
-                      <input id="cdDayInput" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Clean Day" class="input-control" style="width:54px; text-align:center; padding:0.42rem 0.35rem; font-weight:600;" value="${escapeHtml(cdDay)}" data-action="manual-clean-date-part" data-part="day" />
-                      <span style="font-weight:700; color:var(--text-muted);">/</span>
-                      <input id="cdYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Clean Year" class="input-control" style="width:74px; text-align:center; padding:0.42rem 0.35rem; font-weight:600;" value="${escapeHtml(cdYear)}" data-action="manual-clean-date-part" data-part="year" />
-                      <label title="Open Calendar Picker" style="position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface); cursor:pointer; font-size:0.76rem; font-weight:600;">
-                        Cal
-                        <input id="sponseeCleanDateInput" type="date" max="${todayIso}" value="${escapeHtml(state.cleanDate || "")}" data-action="update-clean-date" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;" />
-                      </label>
+                    <div class="clean-date-ymd-group" aria-label="Sobriety Date Month Day Year">
+                      <input id="cleanDateMonthInput" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month (MM)" class="clean-date-seg" value="${escapeHtml(valMonth)}" data-action="clean-date-segment" data-part="month" />
+                      <span class="clean-date-sep">/</span>
+                      <input id="cleanDateDayInput" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day (DD)" class="clean-date-seg" value="${escapeHtml(valDay)}" data-action="clean-date-segment" data-part="day" />
+                      <span class="clean-date-sep">/</span>
+                      <input id="cleanDateYearInput" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year (YYYY)" class="clean-date-seg year" value="${escapeHtml(valYear)}" data-action="clean-date-segment" data-part="year" />
                     </div>
+                    <label class="clean-date-cal-wrap clean-date-chip-btn" title="Pick from calendar">
+                      <span>Cal</span>
+                      <input id="sponseeCleanDateInput" type="date" max="${todayIso}" class="clean-date-cal-hidden" value="${escapeHtml(state.cleanDate || "")}" data-action="update-clean-date" />
+                    </label>
                     ${formattedCleanDateDisplay ? `<span id="cleanDateFormattedBadge" class="clean-date-formatted-pill">${escapeHtml(formattedCleanDateDisplay)}</span>` : `<span id="cleanDateFormattedBadge" class="clean-date-formatted-pill" style="display:none;"></span>`}
                   </div>
                   <div class="clean-date-quick-btns">
@@ -3262,8 +3434,13 @@
         const isUnlocked = isStepUnlockedForSponsee(activeStepNum);
         const isStepSignedOff = Boolean(state.completedSteps && state.completedSteps[activeStepNum]);
         const cardTab = state.activeCardTab || "readings";
-        const isPaperMode = state.sponsorAssignedMode === "pen_paper";
-        const isFieldReadOnly = isPaperMode || isStepSignedOff;
+        const activeS4SubTab = state.step4SubTab || "4a";
+        const isPaperModeGlobal = state.sponsorAssignedMode === "pen_paper";
+        const isCurrentContextPaper = activeStepNum === 4
+          ? isStepOrStageInPenPaperMode(4, activeS4SubTab)
+          : isStepOrStageInPenPaperMode(activeStepNum, null);
+        const isFieldReadOnly = isCurrentContextPaper || isStepSignedOff;
+        const paperScopeSummary = isPaperModeGlobal ? formatPenPaperScopeLabel(state.penPaperScope) : "";
 
         const stepPillsHtml = STEPS_DATA.map(s => {
           const unlocked = isStepUnlockedForSponsee(s.number);
@@ -3282,13 +3459,13 @@
         const readingsPanelHtml = `
           <div class="readings-panel">
             <div class="readings-panel-top">
-              <span class="readings-badge">${doneReadingsCount} of ${readingsList.length} Readings Complete</span>
+              <span class="readings-badge">${doneReadingsCount} of ${readingsList.length} Complete</span>
               <div class="readings-panel-actions">
-                <button type="button" class="btn btn-secondary" data-action="download-readings-docx">
+                <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.28rem 0.7rem; font-size:0.78rem;" data-action="download-readings-docx">
                   Download All Reading Assignments (.docx)
                 </button>
-                <button type="button" class="btn btn-primary" data-action="switch-card-tab" data-tab="worksheet">
-                  ${isStepSignedOff ? `Review Step ${activeStepNum} Work &rarr;` : `Open Step ${activeStepNum} Work &rarr;`}
+                <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.28rem 0.7rem; font-size:0.78rem;" data-action="switch-card-tab" data-tab="worksheet">
+                  Continue to Step ${activeStepNum} Work &rarr;
                 </button>
               </div>
             </div>
@@ -3297,7 +3474,7 @@
                 const checked = Boolean(state.readingItemsCompleted && state.readingItemsCompleted[r.id]);
                 return `
                   <label class="reading-item-row ${checked ? "checked" : ""}">
-                    <input type="checkbox" ${checked ? "checked" : ""} ${isStepSignedOff ? "disabled" : ""} data-action="toggle-reading-item" data-reading-id="${escapeHtml(r.id)}" />
+                    <input type="checkbox" ${checked ? "checked" : ""} data-action="toggle-reading-item" data-reading-id="${escapeHtml(r.id)}" />
                     <div class="reading-item-body">
                       <div class="reading-item-head">
                         <strong>${escapeHtml(r.title)}</strong>
@@ -3310,12 +3487,12 @@
               }).join("")}
             </div>
             <div class="margin-notes-box">
-              <label for="stepReadingNoteInput">Key Takeaways &amp; Margin Notes (Step ${activeStepNum})${isStepSignedOff ? " — Signed-Off Archive (Read-Only)" : (isPaperMode ? " — Read-Only in Pen & Paper Mode" : "")}</label>
-              <textarea id="stepReadingNoteInput" rows="3" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isPaperMode ? "Pen & Paper Mode active: write margin notes in your physical notebook." : "Jot down Big Book passages or questions for your sponsor...")}" data-action="update-reading-note" data-step="${activeStepNum}">${escapeHtml((state.readingNotes && state.readingNotes[activeStepNum]) || "")}</textarea>
+              <label for="stepReadingNoteInput">Key Takeaways &amp; Margin Notes (Step ${activeStepNum})${isStepSignedOff ? " — Signed-Off Archive (Read-Only)" : (isCurrentContextPaper ? " — Read-Only in Pen & Paper Mode" : "")}</label>
+              <textarea id="stepReadingNoteInput" rows="3" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isCurrentContextPaper ? "Pen & Paper Mode active for this section: write margin notes in your physical notebook." : "Jot down Big Book passages or questions for your sponsor...")}" data-action="update-reading-note" data-step="${activeStepNum}">${escapeHtml((state.readingNotes && state.readingNotes[activeStepNum]) || "")}</textarea>
             </div>
             ${isFieldReadOnly ? "" : `
-              <div class="section-save-bar">
-                <span class="section-save-meta">
+              <div class="save-footer-bar">
+                <span>
                   ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
                 </span>
                 <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${activeStepNum} Readings">
@@ -3332,7 +3509,7 @@
             <p>Complete Step ${activeStepNum - 1} with your sponsor first. Once your sponsor clicks <strong>Sign Off &amp; Archive Step ${activeStepNum - 1}</strong> on their side, Step ${activeStepNum} unlocks here automatically—no extra key needed.</p>
             <button type="button" class="btn btn-secondary" data-action="check-sponsor-sync">Refresh Sync Status</button>
           </div>
-        ` : (activeStepNum === 4 ? renderStep4WorksheetHtml(isFieldReadOnly, isStepSignedOff) : renderStandardStepWorksheetHtml(stepMeta, isFieldReadOnly, isStepSignedOff));
+        ` : (activeStepNum === 4 ? renderStep4WorksheetHtml(isStepSignedOff) : renderStandardStepWorksheetHtml(stepMeta, isFieldReadOnly, isStepSignedOff));
 
         return `
           <div class="workspace-container">
@@ -3350,9 +3527,14 @@
               </div>
             ` : ""}
 
-            ${isPaperMode ? `
+            ${isPaperModeGlobal ? `
               <div class="mode-notice-banner">
-                <strong>Pen &amp; Paper Mode (Set by Sponsor):</strong> Text entry fields are locked so you can write your inventory and answers in a physical notebook. All Big Book reading assignments and reflection questions remain open below for reference.
+                <div>
+                  <strong>${escapeHtml(paperScopeSummary)} Active (Set by Sponsor):</strong>
+                  ${isCurrentContextPaper
+                    ? "Text entry fields in this section are locked so you can write in a physical notebook. All Big Book reading assignments and reflection questions remain open below."
+                    : "This step/aspect remains open for digital entry; only the steps/aspects selected by your sponsor are locked for physical notebook work."}
+                </div>
               </div>
             ` : ""}
 
@@ -3362,28 +3544,24 @@
 
             <section class="unified-step-card">
               <div class="unified-step-header">
-                <div class="step-title-row">
-                  <div class="step-title-copy">
-                    <span class="step-eyebrow">Step ${stepMeta.number} of 12</span>
-                    <h2 class="step-title">${escapeHtml(stepMeta.shortTitle)}</h2>
-                    <p class="step-quote">"${escapeHtml(stepMeta.stepText)}"</p>
-                  </div>
-                  <div class="step-header-actions">
-                    <button type="button" class="btn btn-secondary" data-action="download-sponsee-step-docx" data-step="${stepMeta.number}">Download Step ${stepMeta.number} (.docx)</button>
-                    <button type="button" class="btn btn-primary" data-action="send-update-two-device">Send Update to Sponsor</button>
-                  </div>
+                <div class="step-header-main">
+                  <span class="step-eyebrow">Step ${stepMeta.number} of 12</span>
+                  <h2 class="step-title">${escapeHtml(stepMeta.shortTitle)}</h2>
+                  <p class="step-quote">"${escapeHtml(stepMeta.stepText)}"</p>
                 </div>
+                <div class="step-header-actions">
+                  <button type="button" class="btn btn-secondary" data-action="download-step-docx" data-step="${stepMeta.number}">Download Step ${stepMeta.number} (.docx)</button>
+                  <button type="button" class="btn btn-primary" data-action="send-update-two-device">Send Update to Sponsor</button>
+                </div>
+              </div>
 
-                <div class="step-subnav-bar">
-                  <div class="card-segmented-toggle" role="tablist">
-                    <button type="button" class="seg-tab-btn ${cardTab === "readings" ? "active" : ""}" data-action="switch-card-tab" data-tab="readings">
-                      Reading Assignments (${doneReadingsCount}/${readingsList.length})
-                    </button>
-                    <button type="button" class="seg-tab-btn ${cardTab === "worksheet" ? "active" : ""}" data-action="switch-card-tab" data-tab="worksheet">
-                      Step Work &amp; Inventory
-                    </button>
-                  </div>
-                </div>
+              <div class="card-segmented-toggle" role="tablist">
+                <button type="button" class="seg-tab-btn ${cardTab === "readings" ? "active" : ""}" data-action="switch-card-tab" data-tab="readings">
+                  Reading Assignments (${doneReadingsCount}/${readingsList.length})
+                </button>
+                <button type="button" class="seg-tab-btn ${cardTab === "worksheet" ? "active" : ""}" data-action="switch-card-tab" data-tab="worksheet">
+                  Step Work &amp; Inventory
+                </button>
               </div>
 
               <div class="unified-step-body">
@@ -3391,7 +3569,7 @@
               </div>
 
               <div class="data-safety-note">
-                <strong>Data Safety &amp; Auto-Deletion:</strong> Everything you write stays stored strictly on your device. Updates sent to your sponsor are encrypted (AES-256-GCM) so only your linked sponsor can open them. Once your sponsor signs off on any Step 4 stage (4a–4e), those inventory entries are automatically erased from your sponsor's device while your own copy remains safe here.
+                <strong>Data Safety &amp; Auto-Deletion:</strong> Everything you write stays stored strictly on your device. Updates sent to your sponsor are encrypted (AES-256-GCM) so only your linked sponsor can open them. Once your sponsor signs off on any Step 4 stage (4a–4f), those inventory entries are automatically erased from your sponsor's device while your own copy remains safe here.
               </div>
             </section>
           </div>
@@ -3409,13 +3587,13 @@
             ${prompts.map(p => `
               <div class="prompt-field-card">
                 <label for="ws_${escapeHtml(p.id)}">${escapeHtml(p.label)}</label>
-                <textarea id="ws_${escapeHtml(p.id)}" rows="4" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isFieldReadOnly ? "Pen & Paper Mode active: answer this question in your physical notebook." : escapeHtml(p.placeholder))}" data-action="update-worksheet-field" data-step="${stepMeta.number}" data-field="${escapeHtml(p.id)}">${escapeHtml(ws[p.id] || "")}</textarea>
+                <textarea id="ws_${escapeHtml(p.id)}" rows="4" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Signed off and archived." : (isFieldReadOnly ? "Pen & Paper Mode active: answer this question in your physical notebook." : escapeHtml(p.placeholder))}" data-action="update-worksheet-field" data-step="${stepMeta.number}" data-field="${escapeHtml(p.id)}">${escapeHtml(ws[p.id] || "")}</textarea>
               </div>
             `).join("")}
             ${amendsHtml}
             ${isFieldReadOnly ? "" : `
-              <div class="section-save-bar">
-                <span class="section-save-meta">
+              <div class="save-footer-bar">
+                <span>
                   ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
                 </span>
                 <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${stepMeta.number} Work">
@@ -3427,8 +3605,10 @@
         `;
       }
 
-      function renderStep4WorksheetHtml(isFieldReadOnly, isStepSignedOff) {
+      function renderStep4WorksheetHtml(isStepSignedOff) {
         const subTab = state.step4SubTab || "4a";
+        const isStagePaper = isStepOrStageInPenPaperMode(4, subTab);
+        const isFieldReadOnly = Boolean(isStepSignedOff) || isStagePaper;
         const stages = [
           { id: "4a", label: "4a: Resentments (Cols 1–3)" },
           { id: "4b", label: "4b: The Turnarounds (Col 4)" },
@@ -3443,9 +3623,10 @@
 
         const tabsHtml = stages.map(st => {
           const ok = Boolean(unlockedStages[st.id]) || Boolean(isStepSignedOff);
+          const stPaper = isStepOrStageInPenPaperMode(4, st.id);
           return `
             <button type="button" class="s4-stage-btn ${subTab === st.id ? "active" : ""} ${!ok ? "locked" : ""}" data-action="select-s4-stage" data-stage="${st.id}">
-              ${escapeHtml(st.label)}${!ok ? " (Locked)" : ""}
+              ${escapeHtml(st.label)}${!ok ? " (Locked)" : (stPaper ? " [Notebook]" : "")}
             </button>
           `;
         }).join("");
@@ -3463,7 +3644,6 @@
           const rows = s4.resentments || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              <p style="font-size:0.84rem; color:var(--text-muted);">List Columns 1–3 first (Big Book pp. 64–65). Once signed off by your sponsor, Stage <strong>4b: The Turnarounds</strong> will unlock for Column 4.</p>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
@@ -3481,7 +3661,7 @@
                     </div>
                     <div>
                       <label>Col 3: Affects My</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affects || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="affects" placeholder="Self-esteem, security, ambitions..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affects || "")}" data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="affects" placeholder="Self-esteem, security, ambitions, personal/sex relations..." />
                     </div>
                   </div>
                 </div>
@@ -3493,30 +3673,28 @@
           const rows = s4.resentments || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-                <p style="font-size:0.84rem; color:var(--text-muted); flex:1;"><strong>Column 4 — The Turnarounds (Big Book p. 67):</strong> Putting out of our minds the wrongs others did, examine each person/entry imported from 4a across the Big Book questions.</p>
+              <div class="s4-stage-toolbar">
+                <span><strong>Column 4 — The Turnarounds (Big Book p. 67):</strong> Putting out of our minds the wrongs others did, where were we to blame?</span>
                 ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="import-from-4a" data-target="4b">Sync List from 4a</button>`}
               </div>
-              ${rows.length === 0 ? `
-                <p style="font-size:0.84rem; color:var(--text-muted);">No resentments entered in 4a yet. Return to 4a to list resentments first.</p>
-              ` : rows.map((row, idx) => `
+              ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>#${idx + 1}: ${escapeHtml(row.who || "(Resentment from 4a)")}</strong>
-                    <span style="font-size:0.76rem; color:var(--text-muted);">Cause: ${escapeHtml(row.cause || "-")} &bull; Affects: ${escapeHtml(row.affects || "-")}</span>
+                    <strong>#${idx + 1}: ${escapeHtml(row.who || "(Unnamed in 4a)")}</strong>
+                    <span class="page-pill">${escapeHtml(row.cause || "Resentment from 4a")}</span>
                   </div>
                   <div class="s4-grid-3">
                     <div>
-                      <label>1. Where Was I Selfish &amp; Self-Seeking?</label>
-                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaroundSelfish" placeholder="How did I put myself first or demand my way?">${escapeHtml(row.turnaroundSelfish || "")}</textarea>
+                      <label>Where Was I Selfish &amp; Self-Seeking?</label>
+                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaroundSelfish" placeholder="How did I put myself first or try to manipulate outcomes?">${escapeHtml(row.turnaroundSelfish || row.turnaround || "")}</textarea>
                     </div>
                     <div>
-                      <label>2. Where Was I Dishonest?</label>
+                      <label>Where Was I Dishonest?</label>
                       <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaroundDishonest" placeholder="Self-deception, rationalizations, or withholding truth...">${escapeHtml(row.turnaroundDishonest || "")}</textarea>
                     </div>
                     <div>
-                      <label>3. Where Was I Frightened &amp; At Fault?</label>
-                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaround" placeholder="What fear drove my reaction and what was my part?">${escapeHtml(row.turnaround || "")}</textarea>
+                      <label>Where Was I Frightened &amp; At Fault?</label>
+                      <textarea rows="2" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} data-action="update-s4-row" data-list="resentments" data-id="${escapeHtml(row.id)}" data-key="turnaroundFrightened" placeholder="What fear drove my reaction and how did I set the ball rolling?">${escapeHtml(row.turnaroundFrightened || "")}</textarea>
                     </div>
                   </div>
                 </div>
@@ -3524,84 +3702,78 @@
             </div>
           `;
         } else if (subTab === "4c") {
-          const rows = s4.fears || [];
+          const rows = s4.fearsList || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-                  <strong style="font-size:0.86rem; color:var(--primary);">Stage 4c: Fears List (Big Book p. 67)</strong>
-                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.76rem;" data-action="import-from-4a" data-target="4c">Import List from 4a</button>`}
-                </div>
-                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
-                  "We reviewed our fears thoroughly. We put them on paper, even though we had no resentment in connection with them." List every fear below; once signed off, Stage <strong>4d: Fear Affirmations</strong> will unlock for deeper reflection.
-                </p>
+              <div class="s4-stage-toolbar">
+                <span><strong>4c: Fears List (Big Book p. 67):</strong> Put every fear on paper, even if no resentment is connected with it.</span>
+                ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="import-from-4a" data-target="4c">Import List from 4a</button>`}
               </div>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Fear #${idx + 1}</strong>
-                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
+                    <strong>Fear Item #${idx + 1}${row.sourcePerson ? ` (From 4a: ${escapeHtml(row.sourcePerson)})` : ""}</strong>
+                    ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fearsList" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
-                  <div>
-                    <label>Fear / Person or Situation I Am Afraid Of</label>
-                    <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" placeholder="e.g., Financial insecurity, rejection, losing control, or person from 4a..." />
+                  <div class="s4-grid-3">
+                    <div>
+                      <label>The Fear</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fearsList" data-id="${escapeHtml(row.id)}" data-key="fear" placeholder="What am I afraid of losing or not getting?" />
+                    </div>
+                    <div>
+                      <label>Related Person / Area (Optional)</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.sourcePerson || "")}" data-action="update-s4-row" data-list="fearsList" data-id="${escapeHtml(row.id)}" data-key="sourcePerson" placeholder="Person, finances, health, reputation..." />
+                    </div>
                   </div>
                 </div>
               `).join("")}
-              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear to List</button>`}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fearsList">+ Add Fear to List</button>`}
             </div>
           `;
         } else if (subTab === "4d") {
           const rows = s4.fears || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-                  <strong style="font-size:0.86rem; color:var(--primary);">Stage 4d: Fear Affirmations (Big Book p. 68)</strong>
-                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.76rem;" data-action="import-from-4a" data-target="4c">Import List from 4a</button>`}
-                </div>
-                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
-                  "We asked ourselves why we had them. Wasn't it because self-reliance failed us? ... We ask Him to remove our fear and direct our attention to what He would have us be."
-                </p>
+              <div class="s4-stage-toolbar">
+                <span><strong>4d: Fear Affirmations (Big Book pp. 67–68):</strong> Why do we have them? Wasn't it because self-reliance failed us? Ask Him to remove fear and direct our attention to what He would have us be.</span>
+                ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="import-from-4a" data-target="4d">Import List from 4c / 4a</button>`}
               </div>
-              ${rows.length === 0 ? `
-                <p style="font-size:0.84rem; color:var(--text-muted);">No fears listed in 4c yet. Return to 4c to put your fears on paper first.</p>
-              ` : rows.map((row, idx) => `
+              ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
                   <div class="s4-entry-head">
-                    <strong>Fear #${idx + 1}: ${escapeHtml(row.fear || "(Fear from 4c)")}</strong>
+                    <strong>Fear Affirmation #${idx + 1}</strong>
                     ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.75rem;" data-action="remove-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}">Remove</button>`}
                   </div>
-                  <div class="s4-grid-3">
+                  <div class="s4-grid-4">
                     <div>
-                      <label>1. Why Do I Have This Fear?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" placeholder="Root belief or attachment..." />
+                      <label>The Fear</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.fear || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="fear" placeholder="Name the fear..." />
                     </div>
                     <div>
-                      <label>2. Where Did Self-Reliance Fail Me?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" placeholder="How trying to manage alone fell short..." />
+                      <label>Why Do I Have It?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.why || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="why" placeholder="What threatens my self-reliance?" />
                     </div>
                     <div>
-                      <label>3. Fear Affirmation (What God Would Have Me Be — p. 68)</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affirmation || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="affirmation" placeholder="Trusting God, I choose to be..." />
+                      <label>Where Did Self-Reliance Fail Me?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.selfRelianceFailed || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="selfRelianceFailed" placeholder="How finite self-will fell short..." />
+                    </div>
+                    <div>
+                      <label>Big Book Fear Affirmation (p. 68: What God Would Have Me Be)</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.affirmation || "")}" data-action="update-s4-row" data-list="fears" data-id="${escapeHtml(row.id)}" data-key="affirmation" placeholder="Trusting God & directing attention to who He would have me be..." />
                     </div>
                   </div>
                 </div>
               `).join("")}
+              ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" data-action="add-s4-row" data-list="fears">+ Add Fear Affirmation Row</button>`}
             </div>
           `;
         } else if (subTab === "4e") {
           const rows = s4.sexConduct || [];
           stageBodyHtml = `
             <div class="s4-list-wrap">
-              <div class="prompt-field-card" style="background:var(--primary-soft); border-color:var(--primary);">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-                  <strong style="font-size:0.86rem; color:var(--primary);">Stage 4e: Big Book Sex Inventory (pp. 68–69)</strong>
-                  ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.76rem;" data-action="import-from-4a" data-target="4e">Import List from 4a</button>`}
-                </div>
-                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
-                  "We reviewed our own conduct over the years past. Where had we been selfish, dishonest, or inconsiderate? Whom had we hurt? Did we unjustifiably arouse jealousy, suspicion or bitterness? Where were we at fault, what should we have done instead? We got this all down on paper and looked at it."
-                </p>
+              <div class="s4-stage-toolbar">
+                <span><strong>4e: Sex Inventory (Big Book pp. 68–69):</strong> Review conduct over the years past—where were we selfish, dishonest, or inconsiderate? Whom did we hurt?</span>
+                ${isFieldReadOnly ? "" : `<button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.78rem;" data-action="import-from-4a" data-target="4e">Import List from 4a</button>`}
               </div>
               ${rows.map((row, idx) => `
                 <div class="s4-entry-card">
@@ -3612,19 +3784,19 @@
                   <div class="s4-grid-4">
                     <div>
                       <label>Person</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="person" placeholder="Person involved..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.person || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="person" />
                     </div>
                     <div>
                       <label>Where Was I Selfish, Dishonest, or Inconsiderate?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" placeholder="Where was I at fault..." />
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whereAtFault || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whereAtFault" />
                     </div>
                     <div>
-                      <label>Whom Did I Hurt / Arouse Jealousy, Suspicion, or Bitterness?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whoHurt || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whoHurt" placeholder="Impact on others..." />
+                      <label>Whom Did I Hurt / Unjustifiably Arouse Jealousy, Suspicion, or Bitterness?</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whoHurt || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whoHurt" />
                     </div>
                     <div>
-                      <label>What Should I Have Done Instead?</label>
-                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whatInstead || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whatInstead" placeholder="Right conduct..." />
+                      <label>Where Was I at Fault &amp; What Should I Have Done Instead? (p. 69)</label>
+                      <input type="text" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} value="${escapeHtml(row.whatInstead || "")}" data-action="update-s4-row" data-list="sexConduct" data-id="${escapeHtml(row.id)}" data-key="whatInstead" />
                     </div>
                   </div>
                 </div>
@@ -3635,18 +3807,15 @@
         } else {
           stageBodyHtml = `
             <div class="prompt-field-card">
-              <label for="s4SexIdealInput">Stage 4f: Ideal Partner &amp; Sane Relationship Qualities (Big Book p. 69)</label>
-              <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.55rem;">
-                Write out the qualities you seek in an ideal partner and the sane, sound ideal you strive to bring into a partnership.
-              </p>
-              <textarea id="s4SexIdealInput" rows="6" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Completed and signed off by your sponsor." : (isFieldReadOnly ? "Pen & Paper Mode active: write your ideal partner qualities in your physical notebook." : "List the qualities of your ideal partner (honesty, mutual respect, emotional maturity, spiritual alignment, kindness)...")}" data-action="update-s4-ideal">${escapeHtml(s4.sexIdeal || "")}</textarea>
+              <label for="s4SexIdealInput">4f: Ideal Partner &amp; Sane Relationship Ideal (Big Book p. 69)</label>
+              <textarea id="s4SexIdealInput" rows="6" class="input-control ${isFieldReadOnly ? "paper-locked-field" : ""}" ${isFieldReadOnly ? "disabled readonly" : ""} placeholder="${isStepSignedOff ? "Signed off and archived." : (isFieldReadOnly ? "Pen & Paper Mode active: write your ideal partner qualities in your physical notebook." : "Write out the qualities you seek in an ideal partner and the kind of partner you intend to be...")}" data-action="update-s4-ideal">${escapeHtml(s4.sexIdeal || "")}</textarea>
             </div>
           `;
         }
 
         const saveBarHtml = (stageUnlocked && !isFieldReadOnly) ? `
-          <div class="section-save-bar" style="margin-top:1rem;">
-            <span class="section-save-meta">
+          <div class="save-footer-bar">
+            <span>
               ${state.lastSavedAt ? `Last saved locally at ${escapeHtml(state.lastSavedAt)}` : "Saved automatically on this device"}
             </span>
             <button type="button" class="btn btn-primary" data-action="save-step-progress" data-section="Step ${subTab.toUpperCase()} Inventory">
@@ -3668,17 +3837,17 @@
         const list = Array.isArray(state.amendsList) ? state.amendsList : [];
         return `
           <div class="s4-list-wrap" style="margin-top:0.5rem;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-              <strong style="font-size:0.95rem;">Step 8–9 Amends Ledger</strong>
+            <div class="s4-stage-toolbar">
+              <strong style="font-size:0.95rem; color:var(--text);">Step 8–9 Amends Ledger</strong>
               ${isFieldReadOnly ? "" : `
                 <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-                  <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="import-from-4a" data-target="amends">Import List from 4a</button>
+                  <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="import-from-4a" data-target="amends">Import People from 4a</button>
                   <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.8rem;" data-action="add-amends-row">+ Add Person to Amends List</button>
                 </div>
               `}
             </div>
             ${list.length === 0 ? `
-              <p style="font-size:0.84rem; color:var(--text-muted);">No entries on your amends ledger yet. Add each person harmed from Step 4 to track willingness and amends status.</p>
+              <p style="font-size:0.84rem; color:var(--text-muted);">No entries on your amends ledger yet. Import people directly from 4a or add each person harmed to track willingness and amends status.</p>
             ` : list.map((item, idx) => `
               <div class="s4-entry-card">
                 <div class="s4-entry-head">
@@ -3736,6 +3905,7 @@
                 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem;">
                   <button type="button" class="btn btn-primary" data-action="open-add-sponsee-modal">+ Add Sponsee</button>
                   <button type="button" class="btn btn-secondary" data-action="load-sample-sponsee">Load Sample Sponsee Update</button>
+                  <button type="button" class="btn btn-secondary" data-action="download-sponsor-guide-docx">Download Sponsor Guide (.docx)</button>
                 </div>
               </div>
             </div>
@@ -3745,6 +3915,7 @@
         const snap = activeSp.receivedSnapshot || null;
         const diff = activeSp.lastDiff || { hasPrevious: false, totalChanges: 0, newCount: 0, updatedCount: 0, changedSteps: [], entries: {}, readingItems: {} };
         const isPaper = activeSp.mode === "pen_paper";
+        const activeModeLabel = isPaper ? formatPenPaperScopeLabel(activeSp.penPaperScope) : "Digital Companion";
         const msAlert = activeSp.milestoneAlert || null;
         const guide = stepMeta.sponsorGuide || null;
 
@@ -3781,6 +3952,7 @@
               <div class="roster-actions">
                 <button type="button" class="btn btn-secondary" data-action="open-add-sponsee-modal">+ Add Sponsee</button>
                 <button type="button" class="btn btn-secondary" data-action="open-edit-sponsee-modal">Manage Sponsee</button>
+                <button type="button" class="btn btn-secondary" data-action="download-sponsor-guide-docx">Download Sponsor Guide (.docx)</button>
                 <button type="button" class="btn btn-primary" data-action="open-import-update-modal">Decrypt Sponsee Update</button>
               </div>
             </div>
@@ -3800,11 +3972,18 @@
             <section class="sponsor-active-banner">
               <div>
                 <h2 class="sponsor-sponsee-name">${escapeHtml(activeSp.nickname)}</h2>
-                <p class="sponsor-sponsee-meta">Current Step: Step ${activeStepNum} &bull; Mode: ${isPaper ? "Pen & Paper" : "Digital Companion"}${activeSp.lastUpdatedAt ? ` &bull; Last Update: ${escapeHtml(activeSp.lastUpdatedAt)}` : ""}</p>
+                <p class="sponsor-sponsee-meta">Current Step: Step ${activeStepNum} &bull; Mode: ${escapeHtml(activeModeLabel)}${activeSp.lastUpdatedAt ? ` &bull; Last Update: ${escapeHtml(activeSp.lastUpdatedAt)}` : ""}</p>
               </div>
-              <div class="mode-segmented-wrap">
-                <button type="button" class="seg-tab-btn ${!isPaper ? "active" : ""}" data-action="set-sponsee-mode" data-mode="digital">Digital Companion</button>
-                <button type="button" class="seg-tab-btn ${isPaper ? "active" : ""}" data-action="set-sponsee-mode" data-mode="pen_paper">Pen &amp; Paper</button>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                <div class="mode-segmented-wrap">
+                  <button type="button" class="seg-tab-btn ${!isPaper ? "active" : ""}" data-action="set-sponsee-mode" data-mode="digital">Digital Companion</button>
+                  <button type="button" class="seg-tab-btn ${isPaper ? "active" : ""}" data-action="set-sponsee-mode" data-mode="pen_paper">Pen &amp; Paper</button>
+                </div>
+                ${isPaper ? `
+                  <button type="button" class="btn btn-secondary" style="min-height:36px; padding:0.3rem 0.72rem; font-size:0.78rem;" data-action="open-pen-paper-scope-modal">
+                    Edit Scope
+                  </button>
+                ` : ""}
               </div>
             </section>
 
@@ -3845,16 +4024,13 @@
 
             <section class="unified-step-card">
               <div class="unified-step-header">
-                <div>
+                <div class="step-header-main">
                   <span class="step-eyebrow">Sponsor Review &bull; Step ${stepMeta.number}</span>
                   <h3 class="step-title">${escapeHtml(stepMeta.shortTitle)}</h3>
                 </div>
                 <div class="step-header-actions">
-                  <button type="button" class="btn btn-secondary" data-action="download-sponsor-guide-docx" data-step="${activeStepNum}">
-                    Download Sponsor Guide (.docx)
-                  </button>
                   ${activeStepNum === 4 ? `
-                    <div class="sponsor-s4-signoff-grid">
+                    <div class="sponsor-signoff-grid">
                       <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4a">Sign Off &amp; Archive 4a</button>
                       <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4b">Sign Off &amp; Archive 4b</button>
                       <button type="button" class="btn btn-primary" data-action="sponsor-signoff-s4" data-stage="4c">Sign Off &amp; Archive 4c</button>
@@ -3903,6 +4079,7 @@
           const s4 = snap.step4 || {};
           const totalRows =
             (s4.resentments || []).length +
+            (s4.fearsList || []).length +
             (s4.fears || []).length +
             (s4.sexConduct || []).length +
             (s4.sexIdeal ? 1 : 0);
@@ -3914,24 +4091,30 @@
               <p style="margin-bottom:0.75rem; font-size:0.86rem;">Reviewing ${totalRows} Step 4 item(s) from ${escapeHtml(activeSp.nickname)}. Signing off any stage immediately erases its inventory rows from your device.</p>
               ${(s4.resentments || []).map((r, i) => `
                 <div class="s4-entry-card">
-                  <strong>Resentment #${i + 1}: ${escapeHtml(r.who || "(Untitled)")} ${renderDiffTag(entriesDiff[r.id])}</strong>
+                  <strong>4a/4b Resentment #${i + 1}: ${escapeHtml(r.who || "(Untitled)")} ${renderDiffTag(entriesDiff[r.id])}</strong>
                   <p>Cause: ${escapeHtml(r.cause || "-")} | Affects: ${escapeHtml(r.affects || "-")}</p>
-                  <p style="margin-top:0.25rem;">Selfish/Self-Seeking: ${escapeHtml(r.turnaroundSelfish || "-")} | Dishonest: ${escapeHtml(r.turnaroundDishonest || "-")} | Frightened/Fault: ${escapeHtml(r.turnaround || "-")}</p>
+                  <p>Turnarounds: Selfish: ${escapeHtml(r.turnaroundSelfish || r.turnaround || "-")} | Dishonest: ${escapeHtml(r.turnaroundDishonest || "-")} | Frightened: ${escapeHtml(r.turnaroundFrightened || "-")}</p>
+                </div>
+              `).join("")}
+              ${(s4.fearsList || []).map((fl, i) => `
+                <div class="s4-entry-card">
+                  <strong>4c Fear List #${i + 1}: ${escapeHtml(fl.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[fl.id])}</strong>
+                  <p>${fl.sourcePerson ? `Related: ${escapeHtml(fl.sourcePerson)}` : "Listed on Fears Inventory"}</p>
                 </div>
               `).join("")}
               ${(s4.fears || []).map((f, i) => `
                 <div class="s4-entry-card">
-                  <strong>Fear &amp; Affirmation #${i + 1}: ${escapeHtml(f.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[f.id])}</strong>
-                  <p>Why: ${escapeHtml(f.why || "-")} | Self-Reliance Failed: ${escapeHtml(f.selfRelianceFailed || "-")} | Affirmation (p. 68): ${escapeHtml(f.affirmation || "-")}</p>
+                  <strong>4d Fear Affirmation #${i + 1}: ${escapeHtml(f.fear || "(Untitled)")} ${renderDiffTag(entriesDiff[f.id])}</strong>
+                  <p>Why: ${escapeHtml(f.why || "-")} | Self-Reliance Failed: ${escapeHtml(f.selfRelianceFailed || "-")} | Affirmation: ${escapeHtml(f.affirmation || "-")}</p>
                 </div>
               `).join("")}
               ${(s4.sexConduct || []).map((x, i) => `
                 <div class="s4-entry-card">
-                  <strong>Sex Inventory (4e) #${i + 1}: ${escapeHtml(x.person || "(Untitled)")} ${renderDiffTag(entriesDiff[x.id])}</strong>
-                  <p>Fault: ${escapeHtml(x.whereAtFault || "-")} | Hurt/Jealousy: ${escapeHtml(x.whoHurt || "-")} | Done Instead: ${escapeHtml(x.whatInstead || "-")}</p>
+                  <strong>4e Sex Inventory #${i + 1}: ${escapeHtml(x.person || "(Untitled)")} ${renderDiffTag(entriesDiff[x.id])}</strong>
+                  <p>Fault: ${escapeHtml(x.whereAtFault || "-")} | Hurt: ${escapeHtml(x.whoHurt || "-")} | Instead: ${escapeHtml(x.whatInstead || "-")}</p>
                 </div>
               `).join("")}
-              ${s4.sexIdeal ? `<div class="s4-entry-card"><strong>Ideal Partner (4f): ${renderDiffTag(entriesDiff["sexIdeal"])}</strong><p>${escapeHtml(s4.sexIdeal)}</p></div>` : ""}
+              ${s4.sexIdeal ? `<div class="s4-entry-card"><strong>4f Ideal Partner: ${renderDiffTag(entriesDiff["sexIdeal"])}</strong><p>${escapeHtml(s4.sexIdeal)}</p></div>` : ""}
             </div>
           `;
         }
@@ -3969,7 +4152,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         MODALS (ADD SPONSEE, EDIT SPONSEE, DISPLAY PREFS, PAIRING, SEND, DECRYPT, BACKUP)
+         MODALS (ADD SPONSEE, EDIT SPONSEE, PEN & PAPER SCOPE, DISPLAY, PAIRING, SEND, DECRYPT, BACKUP)
          ---------------------------------------------------------------------- */
       function openModal(innerHtml) {
         const backdrop = document.getElementById("appModalBackdrop");
@@ -4015,9 +4198,104 @@
           </div>
           <div class="modal-row" style="justify-content:space-between;">
             <button type="button" class="btn btn-primary" data-action="confirm-edit-sponsee">Save Name</button>
-            <button type="button" class="btn btn-secondary" style="color:var(--danger); border-color:var(--danger);" data-action="confirm-remove-sponsee">Remove Sponsee</button>
+            <button type="button" class="btn btn-secondary" style="color:var(--danger); border-color:var(--danger);" data-action="confirm-remove-sponsee">Unlink &amp; Remove Sponsee</button>
           </div>
         `);
+      }
+
+      function openPenPaperScopeModal() {
+        const sponsees = state.sponsees || [];
+        const activeSp = sponsees.find(s => s.id === state.activeSponseeId) || sponsees[0];
+        if (!activeSp) return;
+        const sc = normalizePenPaperScope(activeSp.penPaperScope);
+        const s4Meta = [
+          { id: "4a", label: "4a: Resentments (Cols 1–3)" },
+          { id: "4b", label: "4b: The Turnarounds (Col 4)" },
+          { id: "4c", label: "4c: Fears List" },
+          { id: "4d", label: "4d: Fear Affirmations" },
+          { id: "4e", label: "4e: Sex Inventory" },
+          { id: "4f", label: "4f: Ideal Partner" }
+        ];
+        const otherSteps = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12];
+
+        openModal(`
+          <div class="modal-head">
+            <h3>Pen &amp; Paper Scope — ${escapeHtml(activeSp.nickname)}</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-muted);">
+            Choose whether to restrict <strong>${escapeHtml(activeSp.nickname)}</strong> to physical notebook writing across <strong>all steps</strong> or only specific steps and Step 4 aspects (e.g., 4a + 4c only).
+          </p>
+          <div class="modal-section">
+            <label style="display:flex; align-items:center; gap:0.55rem; padding:0.7rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface-alt); cursor:pointer;">
+              <input type="radio" name="ppScopeMode" value="all" ${sc.all ? "checked" : ""} data-action="toggle-pp-scope-radios" />
+              <span><strong>All Steps &amp; Inventory (Full Pen &amp; Paper Mode)</strong></span>
+            </label>
+            <label style="display:flex; align-items:center; gap:0.55rem; padding:0.7rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface-alt); cursor:pointer;">
+              <input type="radio" name="ppScopeMode" value="custom" ${!sc.all ? "checked" : ""} data-action="toggle-pp-scope-radios" />
+              <span><strong>Restrict to Selected Steps &amp; Step 4 Aspects Only</strong></span>
+            </label>
+          </div>
+          <div id="ppCustomChecklistWrap" style="display:${sc.all ? "none" : "flex"}; flex-direction:column; gap:0.85rem;">
+            <div class="modal-section">
+              <label>Step 4 Aspects (Select Any Combination)</label>
+              <div class="scope-grid">
+                ${s4Meta.map(st => `
+                  <label style="display:flex; align-items:center; gap:0.45rem; font-weight:500; cursor:pointer;">
+                    <input type="checkbox" class="pp-s4-chk" value="${st.id}" ${sc.s4Stages[st.id] ? "checked" : ""} />
+                    <span>${escapeHtml(st.label)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+            <div class="modal-section">
+              <label>Other Steps (Steps 1–3 &amp; 5–12)</label>
+              <div class="scope-grid">
+                ${otherSteps.map(num => `
+                  <label style="display:flex; align-items:center; gap:0.45rem; font-weight:500; cursor:pointer;">
+                    <input type="checkbox" class="pp-step-chk" value="${num}" ${sc.steps[num] ? "checked" : ""} />
+                    <span>Step ${num}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="modal-row" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>
+            <button type="button" class="btn btn-primary" data-action="confirm-pen-paper-scope">Apply Pen &amp; Paper Mode</button>
+          </div>
+        `);
+      }
+
+      function applyPenPaperModeWithScope(activeSp, scopeObj) {
+        if (!activeSp) return;
+        const normalized = normalizePenPaperScope(scopeObj);
+        activeSp.mode = "pen_paper";
+        activeSp.penPaperScope = normalized;
+        const label = formatPenPaperScopeLabel(normalized);
+
+        broadcastLiveSyncEvent({
+          type: "MODE_UPDATE",
+          pairId: activeSp.pairing ? activeSp.pairing.pairId : "",
+          mode: "pen_paper",
+          penPaperScope: normalized,
+          label: `Sponsor set mode to ${label}.`
+        });
+
+        const modeObj = {
+          v: 1,
+          pairId: activeSp.pairing ? activeSp.pairing.pairId : "",
+          mode: "pen_paper",
+          penPaperScope: normalized
+        };
+        const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(modeObj)));
+        activeSp.lastModeHandOff = {
+          label,
+          url: `${getBaseShareUrl()}#mode=${encodeURIComponent(encoded)}`
+        };
+        saveState(true);
+        renderWorkspace();
+        showToast(`${label} applied for ${activeSp.nickname}.`);
       }
 
       function openDisplayModal() {
@@ -4130,7 +4408,7 @@
         const iosStepsHtml = `
           <div class="prompt-field-card" style="display:flex; flex-direction:column; gap:0.5rem;">
             <strong>iPhone &amp; iPad (Safari Fullscreen Setup)</strong>
-            <ol style="padding-left:1.25rem; font-size:0.86rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:0.35rem;">
+            <ol style="padding-left:1.25rem; font-size:0.86rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
               <li>Open this page in <strong>Safari</strong> on your iPhone or iPad.</li>
               <li>Tap the <strong>Share</strong> button (square with upward arrow) in Safari's bottom or top bar.</li>
               <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
@@ -4142,7 +4420,7 @@
         const androidDesktopHtml = `
           <div class="prompt-field-card" style="display:flex; flex-direction:column; gap:0.5rem;">
             <strong>Android &amp; Desktop (Chrome / Edge)</strong>
-            <ol style="padding-left:1.25rem; font-size:0.86rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:0.35rem;">
+            <ol style="padding-left:1.25rem; font-size:0.86rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
               <li>Tap the browser menu icon (<strong>&vellip;</strong>) in the top-right corner.</li>
               <li>Select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
               <li>Confirm to launch the companion in its own standalone window.</li>
@@ -4222,7 +4500,9 @@
                 <div>
                   <strong>Linked to Sponsor</strong> &bull; Pair ID: ${escapeHtml(state.pairing.pairId)}
                 </div>
-                <button type="button" class="btn btn-secondary" style="min-height:32px; padding:0.2rem 0.65rem; font-size:0.78rem; color:var(--danger); border-color:var(--danger);" data-action="unlink-sponsee-device">Unlink Sponsor</button>
+                <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.65rem; font-size:0.78rem; color:var(--danger); border-color:var(--danger);" data-action="unlink-sponsee-pairing">
+                  Unlink Sponsor
+                </button>
               </div>
             ` : `
               <p style="font-size:0.88rem; color:var(--text-muted);">Ask your sponsor for their Pairing Link or <code>BBPAIR1:</code> invite token and paste it below.</p>
@@ -4237,307 +4517,180 @@
           `);
         }
       }
-      function triggerDownload(filename, contentStr, mimeType) {
-        const blob = contentStr instanceof Blob
-          ? contentStr
-          : new Blob([contentStr], { type: mimeType || "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+
+      async function openSendUpdateModal() {
+        if (!state.pairing || !state.pairing.linked) {
+          openPairingModal();
+          return;
+        }
+        try {
+          const pkg = await encryptSponseeSnapshot();
+          const scope = computePreSendScopeSummary(pkg.snapshot);
+          openModal(`
+            <div class="modal-head">
+              <h3>Send Encrypted Update to Sponsor</h3>
+              <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+            </div>
+            <div class="scope-grid">
+              <div><strong>Active Step:</strong> ${escapeHtml(scope.activeStepLabel)}</div>
+              <div><strong>Readings Done:</strong> ${escapeHtml(scope.readingsLabel)}</div>
+              <div><strong>Step 4 Entries:</strong> ${scope.step4Total}</div>
+              <div><strong>Worksheet Answers:</strong> ${scope.otherAnswersCount}</div>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted);">
+              Encrypted locally with <strong>AES-256-GCM</strong> (IV: <code>${escapeHtml(pkg.ivHex.slice(0, 12))}...</code>). Only your linked sponsor (Pair ID ${escapeHtml(state.pairing.pairId)}) can decrypt it.
+            </p>
+            <div class="modal-section">
+              <label>Encrypted Bundle Token (BBENC1)</label>
+              <textarea class="input-control" rows="3" readonly>${escapeHtml(pkg.bundleToken)}</textarea>
+              <div class="modal-row">
+                <button type="button" class="btn btn-primary" data-action="share-text-payload" data-payload="${escapeHtml(pkg.shareUrl)}">Share Update Link</button>
+                <button type="button" class="btn btn-secondary" data-action="copy-text-payload" data-payload="${escapeHtml(pkg.bundleToken)}">Copy BBENC1 Bundle</button>
+                <button type="button" class="btn btn-secondary" data-action="download-enc-file" data-payload="${escapeHtml(JSON.stringify(pkg.envelope))}">Download .enc.json</button>
+              </div>
+            </div>
+          `);
+        } catch (err) {
+          showToast(err && err.message ? err.message : "Could not encrypt update.");
+        }
+      }
+
+      function openImportUpdateModal() {
+        openModal(`
+          <div class="modal-head">
+            <h3>Decrypt Sponsee Update</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-muted);">
+            Paste your sponsee's encrypted <code>#update=</code> link, <code>BBENC1:</code> bundle, or upload their <code>.enc.json</code> file.
+          </p>
+          <div class="modal-section">
+            <label for="sponsorDecryptTextarea">Encrypted Link or BBENC1 Bundle</label>
+            <textarea id="sponsorDecryptTextarea" class="input-control" rows="4" placeholder="Paste #update=... or BBENC1:..."></textarea>
+            <div class="modal-row">
+              <button type="button" class="btn btn-primary" data-action="run-sponsor-decrypt">Decrypt &amp; Load Snapshot</button>
+              <label class="btn btn-secondary" style="cursor:pointer;">
+                Upload .enc.json
+                <input type="file" accept=".json" data-action="upload-enc-json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+        `);
+      }
+
+      function openBackupModal() {
+        const exportObj = {
+          app: "BigBookSponsorshipCompanion",
+          exportedAt: new Date().toISOString(),
+          role: deviceRole,
+          sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null,
+          sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null
+        };
+        const jsonStr = JSON.stringify(exportObj, null, 2);
+
+        openModal(`
+          <div class="modal-head">
+            <h3>Local Backup &amp; Restore</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted);">
+            All records stay stored locally in your browser. Download a JSON backup anytime to safeguard your data before clearing browser history or switching browsers.
+          </p>
+          <div class="modal-row">
+            <button type="button" class="btn btn-primary" data-action="download-backup-json">Download Full Backup (.json)</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              Restore from Backup (.json)
+              <input type="file" accept=".json" data-action="restore-backup-json" style="display:none;" />
+            </label>
+          </div>
+          <div class="modal-section">
+            <label>Raw Local Data Snapshot</label>
+            <textarea class="input-control" rows="4" readonly>${escapeHtml(jsonStr)}</textarea>
+          </div>
+        `);
       }
 
       /* ----------------------------------------------------------------------
-         PURE CLIENT-SIDE .DOCX (WORDPROCESSINGML + STORE ZIP) GENERATOR
+         SPONSOR SIGN-OFF, SAMPLE DEMO & STEP 4 AUTO-DELETION ENGINE
          ---------------------------------------------------------------------- */
-      function xmlEscapeDocx(str) {
-        return String(str == null ? "" : str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&apos;");
-      }
-
-      function computeCrc32(bytes) {
-        let crc = 0xFFFFFFFF;
-        for (let i = 0; i < bytes.length; i++) {
-          crc ^= bytes[i];
-          for (let j = 0; j < 8; j++) {
-            crc = (crc & 1) ? ((crc >>> 1) ^ 0xEDB88320) : (crc >>> 1);
-          }
-        }
-        return (crc ^ 0xFFFFFFFF) >>> 0;
-      }
-
-      function buildDocxBlobFromParagraphs(paragraphs) {
-        const bodyXml = paragraphs.map(p => {
-          if (p.heading) {
-            const sz = p.level === 1 ? "32" : "26";
-            return `<w:p><w:pPr><w:spacing w:before="200" w:after="100"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="${sz}"/><w:color w:val="1E3A8A"/></w:rPr><w:t xml:space="preserve">${xmlEscapeDocx(p.text)}</w:t></w:r></w:p>`;
-          }
-          if (p.label) {
-            return `<w:p><w:pPr><w:spacing w:before="120" w:after="40"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${xmlEscapeDocx(p.label)}</w:t></w:r></w:p>`;
-          }
-          const lines = String(p.text || "").split("\n");
-          const runs = lines.map((ln, idx) =>
-            `${idx > 0 ? "<w:br/>" : ""}<w:t xml:space="preserve">${xmlEscapeDocx(ln)}</w:t>`
-          ).join("");
-          return `<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr>${runs}</w:r></w:p>`;
-        }).join("");
-
-        const files = [
-          {
-            name: "[Content_Types].xml",
-            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`
+      function loadSampleSponseeForSponsor() {
+        const sampleDate = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+        const sampleSnap = {
+          v: 1,
+          sentAt: new Date().toLocaleString(),
+          activeStep: 4,
+          step4SubTab: "4a",
+          cleanDate: sampleDate,
+          cleanMetrics: computeCleanDateMetrics(sampleDate),
+          readingItemsCompleted: { r1_1: true, r1_2: true, r1_3: true, r2_1: true, r3_1: true, r4_1: true },
+          readingNotes: {
+            1: "Identified strongly with the phenomenon of craving on p. xxviii and Jim's story on p. 35.",
+            4: "Completed resentments column 1 through 4 (The Turnarounds) for review."
           },
-          {
-            name: "_rels/.rels",
-            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
+          stepWorksheets: {
+            1: {
+              s1_p1: "Once I take the first drink, I cannot predict or control how many I will have.",
+              s1_p2: "Repeatedly convinced myself I could moderate after weeks of staying dry.",
+              s1_p3: "Restlessness, irritability, and discontent when sober without a spiritual program."
+            }
           },
-          {
-            name: "word/document.xml",
-            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`
-          }
-        ];
-
-        const enc = new TextEncoder();
-        const localChunks = [];
-        const centralChunks = [];
-        let offset = 0;
-
-        files.forEach(f => {
-          const nameBytes = enc.encode(f.name);
-          const dataBytes = enc.encode(f.content);
-          const crc = computeCrc32(dataBytes);
-
-          const localHdr = new Uint8Array(30 + nameBytes.length);
-          const lv = new DataView(localHdr.buffer);
-          lv.setUint32(0, 0x04034b50, true);
-          lv.setUint16(4, 20, true);
-          lv.setUint16(6, 0, true);
-          lv.setUint16(8, 0, true);
-          lv.setUint16(10, 0, true);
-          lv.setUint16(12, 0, true);
-          lv.setUint32(14, crc, true);
-          lv.setUint32(18, dataBytes.length, true);
-          lv.setUint32(22, dataBytes.length, true);
-          lv.setUint16(26, nameBytes.length, true);
-          lv.setUint16(28, 0, true);
-          localHdr.set(nameBytes, 30);
-
-          localChunks.push(localHdr, dataBytes);
-
-          const centralHdr = new Uint8Array(46 + nameBytes.length);
-          const cv = new DataView(centralHdr.buffer);
-          cv.setUint32(0, 0x02014b50, true);
-          cv.setUint16(4, 20, true);
-          cv.setUint16(6, 20, true);
-          cv.setUint16(8, 0, true);
-          cv.setUint16(10, 0, true);
-          cv.setUint16(12, 0, true);
-          cv.setUint16(14, 0, true);
-          cv.setUint32(16, crc, true);
-          cv.setUint32(20, dataBytes.length, true);
-          cv.setUint32(24, dataBytes.length, true);
-          cv.setUint16(28, nameBytes.length, true);
-          cv.setUint16(30, 0, true);
-          cv.setUint16(32, 0, true);
-          cv.setUint16(34, 0, true);
-          cv.setUint16(36, 0, true);
-          cv.setUint32(38, 0, true);
-          cv.setUint32(42, offset, true);
-          centralHdr.set(nameBytes, 46);
-          centralChunks.push(centralHdr);
-
-          offset += localHdr.length + dataBytes.length;
-        });
-
-        const centralSize = centralChunks.reduce((acc, c) => acc + c.length, 0);
-        const endRec = new Uint8Array(22);
-        const ev = new DataView(endRec.buffer);
-        ev.setUint32(0, 0x06054b50, true);
-        ev.setUint16(4, 0, true);
-        ev.setUint16(6, 0, true);
-        ev.setUint16(8, files.length, true);
-        ev.setUint16(10, files.length, true);
-        ev.setUint32(12, centralSize, true);
-        ev.setUint32(16, offset, true);
-        ev.setUint16(20, 0, true);
-
-        return new Blob([...localChunks, ...centralChunks, endRec], {
-          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        });
-      }
-
-      function exportSponseeStepDocx(stepNum) {
-        const stNum = sanitizeStepNumber(stepNum);
-        const stepMeta = STEPS_DATA.find(s => s.number === stNum) || STEPS_DATA[0];
-        const paragraphs = [
-          { heading: true, level: 1, text: `Big Book Sponsorship Workstation — Step ${stNum}: ${stepMeta.shortTitle}` },
-          { text: `"${stepMeta.stepText}"` },
-          { text: `Exported: ${new Date().toLocaleDateString()}` }
-        ];
-
-        const rNotes = (state.readingNotes && state.readingNotes[stNum]) || "";
-        if (rNotes.trim()) {
-          paragraphs.push({ heading: true, level: 2, text: "Reading & Margin Notes" });
-          paragraphs.push({ text: rNotes });
-        }
-
-        if (stNum === 4) {
-          const s4 = state.step4 || createDefaultStep4();
-          paragraphs.push({ heading: true, level: 2, text: "4a & 4b: Resentments & The Turnarounds" });
-          (s4.resentments || []).forEach((r, idx) => {
-            if (!r.who && !r.cause && !r.affects && !r.turnaround) return;
-            paragraphs.push({ label: `#${idx + 1}: ${r.who || "(Untitled)"}` });
-            paragraphs.push({ text: `Cause: ${r.cause || "-"}\nAffects: ${r.affects || "-"}\nSelfish/Self-Seeking: ${r.turnaroundSelfish || "-"}\nDishonest: ${r.turnaroundDishonest || "-"}\nFrightened/Fault: ${r.turnaround || "-"}` });
-          });
-          paragraphs.push({ heading: true, level: 2, text: "4c & 4d: Fears List & Fear Affirmations" });
-          (s4.fears || []).forEach((f, idx) => {
-            if (!f.fear && !f.why && !f.affirmation) return;
-            paragraphs.push({ label: `#${idx + 1}: ${f.fear || "(Untitled)"}` });
-            paragraphs.push({ text: `Why: ${f.why || "-"}\nSelf-Reliance Failed: ${f.selfRelianceFailed || "-"}\nAffirmation: ${f.affirmation || "-"}` });
-          });
-          paragraphs.push({ heading: true, level: 2, text: "4e: Sex Inventory" });
-          (s4.sexConduct || []).forEach((x, idx) => {
-            if (!x.person && !x.whereAtFault && !x.whoHurt) return;
-            paragraphs.push({ label: `#${idx + 1}: ${x.person || "(Untitled)"}` });
-            paragraphs.push({ text: `At Fault: ${x.whereAtFault || "-"}\nHurt/Jealousy: ${x.whoHurt || "-"}\nDone Instead: ${x.whatInstead || "-"}` });
-          });
-          if (s4.sexIdeal && s4.sexIdeal.trim()) {
-            paragraphs.push({ heading: true, level: 2, text: "4f: Ideal Partner" });
-            paragraphs.push({ text: s4.sexIdeal });
-          }
-        } else {
-          const ws = (state.stepWorksheets && state.stepWorksheets[stNum]) || {};
-          paragraphs.push({ heading: true, level: 2, text: `Step ${stNum} Worksheet Responses` });
-          (stepMeta.prompts || []).forEach(p => {
-            paragraphs.push({ label: p.label });
-            paragraphs.push({ text: ws[p.id] || "(No response entered yet)" });
-          });
-          if ((stNum === 8 || stNum === 9) && Array.isArray(state.amendsList) && state.amendsList.length > 0) {
-            paragraphs.push({ heading: true, level: 2, text: "Step 8–9 Amends Ledger" });
-            state.amendsList.forEach((a, idx) => {
-              paragraphs.push({ label: `#${idx + 1}: ${a.person || "(Unnamed)"} (${a.status || "willing"})` });
-              paragraphs.push({ text: `Harm: ${a.harm || "-"}\nNotes: ${a.notes || "-"}` });
-            });
-          }
-        }
-
-        const blob = buildDocxBlobFromParagraphs(paragraphs);
-        triggerDownload(`Step-${stNum}-Work.docx`, blob);
-        showToast(`Downloaded Step-${stNum}-Work.docx`);
-      }
-
-      function exportReadingAssignmentsDocx() {
-        const paragraphs = [
-          { heading: true, level: 1, text: "Big Book 12-Step Reading Assignments Checklist (4th Edition)" },
-          { text: "Reference list of assigned chapters and page numbers for each step." }
-        ];
-        STEPS_DATA.forEach(st => {
-          paragraphs.push({ heading: true, level: 2, text: `Step ${st.number}: ${st.shortTitle}` });
-          (st.readingsList || []).forEach(r => {
-            const done = state.readingItemsCompleted && state.readingItemsCompleted[r.id] ? "[Completed] " : "[ ] ";
-            paragraphs.push({ label: `${done}${r.title} (${r.pages})` });
-            paragraphs.push({ text: r.note });
-          });
-        });
-        const blob = buildDocxBlobFromParagraphs(paragraphs);
-        triggerDownload("Big-Book-Reading-Assignments.docx", blob);
-        showToast("Downloaded Big-Book-Reading-Assignments.docx");
-      }
-
-      function exportSponsorGuideDocx(stepNum) {
-        const stNum = sanitizeStepNumber(stepNum);
-        const stepMeta = STEPS_DATA.find(s => s.number === stNum) || STEPS_DATA[0];
-        const paragraphs = [
-          { heading: true, level: 1, text: "Big Book Sponsor Coaching Guide — Steps 1 to 12" },
-          { text: `Focused on Step ${stNum}: ${stepMeta.shortTitle}` }
-        ];
-        STEPS_DATA.forEach(st => {
-          const g = st.sponsorGuide;
-          if (!g) return;
-          paragraphs.push({ heading: true, level: 2, text: `Step ${st.number}: ${st.shortTitle}` });
-          paragraphs.push({ text: `"${st.stepText}"` });
-          paragraphs.push({ label: "Coaching Objective" });
-          paragraphs.push({ text: g.objective });
-          paragraphs.push({ label: "Key Big Book Questions" });
-          paragraphs.push({ text: (g.keyQuestions || []).map((q, i) => `${i + 1}. ${q}`).join("\n") });
-          paragraphs.push({ label: "Practical Sponsorship Tip" });
-          paragraphs.push({ text: g.sponsorTip });
-        });
-        const blob = buildDocxBlobFromParagraphs(paragraphs);
-        triggerDownload(`Sponsor-Coaching-Guide-Step-${stNum}.docx`, blob);
-        showToast(`Downloaded Sponsor-Coaching-Guide-Step-${stNum}.docx`);
-      }
-
-      function importNamesFrom4aIntoTarget(target) {
-        const s4 = state.step4 || createDefaultStep4();
-        const names = (s4.resentments || [])
-          .map(r => String(r.who || "").trim())
-          .filter(Boolean);
-        if (names.length === 0) {
-          showToast("No names or entries found in 4a yet.");
-          return;
-        }
-        const uniqueNames = Array.from(new Set(names));
-        let added = 0;
-
-        if (target === "4b") {
-          saveState(true);
-          renderWorkspace();
-          showToast(`Synced ${uniqueNames.length} entry(s) from 4a into 4b.`);
-          return;
-        }
-
-        if (target === "4c") {
-          s4.fears = s4.fears || [];
-          const existing = new Set(s4.fears.map(f => String(f.fear || "").trim().toLowerCase()));
-          uniqueNames.forEach(name => {
-            if (!existing.has(name.toLowerCase())) {
-              if (s4.fears.length === 1 && !s4.fears[0].fear && !s4.fears[0].why && !s4.fears[0].affirmation) {
-                s4.fears[0].fear = name;
-              } else {
-                s4.fears.push({ id: generateId("fear"), fear: name, why: "", selfRelianceFailed: "", affirmation: "" });
+          step4: {
+            resentments: [
+              {
+                id: "sample_res_1",
+                who: "Former Supervisor",
+                cause: "Passed over for promotion after extra hours",
+                affects: "Pride, financial security, self-esteem",
+                turnaroundSelfish: "Self-seeking for validation and external praise.",
+                turnaroundDishonest: "Dishonest about cutting corners when frustrated.",
+                turnaroundFrightened: "Afraid of not measuring up; failed to communicate boundaries."
               }
-              existing.add(name.toLowerCase());
-              added += 1;
-            }
-          });
-        } else if (target === "4e" || target === "4d") {
-          s4.sexConduct = s4.sexConduct || [];
-          const existing = new Set(s4.sexConduct.map(x => String(x.person || "").trim().toLowerCase()));
-          uniqueNames.forEach(name => {
-            if (!existing.has(name.toLowerCase())) {
-              if (s4.sexConduct.length === 1 && !s4.sexConduct[0].person && !s4.sexConduct[0].whereAtFault) {
-                s4.sexConduct[0].person = name;
-              } else {
-                s4.sexConduct.push({ id: generateId("sex"), person: name, whereAtFault: "", whoHurt: "", whatInstead: "" });
+            ],
+            fearsList: [
+              {
+                id: "sample_flist_1",
+                fear: "Financial insecurity and letting others down",
+                sourcePerson: "Former Supervisor"
               }
-              existing.add(name.toLowerCase());
-              added += 1;
-            }
-          });
-        } else if (target === "amends") {
-          state.amendsList = Array.isArray(state.amendsList) ? state.amendsList : [];
-          const existing = new Set(state.amendsList.map(a => String(a.person || "").trim().toLowerCase()));
-          uniqueNames.forEach(name => {
-            if (!existing.has(name.toLowerCase())) {
-              state.amendsList.push({ id: generateId("amend"), person: name, harm: "", status: "willing", notes: "" });
-              existing.add(name.toLowerCase());
-              added += 1;
-            }
-          });
-        }
+            ],
+            fears: [
+              {
+                id: "sample_fear_1",
+                fear: "Financial insecurity and letting others down",
+                why: "Believing I have to control every outcome alone",
+                selfRelianceFailed: "Self-reliance led to chronic anxiety and isolation.",
+                affirmation: "God will provide what I need as I stay honest, useful, and focused on service."
+              }
+            ],
+            sexConduct: [],
+            sexIdeal: ""
+          }
+        };
 
+        state.sponsees = state.sponsees || [];
+        let target = state.sponsees.find(s => s.id === "sp_sample_alex");
+        if (!target) {
+          target = {
+            id: "sp_sample_alex",
+            nickname: "Alex M. (Sample)",
+            mode: "digital",
+            penPaperScope: { all: true, steps: {}, s4Stages: {} },
+            pairing: {
+              pairId: "PAIR-SMPL1",
+              sharedKey: generateRandomKeyHex(16)
+            },
+            signedSteps: { 1: "Signed", 2: "Signed", 3: "Signed" },
+            signedStep4Stages: {},
+            receivedSnapshot: null
+          };
+          state.sponsees.push(target);
+        }
+        applyDecryptedSnapshotToSponsee(target, sampleSnap);
+        state.activeSponseeId = target.id;
+        state.activeStep = 4;
         saveState(true);
         renderWorkspace();
-        showToast(added > 0 ? `Imported ${added} person(s) from 4a.` : "All 4a names are already listed.");
+        showToast("Loaded sample sponsee update for review.");
       }
 
       function handleSponsorSignOffStep(stepNum) {
@@ -4590,7 +4743,19 @@
 
         if (activeSp.receivedSnapshot && activeSp.receivedSnapshot.step4) {
           const s4 = activeSp.receivedSnapshot.step4;
-          if (stage === "4b") s4.resentments = [];
+          if (stage === "4a") {
+            (s4.resentments || []).forEach(r => { r.who = ""; r.cause = ""; r.affects = ""; });
+          }
+          if (stage === "4b") {
+            (s4.resentments || []).forEach(r => {
+              r.turnaround = "";
+              r.turnaroundSelfish = "";
+              r.turnaroundDishonest = "";
+              r.turnaroundFrightened = "";
+            });
+            s4.resentments = [];
+          }
+          if (stage === "4c") s4.fearsList = [];
           if (stage === "4d") s4.fears = [];
           if (stage === "4e") s4.sexConduct = [];
           if (stage === "4f") s4.sexIdeal = "";
@@ -4638,7 +4803,44 @@
 
         saveState(true);
         renderWorkspace();
-        showToast(`${label} & synced to paired device.`);
+        showToast(`${label} & purged ${stage.toUpperCase()} inventory from your device.`);
+      }
+
+      /* ----------------------------------------------------------------------
+         CLIPBOARD & FILE HELPERS
+         ---------------------------------------------------------------------- */
+      async function copyOrSharePayload(text, tryNativeShare) {
+        if (!text) return;
+        if (tryNativeShare && navigator.share) {
+          try {
+            await navigator.share({ title: "Big Book Sponsorship Update", text });
+            return;
+          } catch (e) {}
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied to clipboard!");
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Copied to clipboard!");
+        }
+      }
+
+      function triggerDownload(filename, contentStr) {
+        const blob = new Blob([contentStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
       }
 
       /* ----------------------------------------------------------------------
@@ -4651,46 +4853,6 @@
           return;
         }
         const action = target.getAttribute("data-action");
-
-        if (action === "import-from-4a") {
-          importNamesFrom4aIntoTarget(target.getAttribute("data-target"));
-          return;
-        }
-
-        if (action === "download-sponsee-step-docx") {
-          exportSponseeStepDocx(target.getAttribute("data-step"));
-          return;
-        }
-
-        if (action === "download-readings-docx") {
-          exportReadingAssignmentsDocx();
-          return;
-        }
-
-        if (action === "download-sponsor-guide-docx") {
-          exportSponsorGuideDocx(target.getAttribute("data-step"));
-          return;
-        }
-
-        if (action === "unlink-sponsee-device") {
-          if (state && state.pairing && state.pairing.linked) {
-            const oldPairId = state.pairing.pairId;
-            const oldKey = state.pairing.sharedKey;
-            if (oldPairId && oldKey) {
-              await pushTwoDeviceRelayPacket(oldPairId, oldKey, {
-                type: "SPONSEE_UNLINKED",
-                pairId: oldPairId,
-                nonce: generateId("unlnk")
-              });
-            }
-            state.pairing = { linked: false, pairId: "", sharedKey: "", sponsorName: "" };
-            saveState(true);
-            closeModal();
-            renderWorkspace();
-            showToast("Unlinked from sponsor.");
-          }
-          return;
-        }
 
         if (action === "select-role") {
           enterRoleWorkspace(target.getAttribute("data-role"));
@@ -4718,65 +4880,46 @@
           return;
         }
 
+        if (action === "open-pairing-modal") { openPairingModal(); return; }
         if (action === "apply-sponsee-pair") {
           const inp = document.getElementById("sponseePairTokenInput");
-          if (inp && inp.value.trim()) {
-            try {
-              const ok = await handleIncomingLinkOrToken(inp.value.trim());
-              if (ok) closeModal();
-              else showToast("Invalid pairing link or token.");
-            } catch (err) {
-              showToast(err.message || "Could not link sponsor.");
-            }
-          } else {
+          if (!inp || !inp.value.trim()) {
             showToast("Paste your sponsor's pairing link or BBPAIR1 token first.");
+            return;
+          }
+          try {
+            const ok = await handleIncomingLinkOrToken(inp.value.trim());
+            if (ok) {
+              closeModal();
+            } else {
+              showToast("Invalid pairing link or BBPAIR1 token.");
+            }
+          } catch (err) {
+            showToast(err.message || "Could not link sponsor.");
           }
           return;
         }
-
-        if (action === "check-sponsor-sync") {
-          flushPairedQueueForSponsee();
-          await pollTwoDeviceRelayRoom();
-          renderWorkspace();
-          showToast("Checked for sponsor sign-off updates.");
-          return;
-        }
-
-        if (action === "select-step") {
-          state.activeStep = sanitizeStepNumber(target.getAttribute("data-step"));
+        if (action === "unlink-sponsee-pairing") {
+          const oldPairId = state.pairing ? state.pairing.pairId : "";
+          const oldSharedKey = state.pairing ? state.pairing.sharedKey : "";
+          if (oldPairId && oldSharedKey) {
+            pushTwoDeviceRelayPacket(oldPairId, oldSharedKey, {
+              type: "PAIR_UNLINKED",
+              pairId: oldPairId,
+              nonce: generateId("unlk")
+            });
+          }
+          broadcastLiveSyncEvent({
+            type: "PAIR_UNLINKED",
+            pairId: oldPairId
+          });
+          state.pairing = { linked: false, pairId: "", sharedKey: "", sponsorName: "" };
           saveState(true);
+          closeModal();
           renderWorkspace();
+          showToast("Unlinked from sponsor.");
           return;
         }
-
-        if (action === "share-text-payload") {
-          await copyOrSharePayload(target.getAttribute("data-payload"), true);
-          return;
-        }
-
-        if (action === "copy-text-payload") {
-          await copyOrSharePayload(target.getAttribute("data-payload"), false);
-          return;
-        }
-
-        if (action === "download-enc-file") {
-          const payload = target.getAttribute("data-payload");
-          if (payload) triggerDownload(`sponsee-step${state.activeStep || 1}-update.enc.json`, payload);
-          return;
-        }
-
-        if (action === "download-backup-json") {
-          const exportObj = {
-            app: "BigBookSponsorshipCompanion",
-            exportedAt: new Date().toISOString(),
-            sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null,
-            sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null
-          };
-          triggerDownload(`big-book-workstation-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportObj, null, 2));
-          return;
-        }
-
-        if (action === "open-pairing-modal") { openPairingModal(); return; }
         if (action === "open-install-modal") { openInstallModal(); return; }
         if (action === "trigger-native-install") {
           if (deferredInstallPrompt) {
@@ -4799,6 +4942,45 @@
         if (action === "open-add-sponsee-modal") { openAddSponseeModal(); return; }
         if (action === "open-edit-sponsee-modal") { openEditSponseeModal(); return; }
         if (action === "load-sample-sponsee") { loadSampleSponseeForSponsor(); return; }
+        if (action === "download-step-docx") {
+          exportSponseeStepDocx(sanitizeStepNumber(target.getAttribute("data-step") || state.activeStep || 1));
+          return;
+        }
+        if (action === "download-readings-docx") {
+          exportReadingAssignmentsDocx();
+          return;
+        }
+        if (action === "download-sponsor-guide-docx") {
+          exportSponsorCoachingGuideDocx();
+          return;
+        }
+        if (action === "import-from-4a") {
+          const tgt = target.getAttribute("data-target");
+          const count = importNamesFrom4aIntoTarget(tgt);
+          saveState(true);
+          renderWorkspace();
+          if (tgt === "4b") {
+            showToast(`Synced ${count} entry(s) from 4a into Turnarounds.`);
+          } else if (count > 0) {
+            showToast(`Imported ${count} item(s) from 4a.`);
+          } else {
+            showToast("All 4a names are already listed here.");
+          }
+          return;
+        }
+        if (action === "select-step") {
+          state.activeStep = sanitizeStepNumber(target.getAttribute("data-step"));
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "check-sponsor-sync") {
+          flushPairedQueueForSponsee();
+          await pollTwoDeviceRelayRoom();
+          renderWorkspace();
+          showToast("Checked sponsor sync status.");
+          return;
+        }
         if (action === "open-send-update-modal") { openSendUpdateModal(); return; }
         if (action === "send-update-two-device") {
           if (!state.pairing || !state.pairing.linked) {
@@ -4831,6 +5013,33 @@
         if (action === "open-backup-modal") { openBackupModal(); return; }
         if (action === "close-modal") { closeModal(); return; }
 
+        if (action === "share-text-payload") {
+          await copyOrSharePayload(target.getAttribute("data-payload"), true);
+          return;
+        }
+
+        if (action === "copy-text-payload") {
+          await copyOrSharePayload(target.getAttribute("data-payload"), false);
+          return;
+        }
+
+        if (action === "download-enc-file") {
+          const payload = target.getAttribute("data-payload");
+          if (payload) triggerDownload(`sponsee-step${state.activeStep || 1}-update.enc.json`, payload);
+          return;
+        }
+
+        if (action === "download-backup-json") {
+          const exportObj = {
+            app: "BigBookSponsorshipCompanion",
+            exportedAt: new Date().toISOString(),
+            sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null,
+            sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null
+          };
+          triggerDownload(`big-book-companion-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportObj, null, 2));
+          return;
+        }
+
         if (action === "set-theme-pref") {
           displayPrefs.theme = target.getAttribute("data-theme") || "light";
           saveDisplayPrefs();
@@ -4856,6 +5065,7 @@
             id: generateId("sp"),
             nickname: name,
             mode: "digital",
+            penPaperScope: { all: true, steps: {}, s4Stages: {} },
             pairing: {
               pairId: "PAIR-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
               sharedKey: generateRandomKeyHex(16)
@@ -4890,26 +5100,27 @@
         if (action === "confirm-remove-sponsee") {
           const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
           if (activeSp) {
-            if (activeSp.pairing && activeSp.pairing.pairId) {
-              broadcastLiveSyncEvent({
+            const oldPairId = activeSp.pairing ? activeSp.pairing.pairId : "";
+            const oldSharedKey = activeSp.pairing ? activeSp.pairing.sharedKey : "";
+            if (oldPairId && oldSharedKey) {
+              pushTwoDeviceRelayPacket(oldPairId, oldSharedKey, {
                 type: "PAIR_UNLINKED",
-                pairId: activeSp.pairing.pairId,
+                pairId: oldPairId,
+                nonce: generateId("unlk"),
                 label: "Sponsor unlinked this device."
               });
-              if (activeSp.pairing.sharedKey) {
-                await pushTwoDeviceRelayPacket(activeSp.pairing.pairId, activeSp.pairing.sharedKey, {
-                  type: "PAIR_UNLINKED",
-                  pairId: activeSp.pairing.pairId,
-                  nonce: generateId("unlnk")
-                });
-              }
             }
+            broadcastLiveSyncEvent({
+              type: "PAIR_UNLINKED",
+              pairId: oldPairId,
+              label: "Sponsor unlinked this device."
+            });
             state.sponsees = (state.sponsees || []).filter(s => s.id !== activeSp.id);
             state.activeSponseeId = state.sponsees[0] ? state.sponsees[0].id : "";
             saveState(true);
             closeModal();
             renderWorkspace();
-            showToast(`Removed and unlinked ${activeSp.nickname}.`);
+            showToast(`Unlinked and removed ${activeSp.nickname} from your roster.`);
           }
           return;
         }
@@ -5000,7 +5211,8 @@
           const listName = target.getAttribute("data-list");
           state.step4 = state.step4 || createDefaultStep4();
           state.step4[listName] = state.step4[listName] || [];
-          if (listName === "resentments") state.step4.resentments.push({ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "" });
+          if (listName === "resentments") state.step4.resentments.push({ id: generateId("res"), who: "", cause: "", affects: "", turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" });
+          if (listName === "fearsList") state.step4.fearsList.push({ id: generateId("flist"), fear: "", sourcePerson: "" });
           if (listName === "fears") state.step4.fears.push({ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" });
           if (listName === "sexConduct") state.step4.sexConduct.push({ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" });
           saveState(true);
@@ -5030,27 +5242,64 @@
           const mode = target.getAttribute("data-mode") === "pen_paper" ? "pen_paper" : "digital";
           const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
           if (!activeSp) return;
-          if (activeSp.mode === mode) return;
-          activeSp.mode = mode;
+          if (mode === "pen_paper") {
+            openPenPaperScopeModal();
+            return;
+          }
+          if (activeSp.mode === "digital") return;
+          activeSp.mode = "digital";
           broadcastLiveSyncEvent({
             type: "MODE_UPDATE",
             pairId: activeSp.pairing ? activeSp.pairing.pairId : "",
-            mode,
-            label: `Sponsor set mode to ${mode === "pen_paper" ? "Pen & Paper" : "Digital Companion"}.`
+            mode: "digital",
+            penPaperScope: { all: true, steps: {}, s4Stages: {} },
+            label: "Sponsor set mode to Digital Companion."
           });
           const modeObj = {
             v: 1,
             pairId: activeSp.pairing ? activeSp.pairing.pairId : "",
-            mode
+            mode: "digital"
           };
           const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(modeObj)));
           activeSp.lastModeHandOff = {
-            label: mode === "pen_paper" ? "Pen & Paper" : "Digital Companion",
+            label: "Digital Companion",
             url: `${getBaseShareUrl()}#mode=${encodeURIComponent(encoded)}`
           };
           saveState(true);
           renderWorkspace();
-          showToast(`Mode set to ${mode === "pen_paper" ? "Pen & Paper" : "Digital Companion"} for ${activeSp.nickname}.`);
+          showToast(`Mode set to Digital Companion for ${activeSp.nickname}.`);
+          return;
+        }
+
+        if (action === "open-pen-paper-scope-modal") {
+          openPenPaperScopeModal();
+          return;
+        }
+
+        if (action === "confirm-pen-paper-scope") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (!activeSp) return;
+          const radioAll = document.querySelector('input[name="ppScopeMode"][value="all"]');
+          const isAll = radioAll ? radioAll.checked : true;
+          if (isAll) {
+            closeModal();
+            applyPenPaperModeWithScope(activeSp, { all: true, steps: {}, s4Stages: {} });
+            return;
+          }
+          const stepsMap = {};
+          document.querySelectorAll(".pp-step-chk:checked").forEach(chk => {
+            stepsMap[sanitizeStepNumber(chk.value)] = true;
+          });
+          const s4Map = {};
+          document.querySelectorAll(".pp-s4-chk:checked").forEach(chk => {
+            s4Map[chk.value] = true;
+          });
+          if (Object.keys(stepsMap).length === 0 && Object.keys(s4Map).length === 0) {
+            showToast("Select at least one Step or Step 4 aspect, or choose All Steps.");
+            return;
+          }
+          closeModal();
+          applyPenPaperModeWithScope(activeSp, { all: false, steps: stepsMap, s4Stages: s4Map });
           return;
         }
 
@@ -5083,6 +5332,41 @@
         const target = e.target;
         const action = target.getAttribute("data-action");
         if (!action) return;
+
+        if (action === "clean-date-segment") {
+          const part = target.getAttribute("data-part");
+          const digitsOnly = target.value.replace(/\D/g, "");
+          target.value = digitsOnly;
+
+          const mEl = document.getElementById("cleanDateMonthInput");
+          const dEl = document.getElementById("cleanDateDayInput");
+          const yEl = document.getElementById("cleanDateYearInput");
+          if (!mEl || !dEl || !yEl) return;
+
+          if (part === "month" && digitsOnly.length === 2) dEl.focus();
+          if (part === "day" && digitsOnly.length === 2) yEl.focus();
+
+          const mm = mEl.value.padStart(2, "0");
+          const dd = dEl.value.padStart(2, "0");
+          const yyyy = yEl.value;
+          if (yyyy.length === 4 && Number(yyyy) >= 1900 && Number(mm) >= 1 && Number(mm) <= 12 && Number(dd) >= 1 && Number(dd) <= 31) {
+            const iso = `${yyyy}-${mm}-${dd}`;
+            state.cleanDate = iso;
+            saveState(true);
+            const metrics = computeCleanDateMetrics(iso);
+            const ticker = document.getElementById("liveSobrietyTicker");
+            if (ticker) {
+              ticker.textContent = formatCounterViewValue(metrics, state.counterViewMode || "days").valueStr;
+            }
+            const badge = document.getElementById("cleanDateFormattedBadge");
+            if (badge) {
+              const dtObj = new Date(Number(yyyy), Number(mm) - 1, Number(dd));
+              badge.textContent = dtObj.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+              badge.style.display = "inline-block";
+            }
+          }
+          return;
+        }
 
         if (action === "update-amends-row") {
           const rowId = target.getAttribute("data-id");
@@ -5135,57 +5419,20 @@
           saveState(true);
           return;
         }
-
-        if (action === "manual-clean-date-part") {
-          const part = target.getAttribute("data-part");
-          const digitsOnly = String(target.value || "").replace(/\D/g, "");
-          target.value = digitsOnly;
-
-          const mInp = document.getElementById("cdMonthInput");
-          const dInp = document.getElementById("cdDayInput");
-          const yInp = document.getElementById("cdYearInput");
-          if (!mInp || !dInp || !yInp) return;
-
-          if (part === "month" && digitsOnly.length === 2) dInp.focus();
-          if (part === "day" && digitsOnly.length === 2) yInp.focus();
-
-          const mm = mInp.value.trim();
-          const dd = dInp.value.trim();
-          const yyyy = yInp.value.trim();
-
-          if (mm.length >= 1 && dd.length >= 1 && yyyy.length === 4) {
-            const mNum = parseInt(mm, 10);
-            const dNum = parseInt(dd, 10);
-            const yNum = parseInt(yyyy, 10);
-            if (mNum >= 1 && mNum <= 12 && dNum >= 1 && dNum <= 31 && yNum >= 1935 && yNum <= 2100) {
-              const iso = `${String(yNum).padStart(4, "0")}-${String(mNum).padStart(2, "0")}-${String(dNum).padStart(2, "0")}`;
-              const checkDt = new Date(yNum, mNum - 1, dNum);
-              if (checkDt.getFullYear() === yNum && checkDt.getMonth() === mNum - 1 && checkDt.getDate() === dNum) {
-                state.cleanDate = iso;
-                saveState(true);
-                const badge = document.getElementById("cleanDateFormattedBadge");
-                if (badge) {
-                  badge.textContent = checkDt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-                  badge.style.display = "inline-block";
-                }
-                const calInp = document.getElementById("sponseeCleanDateInput");
-                if (calInp) calInp.value = iso;
-                const ticker = document.getElementById("liveSobrietyTicker");
-                if (ticker) {
-                  const metrics = computeCleanDateMetrics(iso);
-                  ticker.textContent = formatCounterViewValue(metrics, state.counterViewMode || "days").valueStr;
-                }
-              }
-            }
-          }
-          return;
-        }
       });
 
       document.addEventListener("change", (e) => {
         const target = e.target;
         const action = target.getAttribute("data-action");
         if (!action) return;
+
+        if (action === "toggle-pp-scope-radios") {
+          const wrap = document.getElementById("ppCustomChecklistWrap");
+          if (wrap) {
+            wrap.style.display = target.value === "custom" ? "flex" : "none";
+          }
+          return;
+        }
 
         if (action === "update-amends-row") {
           const rowId = target.getAttribute("data-id");
@@ -5249,6 +5496,7 @@
               if (data.sponsorState) {
                 localStorage.setItem(STORAGE_KEY_SPONSOR, JSON.stringify(data.sponsorState));
               }
+              updateShadowBackup();
               if (deviceRole) {
                 state = loadStateForRole(deviceRole);
               }
