@@ -2162,6 +2162,7 @@
 
         if (action === "select-role") { enterRoleWorkspace(target.getAttribute("data-role")); return; }
         if (action === "switch-role-gate") { deviceRole = ""; localStorage.removeItem(STORAGE_KEY_ROLE); updateTopbarChrome(); renderWorkspace(); return; }
+        if (action === "close-modal") { closeModal(); return; }
         if (action === "apply-gate-token") { const inp = document.getElementById("gateIncomingToken"); if (inp && inp.value.trim()) { try { await handleIncomingLinkOrToken(inp.value.trim()); } catch (err) { showToast(err.message || "Invalid link."); } } return; }
         if (action === "open-pairing-modal") { openPairingModal(); return; }
         if (action === "apply-sponsee-pair") {
