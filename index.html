@@ -403,6 +403,8 @@
       const STORAGE_KEY_LIVE_EVENT = "bb_companion_live_sync_v1";
       const STORAGE_KEY_PAIR_QUEUE = "bb_companion_pair_queue_v1";
       const RELAY_ROOM_PREFIX = "bb_companion_two_device_room_v1_";
+      const IDB_NAME = "bb_companion_idb_v1";
+      const IDB_STORE = "kv";
       const syncChannel = typeof BroadcastChannel !== "undefined"
         ? new BroadcastChannel("bb_sponsorship_sync_v1")
         : null;
@@ -722,13 +724,76 @@
           const rawSponsee = localStorage.getItem(STORAGE_KEY_SPONSEE);
           const rawSponsor = localStorage.getItem(STORAGE_KEY_SPONSOR);
           if (!rawSponsee && !rawSponsor) return;
-          localStorage.setItem(STORAGE_KEY_SHADOW_BACKUP, JSON.stringify({
+          const payload = {
             schemaVersion: APP_SCHEMA_VERSION,
             updatedAt: new Date().toISOString(),
             sponseeState: rawSponsee ? JSON.parse(rawSponsee) : null,
             sponsorState: rawSponsor ? JSON.parse(rawSponsor) : null
-          }));
+          };
+          localStorage.setItem(STORAGE_KEY_SHADOW_BACKUP, JSON.stringify(payload));
+          idbPut("shadow_backup_latest", payload);
         } catch (e) {}
+      }
+
+      function openCompanionIdb() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === "undefined") { reject(new Error("No IndexedDB")); return; }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) { reject(err); }
+        });
+      }
+
+      async function idbPut(key, value) {
+        try {
+          const db = await openCompanionIdb();
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(value, key);
+        } catch (e) {}
+      }
+
+      async function idbGet(key) {
+        try {
+          const db = await openCompanionIdb();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) { return null; }
+      }
+
+      async function restoreMissingStateFromIdb() {
+        try {
+          const shadow = await idbGet("shadow_backup_latest");
+          if (!shadow || typeof shadow !== "object") return false;
+          let restored = false;
+          if (!localStorage.getItem(STORAGE_KEY_SPONSEE) && shadow.sponseeState) {
+            localStorage.setItem(STORAGE_KEY_SPONSEE, JSON.stringify(shadow.sponseeState));
+            restored = true;
+          }
+          if (!localStorage.getItem(STORAGE_KEY_SPONSOR) && shadow.sponsorState) {
+            const existing = shadow.sponsorState;
+            if (Array.isArray(existing.sponsees) && existing.sponsees.length > 0) {
+              localStorage.setItem(STORAGE_KEY_SPONSOR, JSON.stringify(existing));
+              restored = true;
+            }
+          }
+          if (restored && deviceRole) {
+            state = loadStateForRole(deviceRole);
+            updateTopbarChrome();
+            renderWorkspace();
+            showToast("Automatically recovered your saved data from local storage.");
+          }
+          return restored;
+        } catch (e) { return false; }
       }
 
       function recoverFromShadowIfPrimaryEmpty(role) {
@@ -2516,6 +2581,7 @@
           flushPairedQueueForSponsee();
           startTwoDeviceRelayLoop();
           renderWorkspace();
+          restoreMissingStateFromIdb();
           setInterval(() => {
             const ticker = document.getElementById("liveSobrietyTicker");
             if (ticker && deviceRole === "sponsee" && state && state.cleanDate) {
