@@ -2165,6 +2165,30 @@
         if (action === "close-modal") { closeModal(); return; }
         if (action === "apply-gate-token") { const inp = document.getElementById("gateIncomingToken"); if (inp && inp.value.trim()) { try { await handleIncomingLinkOrToken(inp.value.trim()); } catch (err) { showToast(err.message || "Invalid link."); } } return; }
         if (action === "open-pairing-modal") { openPairingModal(); return; }
+        if (action === "open-display-modal") { openDisplayModal(); return; }
+        if (action === "open-backup-modal") { openBackupModal(); return; }
+        if (action === "set-theme-pref") {
+          displayPrefs.theme = target.getAttribute("data-theme") || "light";
+          saveDisplayPrefs();
+          openDisplayModal();
+          return;
+        }
+        if (action === "set-font-pref") {
+          displayPrefs.fontSize = target.getAttribute("data-size") === "large" ? "large" : "normal";
+          saveDisplayPrefs();
+          openDisplayModal();
+          return;
+        }
+        if (action === "download-backup-json") {
+          const exportObj = {
+            app: "BigBookSponsorshipCompanion",
+            exportedAt: new Date().toISOString(),
+            sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null,
+            sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null
+          };
+          triggerDownload(`big-book-companion-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportObj, null, 2));
+          return;
+        }
         if (action === "apply-sponsee-pair") {
           const inp = document.getElementById("sponseePairTokenInput");
           if (inp && inp.value.trim()) {
@@ -2189,38 +2213,293 @@
           if (arch) { arch.label = target.value; saveState(true); }
           return;
         }
-      });
-
-      document.addEventListener("change", (e) => {
-        const target = e.target, action = target.getAttribute("data-action");
-        if (!action) return;
-        if (action === "toggle-pp-scope-radios") { const wrap = document.getElementById("ppCustomChecklistWrap"); if (wrap) wrap.style.display = target.value === "custom" ? "flex" : "none"; return; }
-        if (action === "update-clean-date") { state.cleanDate = (target.value || "").trim(); saveState(true); renderWorkspace(); return; }
-        if (action === "toggle-reading-item") { state.readingItemsCompleted = state.readingItemsCompleted || {}; state.readingItemsCompleted[target.getAttribute("data-reading-id")] = Boolean(target.checked); saveState(true); renderWorkspace(); return; }
-        if (action === "toggle-s4-affects") {
-          const row = (state.step4 && state.step4.resentments || []).find(r => r.id === target.getAttribute("data-id"));
-          const opt = target.getAttribute("data-option");
-          if (row && opt) {
-            const cur = getResentmentAffectsArray(row);
-            row.affectsList = target.checked ? Array.from(new Set([...cur, opt])) : cur.filter(x => x !== opt);
-            row.affects = row.affectsList.join(", "); saveState(true); renderWorkspace();
+        if (action === "unlink-sponsee-pairing") {
+          const oldPairId = state.pairing ? state.pairing.pairId : "";
+          const oldSharedKey = state.pairing ? state.pairing.sharedKey : "";
+          if (oldPairId && oldSharedKey) {
+            pushTwoDeviceRelayPacket(oldPairId, oldSharedKey, { type: "PAIR_UNLINKED", pairId: oldPairId, nonce: generateId("unlk") });
+          }
+          broadcastLiveSyncEvent({ type: "PAIR_UNLINKED", pairId: oldPairId });
+          archiveCurrentWorkAndResetSponseeState(state, (state.pairing && state.pairing.sponsorName) || "Prior Sponsor");
+          saveState(true);
+          closeModal();
+          renderWorkspace();
+          showToast("Unlinked from sponsor. Prior work archived below.");
+          return;
+        }
+        if (action === "open-install-modal") { openInstallModal(); return; }
+        if (action === "clear-clean-date") {
+          state.cleanDate = "";
+          saveState(true);
+          renderWorkspace();
+          showToast("Clean date cleared.");
+          return;
+        }
+        if (action === "open-add-sponsee-modal") { openAddSponseeModal(); return; }
+        if (action === "open-edit-sponsee-modal") { openEditSponseeModal(); return; }
+        if (action === "confirm-add-sponsee") { createNewSponseeFromModal(); return; }
+        if (action === "confirm-edit-sponsee") {
+          const inp = document.getElementById("editSponseeNicknameInput");
+          const name = inp ? inp.value.trim() : "";
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (activeSp && name) {
+            activeSp.nickname = name;
+            saveState(true);
+            closeModal();
+            renderWorkspace();
+            showToast(`Updated sponsee nickname to ${name}.`);
           }
           return;
         }
-        if (action === "update-amends-row") { const row = (state.amendsList || []).find(r => r.id === target.getAttribute("data-id")); if (row) { row[target.getAttribute("data-key")] = target.value; saveState(true); } return; }
-        if (action === "restore-backup-json") {
-          const file = target.files && target.files[0]; if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
+        if (action === "confirm-remove-sponsee") {
+          const sponsees = Array.isArray(state.sponsees) ? state.sponsees : [];
+          const activeSp = sponsees.find(s => s.id === state.activeSponseeId) || sponsees[0];
+          if (!activeSp) { closeModal(); return; }
+          const removedName = activeSp.nickname || "Sponsee";
+          const removedId = activeSp.id;
+          const oldPairId = activeSp.pairing ? activeSp.pairing.pairId : "";
+          const oldSharedKey = activeSp.pairing ? activeSp.pairing.sharedKey : "";
+          state.sponsees = sponsees.filter(s => s.id !== removedId);
+          state.activeSponseeId = state.sponsees.length > 0 ? state.sponsees[0].id : "";
+          saveState(true);
+          closeModal();
+          renderWorkspace();
+          showToast(`Unlinked and removed ${removedName} from your roster.`);
+          try {
+            if (oldPairId && oldSharedKey) {
+              pushTwoDeviceRelayPacket(oldPairId, oldSharedKey, { type: "PAIR_UNLINKED", pairId: oldPairId, nonce: generateId("unlk"), label: "Sponsor unlinked this device." });
+            }
+            broadcastLiveSyncEvent({ type: "PAIR_UNLINKED", pairId: oldPairId, label: "Sponsor unlinked this device." });
+          } catch (err) {}
+          return;
+        }
+        if (action === "load-sample-sponsee") {
+          const sampleDate = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+          state.sponsees = state.sponsees || [];
+          let sp = state.sponsees.find(s => s.id === "sp_sample_alex");
+          if (!sp) {
+            sp = {
+              id: "sp_sample_alex",
+              nickname: "Alex M. (Sample)",
+              mode: "digital",
+              penPaperScope: { all: true, steps: {}, s4Stages: {} },
+              pairing: { pairId: "PAIR-SMPL1", sharedKey: generateRandomKeyHex(16) },
+              signedSteps: { 1: "Signed", 2: "Signed", 3: "Signed" },
+              signedStep4Stages: {},
+              receivedSnapshot: null
+            };
+            state.sponsees.push(sp);
+          }
+          applyDecryptedSnapshotToSponsee(sp, {
+            v: 1, sentAt: new Date().toLocaleString(), activeStep: 4, step4SubTab: "4a",
+            cleanDate: sampleDate, cleanMetrics: computeCleanDateMetrics(sampleDate),
+            step4: { resentments: [{ id: "sample_res_1", who: "Former Supervisor", cause: "Passed over for promotion", affectsList: ["Self-Esteem", "Security"], affects: "Self-Esteem, Security", turnaroundSelfish: "Wanted external validation.", turnaroundDishonest: "Cut corners.", turnaroundFrightened: "Afraid of failing." }], fearsList: [], fears: [], sexConduct: [], sexIdeal: "" }
+          });
+          state.activeSponseeId = sp.id;
+          state.activeStep = 4;
+          saveState(true);
+          renderWorkspace();
+          showToast("Loaded sample sponsee update.");
+          return;
+        }
+        if (action === "download-step-docx") { exportSponseeStepDocx(sanitizeStepNumber(target.getAttribute("data-step") || state.activeStep || 1)); return; }
+        if (action === "download-readings-docx") { exportReadingAssignmentsDocx(); return; }
+        if (action === "download-sponsor-guide-docx") { exportSponsorCoachingGuideDocx(); return; }
+        if (action === "download-prior-archive-docx") {
+          const arch = (state.priorSponsorWork || []).find(a => a.id === target.getAttribute("data-archive-id"));
+          if (arch) {
+            const safeName = String(arch.label || "Prior-Sponsor-Work").replace(/[^a-z0-9-_]+/gi, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "Prior-Sponsor-Work";
+            downloadDocxDocument(`${safeName}.docx`, arch.label || "Work Done With Prior Sponsor", buildPriorArchiveDocxParagraphs(arch));
+          }
+          return;
+        }
+        if (action === "import-from-4a") {
+          const tgt = target.getAttribute("data-target");
+          const count = importNamesFrom4aIntoTarget(tgt);
+          saveState(true);
+          renderWorkspace();
+          showToast(tgt === "4b" ? `Synced ${count} entry(s) from 4a.` : (count > 0 ? `Imported ${count} item(s) from 4a.` : "All 4a names are already listed here."));
+          return;
+        }
+        if (action === "select-step") {
+          const nextStep = sanitizeStepNumber(target.getAttribute("data-step"));
+          if (deviceRole === "sponsee") {
+            const canGo = isStepUnlockedForSponsee(nextStep) || Boolean(state.completedSteps && (state.completedSteps[nextStep] || state.completedSteps[String(nextStep)]));
+            if (!canGo) return;
+          }
+          state.activeStep = nextStep;
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "check-sponsor-sync") {
+          flushPairedQueueForSponsee();
+          await pollTwoDeviceRelayRoom();
+          renderWorkspace();
+          showToast("Checked sponsor sync status.");
+          return;
+        }
+        if (action === "open-send-update-modal") { openSendUpdateModal(); return; }
+        if (action === "send-update-two-device") {
+          if (!state.pairing || !state.pairing.linked) { openPairingModal(); return; }
+          try {
+            const pkg = await encryptSponseeSnapshot();
+            const pushed = await pushTwoDeviceRelayPacket(state.pairing.pairId, state.pairing.sharedKey, {
+              type: "SPONSEE_SNAPSHOT_PUSH", pairId: state.pairing.pairId, nonce: generateId("snap"), snapshot: pkg.snapshot
+            });
+            if (pushed) showToast(`Encrypted Step ${pkg.snapshot.activeStep} update sent directly to your sponsor's device!`);
+            else openSendUpdateModal();
+          } catch (err) { openSendUpdateModal(); }
+          return;
+        }
+        if (action === "open-import-update-modal") { openImportUpdateModal(); return; }
+        if (action === "run-sponsor-decrypt") {
+          const ta = document.getElementById("sponsorDecryptTextarea");
+          if (ta && ta.value.trim()) {
             try {
-              const data = JSON.parse(String(reader.result || "{}"));
-              if (data.sponseeState) localStorage.setItem(STORAGE_KEY_SPONSEE, JSON.stringify(data.sponseeState));
-              if (data.sponsorState) localStorage.setItem(STORAGE_KEY_SPONSOR, JSON.stringify(data.sponsorState));
-              if (deviceRole) state = loadStateForRole(deviceRole);
-              closeModal(); renderWorkspace(); showToast("Backup restored successfully!");
-            } catch (err) { showToast("Invalid backup JSON file."); }
-          };
-          reader.readAsText(file); return;
+              const res = await decryptAndApplySponseeEnvelope(ta.value.trim());
+              closeModal();
+              renderWorkspace();
+              showToast(`Decrypted update from ${res.sponsee.nickname}!`);
+            } catch (err) { showToast(err.message || "Decryption failed."); }
+          }
+          return;
+        }
+        if (action === "share-text-payload") { await copyOrSharePayload(target.getAttribute("data-payload"), true); return; }
+        if (action === "copy-text-payload") { await copyOrSharePayload(target.getAttribute("data-payload"), false); return; }
+        if (action === "add-amends-row") {
+          state.amendsList = Array.isArray(state.amendsList) ? state.amendsList : [];
+          state.amendsList.push({ id: generateId("amend"), person: "", harm: "", status: "willing", notes: "" });
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "remove-amends-row") {
+          state.amendsList = (state.amendsList || []).filter(r => r.id !== target.getAttribute("data-id"));
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "save-step-progress") {
+          const sectionLabel = target.getAttribute("data-section") || "Step progress";
+          saveState(false);
+          renderWorkspace();
+          showToast(`${sectionLabel} saved locally—you can safely return to it anytime.`);
+          return;
+        }
+        if (action === "switch-card-tab") {
+          state.activeCardTab = target.getAttribute("data-tab") === "worksheet" ? "worksheet" : "readings";
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "toggle-counter-open") { state.counterOpen = state.counterOpen === false; saveState(true); renderWorkspace(); return; }
+        if (action === "toggle-badges-open") { state.badgesOpen = !state.badgesOpen; saveState(true); renderWorkspace(); return; }
+        if (action === "cycle-counter-view") {
+          const dir = parseInt(target.getAttribute("data-dir") || "1", 10);
+          const idx = Math.max(0, COUNTER_VIEW_MODES.findIndex(m => m.key === (state.counterViewMode || "days")));
+          state.counterViewMode = COUNTER_VIEW_MODES[(idx + dir + COUNTER_VIEW_MODES.length) % COUNTER_VIEW_MODES.length].key;
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "share-milestone-with-sponsor") { openSendUpdateModal(); return; }
+        if (action === "select-s4-stage") {
+          const targetStage = target.getAttribute("data-stage") || "4a";
+          const isStep4Signed = Boolean(state.completedSteps && (state.completedSteps[4] || state.completedSteps["4"]));
+          const unlockedStages = state.unlockedStep4Stages || { "4a": true };
+          if (!isStep4Signed && !unlockedStages[targetStage]) return;
+          state.step4SubTab = targetStage;
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "add-s4-row") {
+          const listName = target.getAttribute("data-list");
+          state.step4 = state.step4 || createDefaultStep4();
+          state.step4[listName] = state.step4[listName] || [];
+          if (listName === "resentments") state.step4.resentments.push({ id: generateId("res"), who: "", cause: "", affects: "", affectsList: [], turnaround: "", turnaroundSelfish: "", turnaroundDishonest: "", turnaroundFrightened: "" });
+          if (listName === "fearsList") state.step4.fearsList.push({ id: generateId("flist"), fear: "", sourcePerson: "" });
+          if (listName === "fears") state.step4.fears.push({ id: generateId("fear"), fear: "", why: "", selfRelianceFailed: "", affirmation: "" });
+          if (listName === "sexConduct") state.step4.sexConduct.push({ id: generateId("sex"), person: "", whereAtFault: "", whoHurt: "", whatInstead: "" });
+          saveState(true);
+          renderWorkspace();
+          return;
+        }
+        if (action === "remove-s4-row") {
+          const listName = target.getAttribute("data-list");
+          const rowId = target.getAttribute("data-id");
+          if (state.step4 && Array.isArray(state.step4[listName])) {
+            state.step4[listName] = state.step4[listName].filter(r => r.id !== rowId);
+            saveState(true);
+            renderWorkspace();
+          }
+          return;
+        }
+        if (action === "select-sponsee") { state.activeSponseeId = target.getAttribute("data-id"); saveState(true); renderWorkspace(); return; }
+        if (action === "set-sponsee-mode") {
+          const mode = target.getAttribute("data-mode") === "pen_paper" ? "pen_paper" : "digital";
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (!activeSp) return;
+          if (mode === "pen_paper") { openPenPaperScopeModal(); return; }
+          if (activeSp.mode === "digital") return;
+          activeSp.mode = "digital";
+          broadcastLiveSyncEvent({ type: "MODE_UPDATE", pairId: activeSp.pairing ? activeSp.pairing.pairId : "", mode: "digital", penPaperScope: { all: true, steps: {}, s4Stages: {} }, label: "Sponsor set mode to Digital Companion." });
+          const encoded = bytesToBase64Url(new TextEncoder().encode(JSON.stringify({ v: 1, pairId: activeSp.pairing ? activeSp.pairing.pairId : "", mode: "digital" })));
+          activeSp.lastModeHandOff = { label: "Digital Companion", url: `${getBaseShareUrl()}#mode=${encodeURIComponent(encoded)}` };
+          saveState(true);
+          renderWorkspace();
+          showToast(`Mode set to Digital Companion for ${activeSp.nickname}.`);
+          return;
+        }
+        if (action === "open-pen-paper-scope-modal") { openPenPaperScopeModal(); return; }
+        if (action === "confirm-pen-paper-scope") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (!activeSp) return;
+          const radioAll = document.querySelector('input[name="ppScopeMode"][value="all"]');
+          const isAll = radioAll ? radioAll.checked : true;
+          if (isAll) { closeModal(); applyPenPaperModeWithScope(activeSp, { all: true, steps: {}, s4Stages: {} }); return; }
+          const stepsMap = {};
+          document.querySelectorAll(".pp-step-chk:checked").forEach(chk => { stepsMap[sanitizeStepNumber(chk.value)] = true; });
+          const s4Map = {};
+          document.querySelectorAll(".pp-s4-chk:checked").forEach(chk => { s4Map[chk.value] = true; });
+          if (Object.keys(stepsMap).length === 0 && Object.keys(s4Map).length === 0) {
+            showToast("Select at least one Step or Step 4 aspect, or choose All Steps.");
+            return;
+          }
+          closeModal();
+          applyPenPaperModeWithScope(activeSp, { all: false, steps: stepsMap, s4Stages: s4Map });
+          return;
+        }
+        if (action === "dismiss-milestone-alert") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (activeSp && activeSp.milestoneAlert) {
+            activeSp.acknowledgedMilestones = activeSp.acknowledgedMilestones || {};
+            activeSp.acknowledgedMilestones[activeSp.milestoneAlert.days] = true;
+            activeSp.milestoneAlert = null;
+            saveState(true);
+            renderWorkspace();
+          }
+          return;
+        }
+        if (action === "dismiss-unlock-handoff") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (activeSp && activeSp.lastUnlockHandOff) { activeSp.lastUnlockHandOff = null; saveState(true); renderWorkspace(); }
+          return;
+        }
+        if (action === "dismiss-mode-handoff") {
+          const activeSp = (state.sponsees || []).find(s => s.id === state.activeSponseeId) || (state.sponsees || [])[0];
+          if (activeSp && activeSp.lastModeHandOff) { activeSp.lastModeHandOff = null; saveState(true); renderWorkspace(); }
+          return;
+        }
+        if (action === "sponsor-signoff-step") {
+          const rawStep = target.getAttribute("data-step") || (state && state.activeStep) || 1;
+          handleSponsorSignOffStep(sanitizeStepNumber(rawStep));
+          return;
+        }
+        if (action === "sponsor-signoff-s4") {
+          handleSponsorSignOffStep4Stage(target.getAttribute("data-stage"));
+          return;
         }
       });
 
