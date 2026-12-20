@@ -341,20 +341,15 @@
       .topbar-actions {
         width: 100%;
         display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        flex-wrap: wrap;
         justify-content: flex-start;
         gap: 0.35rem;
-        padding-bottom: 0.15rem;
       }
-      .topbar-actions::-webkit-scrollbar { display: none; }
       .topbar-actions .btn, .topbar-actions .pairing-pill {
-        flex: 0 0 auto;
-        min-height: 34px;
-        padding: 0.26rem 0.6rem;
-        font-size: 0.74rem;
+        flex: 0 1 auto;
+        min-height: 32px;
+        padding: 0.24rem 0.55rem;
+        font-size: 0.72rem;
         white-space: nowrap;
       }
       .input-control, select.input-control, textarea.input-control, .clean-date-seg { font-size: 16px; }
