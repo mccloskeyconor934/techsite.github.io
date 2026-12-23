@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Amends Deck" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta id="theme-color-meta" name="theme-color" content="#0f172a" />
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
+  <title>Step 9 Amends Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --accent-soft: #f1f5f9;
+      --accent-text: #0f172a;
+      --on-accent: #ffffff;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    input, select, textarea {
+      font-size: 16px !important;
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    input:disabled, select:disabled, textarea:disabled {
+      background-color: var(--surface-2) !important;
+      color: var(--muted) !important;
+    }
+
+    .app-surface { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+    .app-surface-2 { background-color: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .app-border { border-color: var(--border); }
+    .app-muted { color: var(--muted); }
+    .bg-accent { background-color: var(--accent); color: var(--on-accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); }
+    .border-accent { border-color: var(--accent) !important; }
+    .text-accent { color: var(--accent-text); }
+
+    .safe-pt { padding-top: max(0.75rem, var(--safe-top)); }
+    .safe-pb { padding-bottom: max(0.75rem, var(--safe-bottom)); }
+    .bottom-nav-pad { padding-bottom: calc(5.75rem + var(--safe-bottom)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .snap-x-strip { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .snap-x-strip > * { scroll-snap-align: start; }
+
+    @media (max-width: 767px) {
+      .modal-sheet {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      .modal-panel {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        max-height: 92dvh !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <div id="app" class="min-h-[100dvh] flex flex-col"></div>
+
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium shadow-lg transition-all whitespace-nowrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'step9_amends_deck_v2';
+    const SCHEMA_VERSION = 2;
+
+    const SURFACE_MODES = [
+      { id: 'light', name: 'Light', bg: '#f8fafc', surface: '#ffffff', surface2: '#f1f5f9', text: '#0f172a', muted: '#64748b', border: '#e2e8f0' },
+      { id: 'sepia', name: 'Sepia', bg: '#f4efe4', surface: '#fbf8f1', surface2: '#ebe3d3', text: '#3b2f2f', muted: '#705f53', border: '#ddd3be' },
+      { id: 'dark', name: 'Dark', bg: '#0b1120', surface: '#111827', surface2: '#1e293b', text: '#f1f5f9', muted: '#94a3b8', border: '#334155' }
+    ];
+
+    const PALETTES = [
+      { id: 'slate', name: 'Slate', accent: '#0f172a', darkAccent: '#38bdf8', soft: '#e2e8f0', darkSoft: '#1e293b' },
+      { id: 'ocean', name: 'Ocean Blue', accent: '#0369a1', darkAccent: '#38bdf8', soft: '#e0f2fe', darkSoft: '#0c4a6e' },
+      { id: 'sage', name: 'Forest Sage', accent: '#15803d', darkAccent: '#4ade80', soft: '#dcfce7', darkSoft: '#14532d' },
+      { id: 'terracotta', name: 'Warm Terracotta', accent: '#c2410c', darkAccent: '#fb923c', soft: '#ffedd5', darkSoft: '#7c2d12' },
+      { id: 'plum', name: 'Deep Plum', accent: '#6d28d9', darkAccent: '#c084fc', soft: '#ede9fe', darkSoft: '#4c1d95' }
+    ];
+
+    const CATEGORIES = [
+      {
+        id: 'right_now',
+        label: 'Right Now',
+        sub: 'Immediate',
+        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        ring: 'border-emerald-500 bg-emerald-50 text-emerald-900',
+        who: 'Close family, friends, coworkers, or anyone you are currently in regular contact with where no extra harm will come from speaking up.',
+        how: 'Address face-to-face (or by phone/letter if distance requires) as soon as you are ready and have reviewed the plan with your sponsor.',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+      },
+      {
+        id: 'later',
+        label: 'Later',
+        sub: 'Deferred',
+        badge: 'bg-amber-50 text-amber-800 border-amber-200',
+        ring: 'border-amber-500 bg-amber-50 text-amber-900',
+        who: 'People who are currently unreachable, situations requiring time and stability first, or where waiting for a natural, respectful opening is wisest.',
+        how: 'Set a concrete plan and revisit the list regularly so deferred amends do not become avoided amends.',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      },
+      {
+        id: 'maybe_never',
+        label: 'Maybe Never',
+        sub: 'Partial / Caution',
+        badge: 'bg-orange-50 text-orange-800 border-orange-200',
+        ring: 'border-orange-500 bg-orange-50 text-orange-900',
+        who: 'Situations where full disclosure would injure the other person or a third party (such as revealing a secret or reopening deep trauma), or where legal/safety risks exist.',
+        how: 'Make only the part of the amends that is safe to share, or consult a sponsor, therapist, or legal advisor before taking any action.',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>`
+      },
+      {
+        id: 'never_directly',
+        label: 'Never Directly',
+        sub: 'Indirect / Living',
+        badge: 'bg-slate-100 text-slate-800 border-slate-300',
+        ring: 'border-slate-500 bg-slate-100 text-slate-900',
+        who: 'People who have passed away, people who have requested no contact (or have restraining orders), or situations where direct contact is unsafe.',
+        how: 'Make living amends through lasting changes in daily behavior, or indirect amends such as donating to a relevant cause, volunteering, or writing an unsent letter.',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+      },
+      {
+        id: 'financial',
+        label: 'Financial Amends',
+        sub: 'Restitution / Debt',
+        badge: 'bg-sky-50 text-sky-800 border-sky-200',
+        ring: 'border-sky-500 bg-sky-50 text-sky-900',
+        who: 'Debts, stolen or damaged property, unpaid loans, or financial harm owed to individuals or organizations.',
+        how: 'Track exact total owed, amount paid so far, and remaining balance. Agree on a realistic payment schedule with your sponsor without injuring your own family or essentials.',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      }
+    ];
+
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    function genCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function genId(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function defaultState() {
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        lastSaved: null,
+        activeRole: null,
+        activeSponseeId: null,
+        paletteId: 'slate',
+        surfaceMode: 'light',
+        myWorkspace: {
+          sponsorName: '',
+          pairingCode: genCode(),
+          cards: []
+        },
+        sponsees: [],
+        archives: []
+      };
+    }
+
+    function migrateCard(c) {
+      return {
+        id: c.id || genId('card'),
+        person: c.person || '',
+        relationship: c.relationship || '',
+        category: CAT_MAP[c.category] ? c.category : 'right_now',
+        previousCategory: c.previousCategory || null,
+        harmDone: c.harmDone || '',
+        amendsPlan: c.amendsPlan || '',
+        safetyCheck: Boolean(c.safetyCheck),
+        financialTotal: Number(c.financialTotal) || 0,
+        financialPaid: Number(c.financialPaid) || 0,
+        status: c.status || 'draft',
+        sharedWithSponsor: Boolean(c.sharedWithSponsor),
+        fieldsLocked: Boolean(c.fieldsLocked || c.sharedWithSponsor),
+        categoryLocked: Boolean(c.categoryLocked),
+        sponsorNote: c.sponsorNote || '',
+        updatedAt: c.updatedAt || new Date().toISOString(),
+        categoryChangedBySponsor: Boolean(c.categoryChangedBySponsor)
+      };
+    }
+
+    function migrateState(raw) {
+      const base = defaultState();
+      if (!raw || typeof raw !== 'object') return base;
+      const merged = {
+        ...base,
+        ...raw,
+        schemaVersion: SCHEMA_VERSION,
+        paletteId: PALETTES.some(p => p.id === raw.paletteId) ? raw.paletteId : 'slate',
+        surfaceMode: SURFACE_MODES.some(m => m.id === raw.surfaceMode) ? raw.surfaceMode : 'light',
+        myWorkspace: {
+          ...base.myWorkspace,
+          ...(raw.myWorkspace || {}),
+          cards: Array.isArray(raw.myWorkspace?.cards)
+            ? raw.myWorkspace.cards.map(migrateCard)
+            : (Array.isArray(raw.cards) ? raw.cards.map(migrateCard) : [])
+        },
+        sponsees: Array.isArray(raw.sponsees)
+          ? raw.sponsees.map(s => ({
+              id: s.id || genId('sp'),
+              name: s.name || 'Sponsee',
+              pairingCode: s.pairingCode || genCode(),
+              cards: Array.isArray(s.cards) ? s.cards.map(migrateCard) : []
+            }))
+          : [],
+        archives: Array.isArray(raw.archives) ? raw.archives : []
+      };
+      if (merged.activeRole === 'sponsor' && !merged.activeSponseeId && merged.sponsees.length > 0) {
+        merged.activeSponseeId = merged.sponsees[0].id;
+      }
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return migrateState(JSON.parse(raw));
+        const legacy = localStorage.getItem('step9_amends_deck_v1');
+        if (legacy) return migrateState(JSON.parse(legacy));
+      } catch (e) {
+        console.warn('Could not parse saved state, starting fresh:', e);
+      }
+      return defaultState();
+    }
+
+    let state = loadState();
+    let deferredInstallPrompt = null;
+    let isInstalledApp = Boolean(
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true
+    );
+    let manifestBlobUrl = null;
+
+    let ui = {
+      filterCategory: 'all',
+      viewMode: 'grid',
+      stackIndex: 0,
+      showGuidance: false,
+      modal: null, // 'editor' | 'pairing' | 'archives' | 'unlink' | 'add_sponsee' | 'palette' | 'install_ios' | null
+      editingCardId: null,
+      unlinkTarget: null
+    };
+
+    function getActiveSurfaceMode() {
+      return SURFACE_MODES.find(m => m.id === state.surfaceMode) || SURFACE_MODES[0];
+    }
+
+    function getActivePalette() {
+      return PALETTES.find(p => p.id === state.paletteId) || PALETTES[0];
+    }
+
+    function resolvePaletteColors(palette, surfaceModeId) {
+      const isDark = surfaceModeId === 'dark';
+      return {
+        accent: isDark ? palette.darkAccent : palette.accent,
+        accentSoft: isDark ? palette.darkSoft : palette.soft,
+        accentText: isDark ? palette.darkAccent : palette.accent,
+        onAccent: isDark ? '#0f172a' : '#ffffff'
+      };
+    }
+
+    function buildIconSvg(accentHex) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+        <rect width="128" height="128" rx="28" fill="${accentHex}"/>
+        <rect x="28" y="34" width="60" height="68" rx="12" fill="rgba(255,255,255,0.22)"/>
+        <rect x="40" y="24" width="60" height="68" rx="12" fill="#ffffff"/>
+        <path d="M55 58l9 9 20-21" fill="none" stroke="${accentHex}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    function generatePngIconDataUrl(size, accentHex) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const r = size * 0.22;
+        ctx.fillStyle = accentHex;
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Back card
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.fillRect(size * 0.22, size * 0.28, size * 0.46, size * 0.52);
+
+        // Front card
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(size * 0.32, size * 0.20, size * 0.46, size * 0.52);
+
+        // Checkmark
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = Math.max(4, size * 0.065);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.43, size * 0.47);
+        ctx.lineTo(size * 0.51, size * 0.55);
+        ctx.lineTo(size * 0.67, size * 0.38);
+        ctx.stroke();
+
+        return canvas.toDataURL('image/png');
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function applyTheme({ paletteId, surfaceMode, shouldSave = true, toastMsg = null } = {}) {
+      if (paletteId && PALETTES.some(p => p.id === paletteId)) state.paletteId = paletteId;
+      if (surfaceMode && SURFACE_MODES.some(m => m.id === surfaceMode)) state.surfaceMode = surfaceMode;
+
+      const surface = getActiveSurfaceMode();
+      const palette = getActivePalette();
+      const resolved = resolvePaletteColors(palette, surface.id);
+
+      const root = document.documentElement;
+      root.style.setProperty('--bg', surface.bg);
+      root.style.setProperty('--surface', surface.surface);
+      root.style.setProperty('--surface-2', surface.surface2);
+      root.style.setProperty('--text', surface.text);
+      root.style.setProperty('--muted', surface.muted);
+      root.style.setProperty('--border', surface.border);
+      root.style.setProperty('--accent', resolved.accent);
+      root.style.setProperty('--accent-soft', resolved.accentSoft);
+      root.style.setProperty('--accent-text', resolved.accentText);
+      root.style.setProperty('--on-accent', resolved.onAccent);
+
+      const metaTheme = document.getElementById('theme-color-meta');
+      if (metaTheme) metaTheme.setAttribute('content', resolved.accent);
+
+      // Update SVG Favicon
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildIconSvg(resolved.accent))}`;
+      const fav = document.getElementById('favicon-link');
+      if (fav) fav.setAttribute('href', svgUrl);
+
+      // Update Apple Touch Icon
+      const icon180 = generatePngIconDataUrl(180, resolved.accent);
+      const appleIcon = document.getElementById('apple-touch-icon-link');
+      if (appleIcon && icon180) appleIcon.setAttribute('href', icon180);
+
+      // Update Blob Web App Manifest
+      try {
+        const icon192 = generatePngIconDataUrl(192, resolved.accent);
+        const icon512 = generatePngIconDataUrl(512, resolved.accent);
+        const manifest = {
+          name: 'Step 9 Amends Deck',
+          short_name: 'Amends Deck',
+          start_url: '.',
+          display: 'standalone',
+          background_color: surface.bg,
+          theme_color: resolved.accent,
+          icons: [
+            icon192 ? { src: icon192, sizes: '192x192', type: 'image/png' } : null,
+            icon512 ? { src: icon512, sizes: '512x512', type: 'image/png' } : null
+          ].filter(Boolean)
+        };
+        if (manifestBlobUrl) URL.revokeObjectURL(manifestBlobUrl);
+        manifestBlobUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        const mLink = document.getElementById('manifest-link');
+        if (mLink) mLink.setAttribute('href', manifestBlobUrl);
+      } catch (_) {}
+
+      if (shouldSave) saveState();
+      render();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function saveState() {
+      state.schemaVersion = SCHEMA_VERSION;
+      state.lastSaved = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save to localStorage:', e);
+      }
+      const savedEl = document.getElementById('saved-indicator');
+      if (savedEl) savedEl.textContent = `Saved ${state.lastSaved}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      isInstalledApp = true;
+      deferredInstallPrompt = null;
+      render();
+      showToast('App installed on Home Screen');
+    });
+
+    async function triggerInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          isInstalledApp = true;
+        }
+        deferredInstallPrompt = null;
+        render();
+      } else {
+        ui.modal = 'install_ios';
+        render();
+      }
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          state = migrateState(JSON.parse(e.newValue));
+          applyTheme({ paletteId: state.paletteId, surfaceMode: state.surfaceMode, shouldSave: false });
+          showToast('Synced live update');
+        } catch (_) {}
+      }
+    });
+
+    function getActiveCards() {
+      if (state.activeRole === 'sponsor') {
+        const sp = state.sponsees.find(s => s.id === state.activeSponseeId);
+        return sp ? sp.cards : [];
+      }
+      return state.myWorkspace.cards;
+    }
+
+    function setActiveCards(cards) {
+      if (state.activeRole === 'sponsor') {
+        const sp = state.sponsees.find(s => s.id === state.activeSponseeId);
+        if (sp) sp.cards = cards;
+      } else {
+        state.myWorkspace.cards = cards;
+      }
+      saveState();
+    }
+
+    function getActivePairingCode() {
+      if (state.activeRole === 'sponsor') {
+        const sp = state.sponsees.find(s => s.id === state.activeSponseeId);
+        return sp ? sp.pairingCode : '';
+      }
+      return state.myWorkspace.pairingCode;
+    }
+
+    function getFilteredCards() {
+      const all = getActiveCards();
+      const base = state.activeRole === 'sponsor'
+        ? all.filter(c => c.sharedWithSponsor || ['ready', 'completed', 'approved', 'revision'].includes(c.status))
+        : all;
+      if (ui.filterCategory === 'all') return base;
+      return base.filter(c => c.category === ui.filterCategory);
+    }
+
+    function formatMoney(n) {
+      const num = Number(n) || 0;
+      return num.toLocaleString(undefined, { style: 'currency', currency: 'USD' });
+    }
+
+    function statusBadge(status) {
+      const map = {
+        draft: 'bg-slate-100 text-slate-700',
+        ready: 'bg-indigo-100 text-indigo-800',
+        approved: 'bg-emerald-100 text-emerald-800',
+        revision: 'bg-rose-100 text-rose-800',
+        completed: 'bg-teal-100 text-teal-800'
+      };
+      const labels = {
+        draft: 'Draft',
+        ready: 'Ready for Sponsor',
+        approved: 'Approved',
+        revision: 'Needs Revision',
+        completed: 'Completed'
+      };
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${map[status] || map.draft}">${labels[status] || status}</span>`;
+    }
+
+    async function exportDeckToDocx(cards, deckTitle = 'Step 9 Amends Deck', subtitle = '') {
+      if (!cards || cards.length === 0) {
+        showToast('No amends cards to export');
+        return;
+      }
+      const dateStr = new Date().toLocaleDateString();
+
+      if (window.docx && window.docx.Document) {
+        try {
+          const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
+          const children = [
+            new Paragraph({ text: deckTitle, heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER }),
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              children: [new TextRun({ text: `${subtitle ? subtitle + ' • ' : ''}Exported ${dateStr}`, color: '64748b', size: 20 })],
+              spacing: { after: 300 }
+            })
+          ];
+
+          for (const cat of CATEGORIES) {
+            const catCards = cards.filter(c => c.category === cat.id);
+            if (!catCards.length) continue;
+            children.push(new Paragraph({ text: `${cat.label} (${cat.sub}) — ${catCards.length}`, heading: HeadingLevel.HEADING_1, spacing: { before: 280, after: 120 } }));
+
+            for (const c of catCards) {
+              children.push(new Paragraph({ text: `${c.person || 'Unnamed Person'}${c.relationship ? ' — ' + c.relationship : ''}`, heading: HeadingLevel.HEADING_2, spacing: { before: 160, after: 60 } }));
+              children.push(new Paragraph({
+                children: [
+                  new TextRun({ text: 'Status: ', bold: true }),
+                  new TextRun({ text: c.status.toUpperCase() }),
+                  new TextRun({ text: c.sharedWithSponsor ? '  •  Shared with Sponsor' : '  •  Local Draft', color: '64748b' })
+                ],
+                spacing: { after: 60 }
+              }));
+              if (c.harmDone) children.push(new Paragraph({ children: [new TextRun({ text: 'Harm Done: ', bold: true }), new TextRun({ text: c.harmDone })], spacing: { after: 60 } }));
+              if (c.amendsPlan) children.push(new Paragraph({ children: [new TextRun({ text: 'Amends Plan: ', bold: true }), new TextRun({ text: c.amendsPlan })], spacing: { after: 60 } }));
+              if (cat.id === 'financial' || c.financialTotal > 0 || c.financialPaid > 0) {
+                const rem = Math.max(0, (Number(c.financialTotal) || 0) - (Number(c.financialPaid) || 0));
+                children.push(new Paragraph({
+                  children: [new TextRun({ text: 'Financial Balance: ', bold: true }), new TextRun({ text: `Total ${formatMoney(c.financialTotal)} | Paid ${formatMoney(c.financialPaid)} | Remaining ${formatMoney(rem)}` })],
+                  spacing: { after: 60 }
+                }));
+              }
+              if (c.sponsorNote) children.push(new Paragraph({ children: [new TextRun({ text: 'Sponsor Note: ', bold: true }), new TextRun({ text: c.sponsorNote, italics: true })], spacing: { after: 80 } }));
+            }
+          }
+
+          const doc = new Document({ sections: [{ properties: {}, children }] });
+          const blob = await Packer.toBlob(doc);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${deckTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.docx`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded .docx');
+          return;
+        } catch (err) {
+          console.warn('docx export fallback:', err);
+        }
+      }
+
+      let html = `<html><head><meta charset="utf-8"><title>${escapeHtml(deckTitle)}</title></head><body style="font-family:Arial,sans-serif;"><h1>${escapeHtml(deckTitle)}</h1><p style="color:#64748b;">Exported ${dateStr}</p>`;
+      for (const cat of CATEGORIES) {
+        const catCards = cards.filter(c => c.category === cat.id);
+        if (!catCards.length) continue;
+        html += `<h2>${escapeHtml(cat.label)} (${escapeHtml(cat.sub)})</h2>`;
+        for (const c of catCards) {
+          const rem = Math.max(0, (Number(c.financialTotal) || 0) - (Number(c.financialPaid) || 0));
+          html += `<div style="margin-bottom:14px;padding:10px;border:1px solid #cbd5e1;">
+            <h3>${escapeHtml(c.person || 'Unnamed')}${c.relationship ? ' — ' + escapeHtml(c.relationship) : ''}</h3>
+            <p><strong>Status:</strong> ${escapeHtml(c.status)}</p>
+            ${c.harmDone ? `<p><strong>Harm Done:</strong> ${escapeHtml(c.harmDone)}</p>` : ''}
+            ${c.amendsPlan ? `<p><strong>Amends Plan:</strong> ${escapeHtml(c.amendsPlan)}</p>` : ''}
+            ${(cat.id === 'financial' || c.financialTotal > 0) ? `<p><strong>Financial:</strong> Total ${formatMoney(c.financialTotal)} | Paid ${formatMoney(c.financialPaid)} | Remaining ${formatMoney(rem)}</p>` : ''}
+            ${c.sponsorNote ? `<p><strong>Sponsor Note:</strong> <em>${escapeHtml(c.sponsorNote)}</em></p>` : ''}
+          </div>`;
+        }
+      }
+      html += `</body></html>`;
+      const blob = new Blob([html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${deckTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Word document');
+    }
+
+    function selectRole(role) {
+      state.activeRole = role;
+      if (role === 'sponsor' && state.sponsees.length > 0 && !state.activeSponseeId) {
+        state.activeSponseeId = state.sponsees[0].id;
+      }
+      ui.filterCategory = 'all';
+      ui.stackIndex = 0;
+      saveState();
+      render();
+    }
+
+    function openEditor(cardId = null) {
+      ui.editingCardId = cardId;
+      ui.modal = 'editor';
+      render();
+    }
+
+    function closeModal() {
+      ui.modal = null;
+      ui.editingCardId = null;
+      ui.unlinkTarget = null;
+      render();
+    }
+
+    function saveCardFromModal(e) {
+      e.preventDefault();
+      const cards = [...getActiveCards()];
+      const isEditing = Boolean(ui.editingCardId);
+      const existing = isEditing ? cards.find(c => c.id === ui.editingCardId) : null;
+      const isSponsor = state.activeRole === 'sponsor';
+      const form = e.target;
+
+      const fieldsLockedForMe = existing && existing.fieldsLocked && !isSponsor;
+      const catLockedForMe = existing && existing.categoryLocked && !isSponsor;
+
+      const newStatus = fieldsLockedForMe ? existing.status : form.status.value;
+      const shouldShare = Boolean(existing?.sharedWithSponsor) || newStatus === 'ready' || newStatus === 'completed';
+
+      const newCategory = catLockedForMe ? existing.category : form.category.value;
+      let prevCat = existing?.previousCategory || null;
+      let catChangedBySponsor = existing?.categoryChangedBySponsor || false;
+
+      if (isSponsor && existing && newCategory !== existing.category) {
+        prevCat = existing.category;
+        catChangedBySponsor = true;
+      }
+
+      const updated = {
+        id: existing ? existing.id : genId('card'),
+        person: fieldsLockedForMe ? existing.person : form.person.value.trim(),
+        relationship: fieldsLockedForMe ? existing.relationship : form.relationship.value.trim(),
+        category: newCategory,
+        previousCategory: prevCat,
+        harmDone: fieldsLockedForMe ? existing.harmDone : form.harmDone.value.trim(),
+        amendsPlan: fieldsLockedForMe ? existing.amendsPlan : form.amendsPlan.value.trim(),
+        safetyCheck: fieldsLockedForMe ? existing.safetyCheck : form.safetyCheck.checked,
+        financialTotal: fieldsLockedForMe ? existing.financialTotal : (Number(form.financialTotal.value) || 0),
+        financialPaid: fieldsLockedForMe ? existing.financialPaid : (Number(form.financialPaid.value) || 0),
+        status: newStatus,
+        sharedWithSponsor: shouldShare,
+        fieldsLocked: existing ? (isSponsor ? existing.fieldsLocked : shouldShare) : shouldShare,
+        categoryLocked: isSponsor ? true : Boolean(existing?.categoryLocked),
+        sponsorNote: isSponsor ? form.sponsorNote.value.trim() : (existing?.sponsorNote || ''),
+        categoryChangedBySponsor: catChangedBySponsor,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (isEditing) {
+        const idx = cards.findIndex(c => c.id === existing.id);
+        cards[idx] = updated;
+      } else {
+        cards.unshift(updated);
+      }
+
+      setActiveCards(cards);
+      closeModal();
+      showToast(shouldShare && !existing?.sharedWithSponsor ? 'Saved & shared with sponsor (locked)' : 'Card saved');
+    }
+
+    function deleteCard(cardId) {
+      if (!confirm('Delete this amends card?')) return;
+      setActiveCards(getActiveCards().filter(c => c.id !== cardId));
+      render();
+      showToast('Card deleted');
+    }
+
+    function toggleSponsorFieldLock(cardId) {
+      const cards = [...getActiveCards()];
+      const c = cards.find(x => x.id === cardId);
+      if (!c) return;
+      c.fieldsLocked = !c.fieldsLocked;
+      c.updatedAt = new Date().toISOString();
+      setActiveCards(cards);
+      render();
+      showToast(c.fieldsLocked ? 'Card fields locked for sponsee' : 'Card fields unlocked for sponsee');
+    }
+
+    function sponsorChangeCategory(cardId, newCatId) {
+      const cards = [...getActiveCards()];
+      const c = cards.find(x => x.id === cardId);
+      if (!c || c.category === newCatId) return;
+      c.previousCategory = c.category;
+      c.category = newCatId;
+      c.categoryLocked = true;
+      c.categoryChangedBySponsor = true;
+      c.updatedAt = new Date().toISOString();
+      setActiveCards(cards);
+      render();
+      showToast(`Moved to ${CAT_MAP[newCatId].label}`);
+    }
+
+    function sponsorSetStatus(cardId, status) {
+      const cards = [...getActiveCards()];
+      const c = cards.find(x => x.id === cardId);
+      if (!c) return;
+      c.status = status;
+      c.categoryLocked = true;
+      c.updatedAt = new Date().toISOString();
+      setActiveCards(cards);
+      render();
+      showToast(`Marked as ${status}`);
+    }
+
+    function sendAllReadyToSponsor() {
+      const cards = [...getActiveCards()];
+      let count = 0;
+      for (const c of cards) {
+        if ((c.status === 'ready' || c.status === 'completed') && !c.sharedWithSponsor) {
+          c.sharedWithSponsor = true;
+          c.fieldsLocked = true;
+          count++;
+        }
+      }
+      if (count === 0) {
+        showToast('No new Ready/Completed cards to send');
+        return;
+      }
+      setActiveCards(cards);
+      render();
+      showToast(`Shared ${count} card(s) with sponsor`);
+    }
+
+    function copyCode(code) {
+      if (!code) return;
+      navigator.clipboard?.writeText(code).catch(() => {});
+      showToast(`Copied code: ${code}`);
+    }
+
+    function addSponsee(e) {
+      e.preventDefault();
+      const name = e.target.sponseeName.value.trim();
+      const code = e.target.sponseeCode.value.trim().toUpperCase() || genCode();
+      if (!name) return;
+      const sp = { id: genId('sp'), name, pairingCode: code, cards: [] };
+      state.sponsees.push(sp);
+      state.activeSponseeId = sp.id;
+      saveState();
+      closeModal();
+      showToast(`Added ${name}`);
+    }
+
+    function openUnlinkModal(target) {
+      ui.unlinkTarget = target;
+      ui.modal = 'unlink';
+      render();
+    }
+
+    function confirmUnlink(e) {
+      e.preventDefault();
+      const label = e.target.archiveLabel.value.trim() || `Archived Deck — ${new Date().toLocaleDateString()}`;
+      if (ui.unlinkTarget === 'sponsor') {
+        const snapshot = JSON.parse(JSON.stringify(state.myWorkspace.cards));
+        if (snapshot.length > 0) {
+          state.archives.unshift({
+            id: genId('arch'),
+            label,
+            role: 'Sponsee (Past Sponsor)',
+            archivedAt: new Date().toISOString(),
+            pairingCode: state.myWorkspace.pairingCode,
+            cards: snapshot
+          });
+        }
+        state.myWorkspace.sponsorName = '';
+        state.myWorkspace.pairingCode = genCode();
+        state.myWorkspace.cards = [];
+        saveState();
+        closeModal();
+        showToast('Unlinked & saved to Past Sponsor Archives');
+      } else {
+        const idx = state.sponsees.findIndex(s => s.id === ui.unlinkTarget);
+        if (idx >= 0) {
+          const sp = state.sponsees[idx];
+          if (sp.cards.length > 0) {
+            state.archives.unshift({
+              id: genId('arch'),
+              label,
+              role: `Sponsor (${sp.name})`,
+              archivedAt: new Date().toISOString(),
+              pairingCode: sp.pairingCode,
+              cards: JSON.parse(JSON.stringify(sp.cards))
+            });
+          }
+          state.sponsees.splice(idx, 1);
+          state.activeSponseeId = state.sponsees[0]?.id || null;
+          saveState();
+          closeModal();
+          showToast('Sponsee unlinked & archived');
+        }
+      }
+    }
+
+    function exportBundleJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        pairingCode: getActivePairingCode(),
+        cards: getActiveCards()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `amends-bundle-${getActivePairingCode() || 'deck'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Exported JSON bundle');
+    }
+
+    function importBundleJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.cards)) throw new Error('Invalid format');
+          setActiveCards(data.cards.map(migrateCard));
+          render();
+          showToast(`Imported ${data.cards.length} card(s)`);
+        } catch (err) {
+          showToast('Invalid JSON bundle');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    let touchStartX = 0;
+    function handleTouchStart(e) { touchStartX = e.changedTouches[0].screenX; }
+    function handleTouchEnd(e) {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      const cards = getFilteredCards();
+      if (Math.abs(diff) < 50 || cards.length < 2) return;
+      if (diff < 0 && ui.stackIndex < cards.length - 1) { ui.stackIndex++; render(); }
+      if (diff > 0 && ui.stackIndex > 0) { ui.stackIndex--; render(); }
+    }
+
+    function renderStartScreen() {
+      const palette = getActivePalette();
+      const resolved = resolvePaletteColors(palette, state.surfaceMode);
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 safe-pt safe-pb">
+          <div class="w-full max-w-lg app-surface border rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-xs" style="background:${resolved.accent}">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="${resolved.onAccent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-accent">Step 9 Workstation</div>
+                  <div class="text-[11px] app-muted">Local-first • Auto-saving</div>
+                </div>
+              </div>
+              <button onclick="ui.modal='palette';render();" class="min-h-[40px] px-3 rounded-xl border app-border app-surface-2 text-xs font-semibold flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full" style="background:${resolved.accent}"></span>
+                Theme
+              </button>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Step 9 Amends Deck</h1>
+            <p class="mt-2 text-sm app-muted leading-relaxed">
+              Build your digital amends cards with Big Book guidance, auto-share completed cards to your sponsor, lock reviewed fields, and export to <strong>.docx</strong> anytime.
+            </p>
+
+            ${!isInstalledApp ? `
+              <button onclick="triggerInstall()" class="md:hidden mt-4 w-full min-h-[44px] px-4 rounded-2xl bg-accent-soft border border-accent/20 text-sm font-semibold flex items-center justify-center gap-2">
+                <span>Install App on Home Screen</span>
+              </button>
+            ` : ''}
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="selectRole('sponsee')" class="min-h-[88px] p-4 rounded-2xl border-2 app-border app-surface-2 hover:border-accent text-left transition flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold">My Amends</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-accent font-semibold">Sponsee</span>
+                </div>
+                <span class="text-xs app-muted mt-1">${state.myWorkspace.cards.length} card(s) • Code ${state.myWorkspace.pairingCode}</span>
+              </button>
+              <button onclick="selectRole('sponsor')" class="min-h-[88px] p-4 rounded-2xl border-2 app-border app-surface-2 hover:border-accent text-left transition flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold">My Sponsees</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-semibold">Sponsor</span>
+                </div>
+                <span class="text-xs app-muted mt-1">${state.sponsees.length} sponsee(s) paired</span>
+              </button>
+            </div>
+
+            ${state.archives.length > 0 ? `
+              <button onclick="ui.modal='archives';render();" class="mt-4 w-full min-h-[44px] rounded-xl border app-border text-sm font-semibold">
+                View Past Sponsor Archives (${state.archives.length})
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCardItem(c, isSponsor) {
+      const cat = CAT_MAP[c.category] || CATEGORIES[0];
+      const rem = Math.max(0, (Number(c.financialTotal) || 0) - (Number(c.financialPaid) || 0));
+      return `
+        <div class="app-surface border rounded-2xl p-4 shadow-xs flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="font-bold text-base truncate">${escapeHtml(c.person || 'Unnamed Person')}</h3>
+                ${statusBadge(c.status)}
+                ${c.fieldsLocked ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Locked</span>` : ''}
+              </div>
+              ${c.relationship ? `<p class="text-xs app-muted mt-0.5">${escapeHtml(c.relationship)}</p>` : ''}
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border text-xs font-semibold ${cat.badge}">
+              ${cat.icon}
+              <span class="hidden sm:inline">${cat.label}</span>
+            </span>
+          </div>
+
+          ${c.categoryChangedBySponsor && c.previousCategory ? `
+            <div class="text-xs bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-xl px-3 py-2">
+              Sponsor moved category: <strong>${CAT_MAP[c.previousCategory]?.label || c.previousCategory}</strong> &rarr; <strong>${cat.label}</strong>
+            </div>
+          ` : ''}
+
+          ${c.harmDone ? `<p class="text-sm leading-relaxed"><strong>Harm:</strong> ${escapeHtml(c.harmDone)}</p>` : ''}
+          ${c.amendsPlan ? `<p class="text-sm leading-relaxed"><strong>Plan:</strong> ${escapeHtml(c.amendsPlan)}</p>` : ''}
+
+          ${(c.category === 'financial' || c.financialTotal > 0 || c.financialPaid > 0) ? `
+            <div class="grid grid-cols-3 gap-2 bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center text-xs text-slate-900">
+              <div><div class="text-sky-700 font-medium">Total</div><div class="font-bold">${formatMoney(c.financialTotal)}</div></div>
+              <div><div class="text-sky-700 font-medium">Paid</div><div class="font-bold text-emerald-700">${formatMoney(c.financialPaid)}</div></div>
+              <div><div class="text-sky-700 font-medium">Balance</div><div class="font-bold text-rose-700">${formatMoney(rem)}</div></div>
+            </div>
+          ` : ''}
+
+          ${c.sponsorNote ? `<div class="text-xs italic app-surface-2 border rounded-xl px-3 py-2"><strong>Sponsor:</strong> ${escapeHtml(c.sponsorNote)}</div>` : ''}
+
+          ${isSponsor ? `
+            <div class="pt-2 border-t app-border space-y-2">
+              <div class="text-xs font-semibold app-muted">Reassign Category (Live):</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                ${CATEGORIES.map(k => `
+                  <button onclick="sponsorChangeCategory('${c.id}','${k.id}')" class="min-h-[40px] px-2 rounded-lg text-xs font-semibold border transition ${c.category === k.id ? k.ring : 'app-border app-surface'}">
+                    ${k.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1">
+                <button onclick="sponsorSetStatus('${c.id}','approved')" class="min-h-[40px] sm:flex-1 px-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Approve</button>
+                <button onclick="sponsorSetStatus('${c.id}','revision')" class="min-h-[40px] sm:flex-1 px-3 rounded-xl bg-rose-600 text-white text-xs font-semibold">Revision</button>
+                <button onclick="toggleSponsorFieldLock('${c.id}')" class="min-h-[40px] px-3 rounded-xl border app-border app-surface-2 text-xs font-semibold">${c.fieldsLocked ? 'Unlock' : 'Re-lock'}</button>
+                <button onclick="openEditor('${c.id}')" class="min-h-[40px] px-3 rounded-xl border app-border app-surface-2 text-xs font-semibold">Note</button>
+              </div>
+            </div>
+          ` : `
+            <div class="pt-2 border-t app-border flex items-center justify-between gap-2">
+              <span class="text-xs app-muted">${c.sharedWithSponsor ? 'Shared with sponsor' : 'Local draft'}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="openEditor('${c.id}')" class="min-h-[40px] px-3 rounded-xl border app-border app-surface-2 text-xs font-semibold">${c.fieldsLocked ? 'View' : 'Edit'}</button>
+                ${!c.fieldsLocked ? `<button onclick="deleteCard('${c.id}')" class="min-h-[40px] px-3 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700">Delete</button>` : ''}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderWorkspace() {
+      const isSponsor = state.activeRole === 'sponsor';
+      const cards = getFilteredCards();
+      const allCards = getActiveCards();
+      const pairingCode = getActivePairingCode();
+      const activeSponsee = state.sponsees.find(s => s.id === state.activeSponseeId);
+      const palette = getActivePalette();
+      const resolved = resolvePaletteColors(palette, state.surfaceMode);
+
+      if (ui.stackIndex >= cards.length) ui.stackIndex = Math.max(0, cards.length - 1);
+
+      return `
+        <header class="sticky top-0 z-30 app-surface border-b safe-pt">
+          <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <button onclick="state.activeRole=null;saveState();render();" class="min-h-[38px] px-2.5 rounded-xl border app-border app-surface-2 text-xs font-semibold">Roles</button>
+              <div class="min-w-0">
+                <div class="font-bold text-sm truncate">${isSponsor ? (activeSponsee ? activeSponsee.name : 'My Sponsees') : 'My Amends'}</div>
+                <div id="saved-indicator" class="text-[11px] app-muted">${state.lastSaved ? 'Saved ' + state.lastSaved : 'Auto-save ready'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${pairingCode ? `<button onclick="copyCode('${pairingCode}')" class="min-h-[38px] px-2.5 rounded-xl app-surface-2 border app-border text-xs font-mono font-bold">${pairingCode}</button>` : ''}
+              <button onclick="ui.modal='palette';render();" aria-label="Theme" class="min-h-[38px] min-w-[38px] rounded-xl border app-border app-surface-2 flex items-center justify-center">
+                <span class="w-4 h-4 rounded-full" style="background:${resolved.accent}"></span>
+              </button>
+              <button onclick="exportDeckToDocx(getActiveCards(), '${isSponsor ? (activeSponsee?.name || 'Sponsee') + ' Amends' : 'My Step 9 Amends'}')" class="hidden sm:inline-flex items-center min-h-[38px] px-3 rounded-xl border app-border text-xs font-semibold">.docx</button>
+              <button onclick="ui.modal='archives';render();" class="hidden sm:inline-flex items-center min-h-[38px] px-3 rounded-xl border app-border text-xs font-semibold">Archives (${state.archives.length})</button>
+              <button onclick="ui.modal='pairing';render();" class="min-h-[38px] px-2.5 rounded-xl border app-border text-xs font-semibold">Pair</button>
+            </div>
+          </div>
+
+          ${isSponsor ? `
+            <div class="max-w-5xl mx-auto px-3 sm:px-4 pb-2 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x-strip">
+              ${state.sponsees.map(sp => `
+                <button onclick="state.activeSponseeId='${sp.id}';ui.stackIndex=0;saveState();render();" class="shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${sp.id === state.activeSponseeId ? 'bg-accent border-accent' : 'app-surface app-border'}">
+                  ${escapeHtml(sp.name)} (${sp.cards.length})
+                </button>
+              `).join('')}
+              <button onclick="ui.modal='add_sponsee';render();" class="shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border border-dashed app-border app-muted">+ Add Sponsee</button>
+            </div>
+          ` : ''}
+        </header>
+
+        <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-3.5 bottom-nav-pad space-y-3.5">
+          ${!isInstalledApp ? `
+            <div class="md:hidden app-surface border rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div class="text-xs"><strong class="text-accent">Install App</strong> <span class="app-muted">Add to your Home Screen for quick access.</span></div>
+              <button onclick="triggerInstall()" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-accent text-xs font-semibold">Install</button>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x-strip pb-0.5 max-w-full">
+              <button onclick="ui.filterCategory='all';ui.stackIndex=0;render();" class="shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${ui.filterCategory === 'all' ? 'bg-accent border-accent' : 'app-surface app-border'}">All (${allCards.length})</button>
+              ${CATEGORIES.map(k => `
+                <button onclick="ui.filterCategory='${k.id}';ui.stackIndex=0;render();" class="shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${ui.filterCategory === k.id ? k.ring : 'app-surface app-border'}">
+                  ${k.label}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-1.5 self-end sm:self-auto">
+              <button onclick="ui.viewMode='grid';render();" class="min-h-[36px] px-3 rounded-lg text-xs font-semibold border ${ui.viewMode === 'grid' ? 'bg-accent border-accent' : 'app-surface app-border'}">Grid</button>
+              <button onclick="ui.viewMode='stack';render();" class="min-h-[36px] px-3 rounded-lg text-xs font-semibold border ${ui.viewMode === 'stack' ? 'bg-accent border-accent' : 'app-surface app-border'}">Stack</button>
+              <button onclick="ui.showGuidance=!ui.showGuidance;render();" class="min-h-[36px] px-3 rounded-lg text-xs font-semibold border app-surface app-border">Guide</button>
+            </div>
+          </div>
+
+          ${ui.showGuidance ? `
+            <div class="app-surface border rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-sm">Step 9 Categories & Guidance</h2>
+                <button onclick="ui.showGuidance=false;render();" class="text-xs font-semibold app-muted">Close</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${CATEGORIES.map(k => `
+                  <div class="p-3 rounded-xl border ${k.badge}">
+                    <div class="flex items-center gap-1.5 font-bold text-xs">${k.icon} ${k.label} (${k.sub})</div>
+                    <p class="mt-1.5 text-xs leading-relaxed opacity-90">${k.who}</p>
+                    <p class="mt-1 text-xs leading-relaxed"><strong>Approach:</strong> ${k.how}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${!isSponsor ? `
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+              <button onclick="openEditor()" class="min-h-[44px] px-4 rounded-xl bg-accent text-sm font-semibold">+ New Card</button>
+              <button onclick="sendAllReadyToSponsor()" class="min-h-[44px] px-4 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Send Ready</button>
+            </div>
+          ` : ''}
+
+          ${cards.length === 0 ? `
+            <div class="app-surface border border-dashed rounded-3xl p-8 text-center">
+              <h3 class="font-bold text-base">${isSponsor ? (activeSponsee ? `Waiting for ${escapeHtml(activeSponsee.name)}'s cards` : 'No sponsee selected') : 'Your amends deck is empty'}</h3>
+              <p class="text-sm app-muted mt-1">${isSponsor ? 'Add a sponsee or import a JSON bundle to begin reviewing.' : 'Create your first Step 9 card. Every change auto-saves locally.'}</p>
+              ${!isSponsor ? `<button onclick="openEditor()" class="mt-4 min-h-[44px] px-5 rounded-xl bg-accent text-sm font-semibold">Create First Amends Card</button>` : `<button onclick="ui.modal='add_sponsee';render();" class="mt-4 min-h-[44px] px-5 rounded-xl bg-accent text-sm font-semibold">+ Add Sponsee</button>`}
+            </div>
+          ` : ui.viewMode === 'stack' ? `
+            <div ontouchstart="handleTouchStart(event)" ontouchend="handleTouchEnd(event)" class="max-w-xl mx-auto space-y-3">
+              ${renderCardItem(cards[ui.stackIndex], isSponsor)}
+              <div class="flex items-center justify-between gap-3">
+                <button onclick="if(ui.stackIndex>0){ui.stackIndex--;render();}" class="min-h-[44px] flex-1 rounded-xl border app-surface app-border text-sm font-semibold ${ui.stackIndex === 0 ? 'opacity-40' : ''}">Previous</button>
+                <span class="text-xs font-bold app-muted">${ui.stackIndex + 1} / ${cards.length}</span>
+                <button onclick="if(ui.stackIndex<${cards.length - 1}){ui.stackIndex++;render();}" class="min-h-[44px] flex-1 rounded-xl border app-surface app-border text-sm font-semibold ${ui.stackIndex >= cards.length - 1 ? 'opacity-40' : ''}">Next</button>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${cards.map(c => renderCardItem(c, isSponsor)).join('')}
+            </div>
+          `}
+        </main>
+
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 app-surface border-t safe-pb">
+          <div class="grid grid-cols-4 gap-1 px-2 pt-2">
+            <button onclick="${!isSponsor ? 'openEditor()' : `ui.modal='add_sponsee';render();`}" class="min-h-[44px] flex flex-col items-center justify-center rounded-xl text-[11px] font-semibold bg-accent-soft">
+              <span>${!isSponsor ? '+ Card' : '+ Sponsee'}</span>
+            </button>
+            <button onclick="exportDeckToDocx(getActiveCards(), '${isSponsor ? (activeSponsee?.name || 'Sponsee') + ' Amends' : 'My Step 9 Amends'}')" class="min-h-[44px] flex flex-col items-center justify-center rounded-xl text-[11px] font-semibold">
+              <span>.docx</span>
+            </button>
+            <button onclick="ui.modal='archives';render();" class="min-h-[44px] flex flex-col items-center justify-center rounded-xl text-[11px] font-semibold">
+              <span>Archives</span>
+            </button>
+            <button onclick="ui.modal='pairing';render();" class="min-h-[44px] flex flex-col items-center justify-center rounded-xl text-[11px] font-semibold">
+              <span>Pair</span>
+            </button>
+          </div>
+        </nav>
+      `;
+    }
+
+    function renderModals() {
+      if (!ui.modal) return '';
+
+      if (ui.modal === 'editor') {
+        const isSponsor = state.activeRole === 'sponsor';
+        const c = getActiveCards().find(x => x.id === ui.editingCardId) || {
+          person: '', relationship: '', category: 'right_now', harmDone: '', amendsPlan: '',
+          safetyCheck: false, financialTotal: 0, financialPaid: 0, status: 'draft',
+          fieldsLocked: false, categoryLocked: false, sponsorNote: ''
+        };
+        const fieldsDisabled = c.fieldsLocked && !isSponsor;
+        const catDisabled = c.categoryLocked && !isSponsor;
+
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <form onsubmit="saveCardFromModal(event)" class="modal-panel app-surface border rounded-3xl max-w-xl w-full max-h-[88dvh] flex flex-col overflow-hidden shadow-xl">
+              <div class="px-5 py-4 border-b app-border flex items-center justify-between">
+                <h2 class="font-bold">${ui.editingCardId ? (fieldsDisabled ? 'View Amends Card (Locked)' : 'Edit Amends Card') : 'New Amends Card'}</h2>
+                <button type="button" onclick="closeModal()" class="min-h-[36px] px-3 rounded-lg text-sm font-semibold app-muted">Close</button>
+              </div>
+              <div class="p-5 overflow-y-auto space-y-4">
+                ${fieldsDisabled ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Your sponsor has received this card, so the fields are locked. Your sponsor can unlock them anytime if revisions are needed.</div>` : ''}
+                ${catDisabled ? `<div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">Category locked after sponsor review.</div>` : ''}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold app-muted mb-1">Person / Organization</label>
+                    <input name="person" required value="${escapeHtml(c.person)}" ${fieldsDisabled ? 'disabled' : ''} class="w-full min-h-[44px] px-3 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold app-muted mb-1">Relationship</label>
+                    <input name="relationship" value="${escapeHtml(c.relationship)}" ${fieldsDisabled ? 'disabled' : ''} class="w-full min-h-[44px] px-3 rounded-xl border" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold app-muted mb-1">Category</label>
+                    <select name="category" ${catDisabled ? 'disabled' : ''} class="w-full min-h-[44px] px-3 rounded-xl border">
+                      ${CATEGORIES.map(k => `<option value="${k.id}" ${c.category === k.id ? 'selected' : ''}>${k.label} (${k.sub})</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold app-muted mb-1">Status</label>
+                    <select name="status" ${fieldsDisabled ? 'disabled' : ''} class="w-full min-h-[44px] px-3 rounded-xl border">
+                      <option value="draft" ${c.status === 'draft' ? 'selected' : ''}>Draft</option>
+                      <option value="ready" ${c.status === 'ready' ? 'selected' : ''}>Ready for Sponsor (Auto-Shares)</option>
+                      <option value="completed" ${c.status === 'completed' ? 'selected' : ''}>Completed (Auto-Shares)</option>
+                      ${isSponsor ? `<option value="approved" ${c.status === 'approved' ? 'selected' : ''}>Approved</option><option value="revision" ${c.status === 'revision' ? 'selected' : ''}>Needs Revision</option>` : ''}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold app-muted mb-1">What Happened / Harm Done</label>
+                  <textarea name="harmDone" rows="3" ${fieldsDisabled ? 'disabled' : ''} class="w-full p-3 rounded-xl border">${escapeHtml(c.harmDone)}</textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold app-muted mb-1">Amends Plan</label>
+                  <textarea name="amendsPlan" rows="3" ${fieldsDisabled ? 'disabled' : ''} class="w-full p-3 rounded-xl border">${escapeHtml(c.amendsPlan)}</textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 bg-sky-50 border border-sky-200 rounded-2xl p-3 text-slate-900">
+                  <div>
+                    <label class="block text-xs font-semibold text-sky-900 mb-1">Financial Total ($)</label>
+                    <input type="number" step="0.01" min="0" name="financialTotal" value="${c.financialTotal || 0}" ${fieldsDisabled ? 'disabled' : ''} class="w-full min-h-[44px] px-3 rounded-xl border border-sky-200 bg-white text-slate-900" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-sky-900 mb-1">Amount Paid ($)</label>
+                    <input type="number" step="0.01" min="0" name="financialPaid" value="${c.financialPaid || 0}" ${fieldsDisabled ? 'disabled' : ''} class="w-full min-h-[44px] px-3 rounded-xl border border-sky-200 bg-white text-slate-900" />
+                  </div>
+                </div>
+
+                <label class="flex items-start gap-2.5 text-xs">
+                  <input type="checkbox" name="safetyCheck" ${c.safetyCheck ? 'checked' : ''} ${fieldsDisabled ? 'disabled' : ''} class="mt-0.5 w-4 h-4 rounded" />
+                  <span>I checked that making this amends will not injure them or others.</span>
+                </label>
+
+                ${isSponsor ? `
+                  <div>
+                    <label class="block text-xs font-semibold app-muted mb-1">Sponsor Note</label>
+                    <textarea name="sponsorNote" rows="2" class="w-full p-3 rounded-xl border">${escapeHtml(c.sponsorNote)}</textarea>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="px-5 py-3 border-t app-border app-surface-2 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeModal()" class="min-h-[44px] px-4 rounded-xl border app-border app-surface text-sm font-semibold">Cancel</button>
+                <button type="submit" class="min-h-[44px] px-5 rounded-xl bg-accent text-sm font-semibold">${isSponsor ? 'Save Review' : (fieldsDisabled ? 'Done' : 'Save Card')}</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (ui.modal === 'pairing') {
+        const isSponsor = state.activeRole === 'sponsor';
+        const code = getActivePairingCode();
+        const unlinkTarget = isSponsor ? state.activeSponseeId : 'sponsor';
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <div class="modal-panel app-surface border rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold">Pairing & Sharing</h2>
+                <button onclick="closeModal()" class="text-sm font-semibold app-muted">Close</button>
+              </div>
+              <div class="p-4 rounded-2xl app-surface-2 border text-center">
+                <div class="text-xs app-muted">Active Pairing Code</div>
+                <div class="text-2xl font-mono font-bold tracking-widest mt-1">${code || 'NONE'}</div>
+                ${code ? `<button onclick="copyCode('${code}')" class="mt-2 min-h-[38px] px-4 rounded-xl bg-accent text-xs font-semibold">Copy Code</button>` : ''}
+              </div>
+              <div class="space-y-2">
+                <button onclick="exportBundleJson()" class="w-full min-h-[44px] rounded-xl border app-border text-sm font-semibold">Export JSON Bundle</button>
+                <label class="w-full min-h-[44px] rounded-xl border app-border text-sm font-semibold flex items-center justify-center cursor-pointer">
+                  Import JSON Bundle
+                  <input type="file" accept="application/json" class="hidden" onchange="importBundleJson(this.files[0]);closeModal();" />
+                </label>
+                ${(isSponsor ? state.activeSponseeId : true) ? `
+                  <button onclick="openUnlinkModal('${unlinkTarget}')" class="w-full min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 text-sm font-semibold text-rose-700">
+                    Unlink & Archive Past Work
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.modal === 'add_sponsee') {
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <form onsubmit="addSponsee(event)" class="modal-panel app-surface border rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold">Add Sponsee</h2>
+                <button type="button" onclick="closeModal()" class="text-sm font-semibold app-muted">Close</button>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold app-muted mb-1">Sponsee Name</label>
+                <input name="sponseeName" required placeholder="e.g. Alex R." class="w-full min-h-[44px] px-3 rounded-xl border" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold app-muted mb-1">Pairing Code (optional)</label>
+                <input name="sponseeCode" maxlength="6" placeholder="Auto-generated if blank" class="w-full min-h-[44px] px-3 rounded-xl border font-mono uppercase" />
+              </div>
+              <button type="submit" class="w-full min-h-[44px] rounded-xl bg-accent text-sm font-semibold">Add Sponsee</button>
+            </form>
+          </div>
+        `;
+      }
+
+      if (ui.modal === 'unlink') {
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <form onsubmit="confirmUnlink(event)" class="modal-panel app-surface border rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+              <h2 class="font-bold">Unlink & Archive Work</h2>
+              <p class="text-xs app-muted">Before unlinking, name this archive so all past amends cards stay safely saved and downloadable as .docx.</p>
+              <div>
+                <label class="block text-xs font-semibold app-muted mb-1">Archive Name</label>
+                <input name="archiveLabel" required value="Past Sponsor Work — ${new Date().toLocaleDateString()}" class="w-full min-h-[44px] px-3 rounded-xl border" />
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="closeModal()" class="flex-1 min-h-[44px] rounded-xl border app-border text-sm font-semibold">Cancel</button>
+                <button type="submit" class="flex-1 min-h-[44px] rounded-xl bg-rose-600 text-white text-sm font-semibold">Unlink & Archive</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (ui.modal === 'archives') {
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <div class="modal-panel app-surface border rounded-3xl max-w-lg w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-xl">
+              <div class="px-5 py-4 border-b app-border flex items-center justify-between">
+                <h2 class="font-bold">Past Sponsor Archives</h2>
+                <button onclick="closeModal()" class="text-sm font-semibold app-muted">Close</button>
+              </div>
+              <div class="p-5 overflow-y-auto space-y-3">
+                ${state.archives.length === 0 ? `<p class="text-sm app-muted text-center py-6">No archived sponsor decks yet.</p>` : state.archives.map(a => `
+                  <div class="p-4 rounded-2xl border app-surface-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm truncate">${escapeHtml(a.label)}</div>
+                      <div class="text-xs app-muted">${escapeHtml(a.role)} • ${a.cards.length} card(s) • ${new Date(a.archivedAt).toLocaleDateString()}</div>
+                    </div>
+                    <button onclick="exportDeckToDocx(state.archives.find(x=>x.id==='${a.id}').cards, '${escapeHtml(a.label).replace(/'/g, '')}')" class="shrink-0 min-h-[38px] px-3 rounded-xl bg-accent text-xs font-semibold">.docx</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.modal === 'install_ios') {
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <div class="modal-panel app-surface border rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold">Add to Home Screen</h2>
+                <button onclick="closeModal()" class="text-sm font-semibold app-muted">Close</button>
+              </div>
+              <ol class="text-sm space-y-2.5 list-decimal list-inside">
+                <li>Tap the <strong>Share</strong> button in Safari or your browser menu.</li>
+                <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                <li>Tap <strong>Add</strong> — the app icon will match your active theme.</li>
+              </ol>
+              <button onclick="closeModal()" class="w-full min-h-[44px] rounded-xl bg-accent text-sm font-semibold">Got It</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (ui.modal === 'palette') {
+        return `
+          <div class="modal-sheet fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+            <div class="modal-panel app-surface border rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold">Appearance & Theme</h2>
+                <button onclick="closeModal()" class="min-h-[40px] px-2.5 text-sm font-semibold app-muted">Close</button>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-semibold app-muted">Surface Mode</div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${SURFACE_MODES.map(m => `
+                    <button onclick="applyTheme({ surfaceMode: '${m.id}', shouldSave: true, toastMsg: '${m.name} mode active' });" class="min-h-[54px] px-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 transition ${state.surfaceMode === m.id ? 'border-accent app-surface-2' : 'app-border app-surface'}">
+                      <span class="w-4 h-4 rounded-full border" style="background:${m.surface};border-color:${m.border}"></span>
+                      <span class="text-xs font-bold">${m.name}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-semibold app-muted">Color Palette</div>
+                <div class="space-y-2">
+                  ${PALETTES.map(p => {
+                    const resolved = resolvePaletteColors(p, state.surfaceMode);
+                    return `
+                      <button onclick="applyTheme({ paletteId: '${p.id}', shouldSave: true, toastMsg: 'Theme set to ${p.name}' });" class="w-full min-h-[48px] px-3.5 rounded-2xl border-2 flex items-center justify-between transition ${state.paletteId === p.id ? 'border-accent app-surface-2' : 'app-border app-surface'}">
+                        <span class="flex items-center gap-3">
+                          <span class="w-6 h-6 rounded-full shrink-0" style="background-color:${resolved.accent}"></span>
+                          <span class="text-sm font-semibold">${p.name}</span>
+                        </span>
+                        ${state.paletteId === p.id ? `<span class="text-xs font-bold text-accent">Active</span>` : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <p class="text-[11px] app-muted">Your SVG favicon, manifest, and Home Screen icon automatically match your active theme.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+      app.innerHTML = (state.activeRole ? renderWorkspace() : renderStartScreen()) + renderModals();
+    }
+
+    applyTheme({ paletteId: state.paletteId, surfaceMode: state.surfaceMode, shouldSave: false });
+  </script>
+</body>
+</html>
